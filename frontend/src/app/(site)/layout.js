@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const EMPTY_DEPLOYMENT_SETTINGS = {
   brandName: "Brixton Power Pvt Ltd",
-  homeHeaderMode: "minimal",
+  homeHeaderMode: "full",
   logos: {
     light: { src: "/media/brand/1.svg", alt: "Brixton Power Pvt Ltd" },
     dark: { src: "/media/brand/2.svg", alt: "Brixton Power Pvt Ltd" },
