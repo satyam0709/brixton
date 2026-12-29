@@ -1591,3 +1591,95 @@ Reference screenshots inspected: `1st.png` (`1900x987`), `11th.png` (`1901x988`)
 ### Next Step
 
 - Phase 17 | Redirects, responsive audit and release tests (`D:\all c\Desktop\Brixton-Build-Kit\BrixtonPower\prompts\17-qa.md`). Stop after Phase 16.
+
+
+---
+
+## Phase 17 | Redirects, responsive audit and release tests
+
+- **Status:** Completed (local QA passed; production launch blocked on owner content/infra items listed in `artifacts/qa.md`)
+- **Date:** 2026-12-29
+
+### Scope Completed
+
+- **147-row `Pages.csv` reconciliation (`artifacts/phase-17/reconcile-pages.mjs`):**
+  - Classified all `147` unique routes from `reference/Pages.csv` into `pages-reconciliation.csv` and `pages-reconciliation.json`: `retained=68`, `redirect=2`, `retired=10`, `unresolved=67`.
+  - Verified zero duplicates, zero redirect loops, zero redirects to `/`, and zero guessed equivalents for the `4` unverified `/service/*` redirect stubs or `67` unresolved routes.
+- **Verified legacy redirects & reserved slugs:**
+  - Added permanent `308` redirects in `frontend/next.config.mjs` for `/about`, `/about/` -> `/aboutus/` and `/blog`, `/blog/` -> `/blogs/`.
+  - Added `"about"` and `"blog"` to `RESERVED_ROOT_SLUGS` in `frontend/src/lib/content/constants.js` and `backend/src/modules/cms/cms.validation.js`.
+- **Canonical URLs, metadata, `sitemap.js` & `robots.js`:**
+  - Created `frontend/src/lib/seo/metadata.js` (`resolveSiteUrl`, `buildCanonicalPath`, `buildAbsoluteUrl`, `buildPageMetadata`, `isSitemapEligibleEntry`, `isPublishedRecord`, `buildSitemapEntries`).
+  - Added `metadataBase: new URL(resolveSiteUrl())` in `frontend/src/app/layout.js`.
+  - Created dynamic `frontend/src/app/robots.js` (disallowing `/admin/` and `/api/`, advertising `${siteUrl}/sitemap.xml`) and `frontend/src/app/sitemap.js` (approved/published public content only; returns `[]` on empty store or outage).
+  - Updated all `10` public `(site)` routes (`page.js`, `aboutus`, `products`, `blogs`, `contactus`, `[articleSlug]`, `service/[slug]`, `products/[slug]`, `product-category/[slug]`, `product-category/[slug]/page/[number]`) to emit canonicals and approved SEO metadata via `buildPageMetadata`.
+- **Image optimizations & SEO unit tests:**
+  - Removed `loading="eager"` from below-the-fold `<Image>` in `frontend/src/components/home/IndustriesStrip.js`.
+  - Added `sizes="(min-width: 1024px) 320px, 100vw"` to product type `<Image>` in `frontend/src/components/catalogue/ProductDetailView.js`.
+  - Added `frontend/tests/seo-redirects.test.js` (`6` tests covering `resolveSiteUrl`, canonical normalization, metadata precedence, empty/published sitemap filtering, and verified redirect invariants).
+- **Playwright QA & visual responsive audit:**
+  - Installed `playwright-core` as a `devDependency` in `frontend/` (uses local Chrome executable, zero browser downloads).
+  - Built and ran `artifacts/phase-17/run-playwright-qa.mjs` against isolated ports (`:3100` / `:5100`) and MongoDB `7.0.16` memory server (leaving pre-existing user servers on `:3000` / `:5000` untouched).
+  - Produced `artifacts/qa.md` with full route results, screenshots, measured local lab performance metrics (no invented scores), issues by severity, unapproved content inventory, and launch blockers.
+
+### Files Created / Modified
+
+- Modified: `frontend/next.config.mjs`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/src/lib/content/constants.js`, `frontend/src/app/layout.js`, `frontend/src/app/(site)/page.js`, `frontend/src/app/(site)/aboutus/page.js`, `frontend/src/app/(site)/products/page.js`, `frontend/src/app/(site)/blogs/page.js`, `frontend/src/app/(site)/contactus/page.js`, `frontend/src/app/(site)/[articleSlug]/page.js`, `frontend/src/app/(site)/service/[slug]/page.js`, `frontend/src/app/(site)/products/[slug]/page.js`, `frontend/src/app/(site)/product-category/[slug]/page.js`, `frontend/src/app/(site)/product-category/[slug]/page/[number]/page.js`, `frontend/src/components/home/IndustriesStrip.js`, `frontend/src/components/catalogue/ProductDetailView.js`, `backend/src/modules/cms/cms.validation.js`
+- Created: `frontend/src/lib/seo/metadata.js`, `frontend/src/app/robots.js`, `frontend/src/app/sitemap.js`, `frontend/tests/seo-redirects.test.js`
+- Created (gitignored): `artifacts/qa.md`, `artifacts/phase-17/reconcile-pages.mjs`, `artifacts/phase-17/pages-reconciliation.csv`, `artifacts/phase-17/pages-reconciliation.json`, `artifacts/phase-17/run-playwright-qa.mjs`, `artifacts/phase-17/qa-results.json`, `artifacts/phase-17/screenshots/*.png` (`18` screenshots)
+- Modified: `PROGRESS.md`
+
+### Exact Windows PowerShell Commands & Verified Outcomes
+
+1. **Reconciliation script**
+   ```powershell
+   node artifacts/phase-17/reconcile-pages.mjs
+   ```
+   Outcome: exit `0` — `Reconciled 147 Pages.csv rows: retained=68, redirect=2, retired=10, unresolved=67`.
+
+2. **Backend lint, full test suite, and approved content validation**
+   ```powershell
+   Set-Location backend; npm run lint; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run validate:content }
+   ```
+   Outcome: exit `0` — `Syntax and zero-comment checks passed on 70 JS files.`; `tests 50 / suites 11 / pass 50 / fail 0`; `validate:content` `valid: true` (`approved/catalogue.json`, `0` records).
+
+3. **Frontend unit tests, ESLint, production build, and bundle isolation**
+   ```powershell
+   Set-Location frontend; npm test; if ($LASTEXITCODE -eq 0) { npm run lint }; if ($LASTEXITCODE -eq 0) { npm run build }
+   $hits = Get-ChildItem -Path "frontend\.next\server" -Recurse -File -Include "*.js","*.json","*.html" | Select-String -Pattern "Square Nuts|catalogue-fixture\.json|grid-001" -List; if ($hits) { exit 1 } else { Write-Output "BUNDLE_ISOLATION_OK: 0 matches" }
+   ```
+   Outcome: exit `0` — `tests 23 / suites 7 / pass 23 / fail 0`; ESLint `0` errors / `0` warnings; Next.js `16.5.3` Turbopack build succeeded in `4.3s` (`ƒ /robots.txt`, `ƒ /sitemap.xml`); `BUNDLE_ISOLATION_OK: 0 matches`.
+
+4. **Build kit integrity & zero-comment check**
+   ```powershell
+   node "D:\all c\Desktop\Brixton-Build-Kit\BrixtonPower\verify.mjs"
+   ```
+   Outcome: exit `0` — `Kit verified. 50 cards, 44 detail texts, 24 image matches, 8 categories, 3 slides, 56 screenshots, 150 assets, 18 prompts.`; zero-comment scan across `21` Phase 17 files returned `HITS 0`.
+
+5. **Playwright desktop, mobile touch, responsive (360–1920px), a11y, perf & offline suite**
+   ```powershell
+   node artifacts/phase-17/run-playwright-qa.mjs
+   ```
+   Outcome: exit `0` — `PHASE17_QA_DONE`:
+   - Stage A (empty approved DB): `/robots.txt` `200`, `/sitemap.xml` `0` `<loc>` entries, `/` `200` `page-empty-state`.
+   - Redirects: `/about/` -> `308` `/aboutus/` (`200`), `/blog/` -> `308` `/blogs/` (`200`), `/about` & `/blog` reach targets in 2 hops, no loops.
+   - `404` probes: `9/9` retired/unresolved routes returned `404`.
+   - Stage B (seeded in-memory preview DB): `/sitemap.xml` `68` unique URLs (`0` forbidden), `10/10` retained routes `200` with canonicals/titles/descriptions/single `<h1>`/`0` missing alt/`0` broken images, `0` console/page/network errors.
+   - Desktop keyboard & reduced motion: skip link `#main-content`, Products menu `9` items + `Escape` focus restore, hero `ArrowRight`/`ArrowLeft`, `reducedMotion: "reduce"` -> `data-autoplay-paused="true"`.
+   - Forms: contact `4` `role="alert"` + `role="status"` receipt; product `2` `role="alert"` + `role="status"` receipt.
+   - Mobile touch (`390x844`, `hasTouch: true`): drawer tap open + `Escape` close + focus restore, hero swipe `"0"` -> `"1"`, `FloatingActions` non-overlap (`764 <= 776`).
+   - Responsive sweep: `0` horizontal overflow across `36` checks (`360`, `390`, `768`, `1024`, `1440`, `1920px` × `6` routes).
+   - Lab performance on `/` (local loopback only, no invented scores): Desktop `lcpMs: 124`, `cls: 0`, `w=1920&q=75` (`naturalWidth: 1237`); Mobile `lcpMs: 124`, `cls: 0`, `w=640&q=75` (`naturalWidth: 390`); font `Plus Jakarta Sans`.
+   - Offline Stage C: `/contactus/` showed `contact-error-banner` preserving fields; `/products/` returned `500` with `api-error-state` and `0` product cards.
+   - Visually inspected `11` screenshots (`home-360`..`home-1920`, `mobile-drawer-open-390`, `products-1440`, `detail-square-nuts-390`, `desktop-offline-products-1440`, `desktop-offline-contact-1440`).
+   - *(Browser enquiry POST used Playwright `page.route` forwarding to `:5100` to avoid modifying the running `:5000` dev server; first two runs resolved `mongoCatalogueStore` empty-cache restart, `binary: { version: "7.0.16" }`, indicator focus, and receipt `data-testid` selectors.)*
+
+### Open Issues Found in Visual Review & Launch Blockers
+
+- **Medium UI polish:** At `768px` (`home-768.png`), the circular hero `<` / `>` arrow buttons slightly overlap the edges of the hero description text (`"innovative"` and `"succeed"`).
+- **Critical infra/deployment blockers:** Update Vercel `API_INTERNAL_URL` to include `/api/v1`, mitigate Render free-tier ~42s cold start (exceeds `MAX_API_TIMEOUT_MS = 30000`), rotate MongoDB Atlas password shown in earlier screenshots, and provision production SMTP/mailbox/DNS, `SESSION_SECRET`, HTTPS termination, durable upload storage, and backups.
+- **Content/media approvals:** `67` unresolved `Pages.csv` routes, empty `backend/data/approved/catalogue.json`, `26` missing / `19` thumbnail-only product images, `5` featured category image subject/watermark/size issues, `6` missing detail HTML descriptions, `4` unverified blog dates/covers, `"60+"` claim, font license (`Circular Std`), social URLs, WhatsApp confirmation, legal/privacy copy, and accessibility trade-off of removing the hero pause button.
+
+### Next Step
+
+- Phase 17 complete; **do not push to remote** without instruction. Address the `768px` hero arrow padding polish, live deployment config/security blockers, and owner content/media sign-offs before final production release (Phase 18 if applicable). Stop after Phase 17.

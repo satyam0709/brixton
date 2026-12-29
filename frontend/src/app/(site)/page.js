@@ -6,12 +6,24 @@ import { FeaturedCategoriesSection } from "@/components/home/FeaturedCategoriesS
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { IndustriesStrip } from "@/components/home/IndustriesStrip";
 import { getPage, getPosts } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Brixton Power Pvt Ltd | Brass & Metal Manufacturing",
-  description:
-    "Precision-engineered brass and metal components from Brixton Power Pvt Ltd. Explore our manufacturing catalogue and B2B export solutions.",
-};
+export async function generateMetadata() {
+  let seo = null;
+  try {
+    const homeRes = await getPage("home");
+    seo = homeRes?.data?.seo || null;
+  } catch {
+    seo = null;
+  }
+  return buildPageMetadata({
+    title: "Brixton Power Pvt Ltd | Brass & Metal Manufacturing",
+    description:
+      "Precision-engineered brass and metal components from Brixton Power Pvt Ltd. Explore our manufacturing catalogue and B2B export solutions.",
+    pathname: "/",
+    seo,
+  });
+}
 
 export default async function HomePage() {
   const [homeRes, postsRes] = await Promise.all([

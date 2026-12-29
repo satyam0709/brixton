@@ -19,7 +19,9 @@ export const ALLOWED_ENQUIRY_STATUSES = new Set([
   "archived",
 ]);
 export const RESERVED_ROOT_SLUGS = new Set([
+  "about",
   "aboutus",
+  "blog",
   "blogs",
   "contactus",
   "products",

@@ -6,7 +6,7 @@ import { Footer } from "./Footer";
 import { MainHeader } from "./MainHeader";
 import { TopBar } from "./TopBar";
 
-export function SiteShell({ settings, categories, children }) {
+export function SiteShell({ settings, categories, products = [], children }) {
   return (
     <div className="flex min-h-screen flex-col bg-brand-white text-brand-navy">
       <a href="#main-content" className="skip-link">
@@ -14,7 +14,7 @@ export function SiteShell({ settings, categories, children }) {
       </a>
 
       <TopBar contact={settings.contact} socials={settings.socials} />
-      <MainHeader settings={settings} categories={categories} />
+      <MainHeader settings={settings} categories={categories} products={products} />
 
       <main id="main-content" className="flex-1">
         {children}

@@ -8,7 +8,7 @@ import { MenuIcon } from "./Icons";
 import { MobileDrawer } from "./MobileDrawer";
 import { ProductMenu } from "./ProductMenu";
 
-export function MainHeader({ settings, categories }) {
+export function MainHeader({ settings, categories, products = [] }) {
   const pathname = usePathname() || "/";
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -55,6 +55,7 @@ export function MainHeader({ settings, categories }) {
                 <ProductMenu
                   key={item.href}
                   categories={categories}
+                  products={products}
                   isActive={isCurrent}
                 />
               );

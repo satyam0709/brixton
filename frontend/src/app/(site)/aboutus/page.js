@@ -3,12 +3,24 @@ import Link from "next/link";
 import { InnerBanner } from "@/components/layout/InnerBanner";
 import { ArrowUpRightIcon } from "@/components/layout/Icons";
 import { getPage } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "About Us | Brixton Power Pvt Ltd",
-  description:
-    "Company overview, vision, mission, core values, Startup India recognition, legacy, and advantages of Brixton Power Pvt Ltd.",
-};
+export async function generateMetadata() {
+  let seo = null;
+  try {
+    const pageRes = await getPage("aboutus");
+    seo = pageRes?.data?.seo || null;
+  } catch {
+    seo = null;
+  }
+  return buildPageMetadata({
+    title: "About Us | Brixton Power Pvt Ltd",
+    description:
+      "Company overview, vision, mission, core values, Startup India recognition, legacy, and advantages of Brixton Power Pvt Ltd.",
+    pathname: "/aboutus/",
+    seo,
+  });
+}
 
 export default async function AboutUsPage() {
   const pageRes = await getPage("aboutus");

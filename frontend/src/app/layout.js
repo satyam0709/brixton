@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { resolveSiteUrl } from "@/lib/seo/metadata";
 import "./globals.css";
 
 const brandSans = Plus_Jakarta_Sans({
@@ -9,6 +10,7 @@ const brandSans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL(resolveSiteUrl()),
   title: "Brixton Power Pvt Ltd | Brass & Metal Manufacturing Catalogue",
   description:
     "Brixton Power Pvt Ltd — B2B manufacturer and exporter of precision-engineered brass and metal components.",

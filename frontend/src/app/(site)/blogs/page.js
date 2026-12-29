@@ -3,12 +3,24 @@ import Link from "next/link";
 import { InnerBanner } from "@/components/layout/InnerBanner";
 import { ArrowUpRightIcon } from "@/components/layout/Icons";
 import { getPage, getPosts } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Blogs | Brixton Power Pvt Ltd",
-  description:
-    "Articles and industry insights from Brixton Power Pvt Ltd on brass manufacturing, precision components, and global exports.",
-};
+export async function generateMetadata() {
+  let seo = null;
+  try {
+    const pageRes = await getPage("blogs");
+    seo = pageRes?.data?.seo || null;
+  } catch {
+    seo = null;
+  }
+  return buildPageMetadata({
+    title: "Blogs | Brixton Power Pvt Ltd",
+    description:
+      "Articles and industry insights from Brixton Power Pvt Ltd on brass manufacturing, precision components, and global exports.",
+    pathname: "/blogs/",
+    seo,
+  });
+}
 
 export default async function BlogsPage() {
   const [pageRes, postsRes] = await Promise.all([

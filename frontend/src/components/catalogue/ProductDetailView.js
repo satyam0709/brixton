@@ -151,6 +151,7 @@ export function ProductDetailView({
                                   alt={type.image.alt || type.name}
                                   width={type.image.width}
                                   height={type.image.height}
+                                  sizes="(min-width: 1024px) 320px, 100vw"
                                   className="mx-auto h-auto max-h-40 w-auto object-contain"
                                 />
                               </div>

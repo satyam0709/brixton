@@ -6,12 +6,24 @@ import {
 } from "@/components/layout/Icons";
 import { ContactEnquiryForm } from "@/components/forms/ContactEnquiryForm";
 import { getPage, getSettings } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Contact Us | Brixton Power Pvt Ltd",
-  description:
-    "Contact Brixton Power Pvt Ltd in Jamnagar, Gujarat for precision brass and metal component enquiries.",
-};
+export async function generateMetadata() {
+  let seo = null;
+  try {
+    const pageRes = await getPage("contactus");
+    seo = pageRes?.data?.seo || null;
+  } catch {
+    seo = null;
+  }
+  return buildPageMetadata({
+    title: "Contact Us | Brixton Power Pvt Ltd",
+    description:
+      "Contact Brixton Power Pvt Ltd in Jamnagar, Gujarat for precision brass and metal component enquiries.",
+    pathname: "/contactus/",
+    seo,
+  });
+}
 
 export default async function ContactUsPage() {
   const [settingsRes, pageRes] = await Promise.all([

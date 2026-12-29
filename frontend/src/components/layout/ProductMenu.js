@@ -1,23 +1,95 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDownIcon } from "./Icons";
 
-export function ProductMenu({ categories = [], isActive = false }) {
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef(null);
-  const triggerRef = useRef(null);
-  const itemRefs = useRef([]);
+const CLOSE_DELAY_MS = 120;
+const MAX_PRODUCTS_PER_CATEGORY = 3;
 
-  const menuItems = [
-    { slug: "all", name: "All Products", href: "/products/" },
-    ...categories.map((category) => ({
+function buildMenuStructure(categories, products) {
+  const byCategory = new Map();
+  for (const product of products) {
+    if (!product?.categorySlug || !product?.legacyPath) {
+      continue;
+    }
+    const list = byCategory.get(product.categorySlug) || [];
+    if (list.length < MAX_PRODUCTS_PER_CATEGORY) {
+      list.push(product);
+      byCategory.set(product.categorySlug, list);
+    }
+  }
+
+  let cursor = 0;
+  const groups = categories.map((category) => {
+    const headingIndex = cursor;
+    cursor += 1;
+    const rawItems = byCategory.get(category.slug) || [];
+    const items = rawItems.map((product) => {
+      const itemIndex = cursor;
+      cursor += 1;
+      return {
+        key: product.id || product.legacyPath,
+        name: product.name,
+        href: product.legacyPath,
+        itemIndex,
+      };
+    });
+
+    return {
       slug: category.slug,
       name: category.name,
       href: category.legacyPath,
-    })),
-  ];
+      headingIndex,
+      items,
+    };
+  });
+
+  return {
+    groupedCategories: groups,
+    flatItemCount: cursor + 1,
+    allProductsIndex: cursor,
+  };
+}
+
+export function ProductMenu({ categories = [], products = [], isActive = false }) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const itemRefs = useRef([]);
+
+  const { groupedCategories, flatItemCount, allProductsIndex } = useMemo(
+    () => buildMenuStructure(categories, products),
+    [categories, products]
+  );
+
+  function clearCloseTimer() {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  function handleMouseEnter() {
+    clearCloseTimer();
+    setOpen(true);
+  }
+
+  function handleMouseLeave() {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+    }, CLOSE_DELAY_MS);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -47,7 +119,10 @@ export function ProductMenu({ categories = [], isActive = false }) {
   }, [open]);
 
   function focusItem(index) {
-    const clamped = (index + menuItems.length) % menuItems.length;
+    if (flatItemCount === 0) {
+      return;
+    }
+    const clamped = (index + flatItemCount) % flatItemCount;
     itemRefs.current[clamped]?.focus();
   }
 
@@ -59,7 +134,7 @@ export function ProductMenu({ categories = [], isActive = false }) {
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setOpen(true);
-      requestAnimationFrame(() => focusItem(menuItems.length - 1));
+      requestAnimationFrame(() => focusItem(flatItemCount - 1));
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
       setOpen(false);
@@ -78,7 +153,7 @@ export function ProductMenu({ categories = [], isActive = false }) {
       focusItem(0);
     } else if (event.key === "End") {
       event.preventDefault();
-      focusItem(menuItems.length - 1);
+      focusItem(flatItemCount - 1);
     } else if (event.key === "Tab") {
       setOpen(false);
     }
@@ -96,7 +171,9 @@ export function ProductMenu({ categories = [], isActive = false }) {
   return (
     <div
       ref={containerRef}
-      className="relative"
+      className="static"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       onBlur={handleBlur}
     >
       <button
@@ -122,33 +199,69 @@ export function ProductMenu({ categories = [], isActive = false }) {
       </button>
 
       {open && (
-        <ul
+        <div
           id="desktop-products-menu"
           role="menu"
           aria-label="Products categories"
-          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-md border border-border-subtle bg-brand-white py-2 shadow-xl"
+          className="absolute inset-x-0 top-full z-50 px-4 lg:px-8"
         >
-          {menuItems.map((item, index) => (
-            <li key={item.slug} role="none">
+          <div className="site-container rounded-b-md border border-t-0 border-border-subtle bg-brand-white px-8 py-8 shadow-2xl">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-4">
+              {groupedCategories.map((category) => (
+                <div key={category.slug} role="none" className="min-w-0">
+                  <Link
+                    ref={(node) => {
+                      itemRefs.current[category.headingIndex] = node;
+                    }}
+                    role="menuitem"
+                    href={category.href}
+                    onClick={() => setOpen(false)}
+                    onKeyDown={(event) => handleItemKeyDown(event, category.headingIndex)}
+                    className="block text-[13px] font-bold uppercase tracking-wide text-brand-red transition-colors hover:text-brand-navy"
+                  >
+                    {category.name}
+                  </Link>
+
+                  {category.items.length > 0 && (
+                    <ul role="none" className="mt-3 space-y-2">
+                      {category.items.map((product) => (
+                        <li key={product.key} role="none">
+                          <Link
+                            ref={(node) => {
+                              itemRefs.current[product.itemIndex] = node;
+                            }}
+                            role="menuitem"
+                            href={product.href}
+                            onClick={() => setOpen(false)}
+                            onKeyDown={(event) => handleItemKeyDown(event, product.itemIndex)}
+                            className="block text-[13.5px] leading-snug text-brand-gray transition-colors hover:text-brand-red"
+                          >
+                            {product.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 flex items-center justify-end border-t border-border-subtle pt-4">
               <Link
                 ref={(node) => {
-                  itemRefs.current[index] = node;
+                  itemRefs.current[allProductsIndex] = node;
                 }}
                 role="menuitem"
-                href={item.href}
+                href="/products/"
                 onClick={() => setOpen(false)}
-                onKeyDown={(event) => handleItemKeyDown(event, index)}
-                className={`block px-4 py-2.5 text-sm font-medium transition-colors hover:bg-brand-blush hover:text-brand-red ${
-                  index === 0
-                    ? "border-b border-border-subtle font-semibold text-brand-navy"
-                    : "text-brand-navy"
-                }`}
+                onKeyDown={(event) => handleItemKeyDown(event, allProductsIndex)}
+                className="inline-flex items-center text-[13px] font-semibold uppercase tracking-wider text-brand-navy transition-colors hover:text-brand-red"
               >
-                {item.name}
+                All Products
               </Link>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

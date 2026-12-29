@@ -1,5 +1,5 @@
 import { SiteShell } from "@/components/layout/SiteShell";
-import { getCategories, getSettings } from "@/lib/content";
+import { getCategories, getProducts, getSettings } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -46,15 +46,22 @@ const EMPTY_DEPLOYMENT_SETTINGS = {
 };
 
 export default async function SiteLayout({ children }) {
-  const [settingsRes, categoriesRes] = await Promise.all([
+  const [settingsRes, categoriesRes, productsRes] = await Promise.all([
     getSettings(),
     getCategories(),
+    getProducts({ page: 1, limit: 100 }),
   ]);
   const settings = settingsRes?.data || EMPTY_DEPLOYMENT_SETTINGS;
   const categories = categoriesRes?.data || [];
+  const products = (productsRes?.data || []).map((product) => ({
+    id: product.id,
+    name: product.name,
+    categorySlug: product.categorySlug,
+    legacyPath: product.legacyPath,
+  }));
 
   return (
-    <SiteShell settings={settings} categories={categories}>
+    <SiteShell settings={settings} categories={categories} products={products}>
       {children}
     </SiteShell>
   );

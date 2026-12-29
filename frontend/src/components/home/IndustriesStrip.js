@@ -126,7 +126,6 @@ export function IndustriesStrip({ industries }) {
                       alt={item.image.alt}
                       width={item.image.width}
                       height={item.image.height}
-                      loading="eager"
                       sizes="(min-width: 1024px) 300px, (min-width: 640px) 42vw, 76vw"
                       className="h-full w-full object-cover"
                     />

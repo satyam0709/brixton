@@ -10,6 +10,7 @@ import {
   getPosts,
   resolveRedirect,
 } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 function renderBodyParagraph(text, key) {
   const leadInMatch = /^([^:]{2,48}):(\S.*)$/.exec(text);
@@ -57,10 +58,13 @@ export async function generateMetadata({ params }) {
     notFound();
   }
 
-  return {
-    title: response.data.seo.title,
-    description: response.data.seo.description,
-  };
+  return buildPageMetadata({
+    title: `${response.data.title} | Brixton Power Pvt Ltd`,
+    description: response.data.excerpt || "",
+    pathname: response.data.legacyPath || `/${normalizedSlug}/`,
+    seo: response.data.seo || null,
+    openGraphType: "article",
+  });
 }
 
 export default async function ArticlePage({ params }) {

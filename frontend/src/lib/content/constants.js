@@ -8,7 +8,9 @@ export const ALLOWED_ARTICLE_SLUGS = new Set([
 ]);
 
 export const RESERVED_ROOT_SLUGS = new Set([
+  "about",
   "aboutus",
+  "blog",
   "blogs",
   "contactus",
   "products",

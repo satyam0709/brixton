@@ -31,33 +31,6 @@ function ChevronLeftIcon({ className = "h-5 w-5" }) {
   );
 }
 
-function PauseIcon({ className = "h-3.5 w-3.5" }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="6" y="4" width="4" height="16" rx="1" />
-      <rect x="14" y="4" width="4" height="16" rx="1" />
-    </svg>
-  );
-}
-
-function PlayIcon({ className = "h-3.5 w-3.5" }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" />
-    </svg>
-  );
-}
-
 function subscribeReducedMotion(callback) {
   const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   mediaQuery.addEventListener("change", callback);
@@ -87,7 +60,6 @@ export function HeroCarousel({ slides = [] }) {
   const slideCount = orderedSlides.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -101,7 +73,6 @@ export function HeroCarousel({ slides = [] }) {
 
   const effectivelyPaused =
     slideCount <= 1 ||
-    userPaused ||
     isHovered ||
     isFocused ||
     prefersReducedMotion;
@@ -202,7 +173,7 @@ export function HeroCarousel({ slides = [] }) {
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative h-[540px] w-full overflow-hidden bg-brand-navy text-brand-white sm:h-[580px] lg:h-[620px]"
+      className="relative h-[calc(100svh-116px)] min-h-[480px] w-full overflow-hidden bg-brand-navy text-brand-white sm:min-h-[520px] lg:h-[calc(100svh-128px)] lg:min-h-[560px]"
     >
       {orderedSlides.map((slide, index) => {
         const isActive = index === activeIndex;
@@ -247,17 +218,12 @@ export function HeroCarousel({ slides = [] }) {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(33, 30, 59, 0.90) 0%, rgba(33, 30, 59, 0.72) 48%, rgba(22, 20, 42, 0.45) 100%)",
+                  "linear-gradient(90deg, rgba(33, 30, 59, 0.85) 0%, rgba(33, 30, 59, 0.45) 50%, rgba(16, 14, 34, 0.12) 100%)",
               }}
               aria-hidden="true"
             />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{ backgroundColor: "rgba(16, 14, 34, 0.25)" }}
-              aria-hidden="true"
-            />
 
-            <div className="site-container relative z-10 flex h-full flex-col items-center justify-center px-6 pb-20 pt-10 text-center sm:px-20 sm:pb-16">
+            <div className="site-container relative z-10 flex h-full flex-col items-center justify-center px-6 pb-20 pt-10 text-center sm:px-24 sm:pb-16">
               <HeadingTag className="max-w-[1160px] text-[30px] font-bold leading-[1.18] tracking-tight text-brand-white sm:text-4xl lg:text-[42px] xl:text-[46px]">
                 {slideTitle}
               </HeadingTag>
@@ -346,21 +312,6 @@ export function HeroCarousel({ slides = [] }) {
             );
           })}
         </div>
-
-        <button
-          type="button"
-          onClick={() => setUserPaused((previous) => !previous)}
-          aria-pressed={userPaused}
-          aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-          data-testid="hero-pause-toggle"
-          className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-brand-white/55 bg-brand-navy/40 text-brand-white transition-colors hover:border-brand-white hover:bg-brand-white/20 focus-on-dark"
-        >
-          {userPaused ? (
-            <PlayIcon className="h-3.5 w-3.5" />
-          ) : (
-            <PauseIcon className="h-3.5 w-3.5" />
-          )}
-        </button>
 
         <button
           type="button"

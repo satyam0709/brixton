@@ -14,6 +14,30 @@ const nextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/about",
+        destination: "/aboutus/",
+        permanent: true,
+      },
+      {
+        source: "/about/",
+        destination: "/aboutus/",
+        permanent: true,
+      },
+      {
+        source: "/blog",
+        destination: "/blogs/",
+        permanent: true,
+      },
+      {
+        source: "/blog/",
+        destination: "/blogs/",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

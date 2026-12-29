@@ -3,12 +3,39 @@ import { CategoryFilterBar } from "@/components/catalogue/CategoryFilterBar";
 import { ProductGrid } from "@/components/catalogue/ProductGrid";
 import { InnerBanner } from "@/components/layout/InnerBanner";
 import { getCategories, getProducts } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Products | Brixton Power Pvt Ltd",
-  description:
-    "Browse the Brixton Power Pvt Ltd brass and metal manufacturing product catalogue across eight categories.",
-};
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const rawCategory =
+    typeof params?.category === "string"
+      ? params.category.trim().toLowerCase()
+      : "";
+  let activeCategory = null;
+  if (rawCategory) {
+    try {
+      const categoriesRes = await getCategories();
+      const categories = categoriesRes?.data || [];
+      activeCategory = categories.find((item) => item.slug === rawCategory) || null;
+    } catch {
+      activeCategory = null;
+    }
+  }
+  if (activeCategory) {
+    return buildPageMetadata({
+      title: `${activeCategory.name} | Products | Brixton Power Pvt Ltd`,
+      description: `Browse ${activeCategory.name} precision brass and metal components from Brixton Power Pvt Ltd.`,
+      pathname: `/product-category/${activeCategory.slug}/`,
+      seo: activeCategory.seo || null,
+    });
+  }
+  return buildPageMetadata({
+    title: "Products | Brixton Power Pvt Ltd",
+    description:
+      "Browse the Brixton Power Pvt Ltd brass and metal manufacturing product catalogue across eight categories.",
+    pathname: "/products/",
+  });
+}
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
