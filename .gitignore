@@ -1,0 +1,17 @@
+reference/
+fixtures/
+artifacts/
+build-kit/
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+backend/data/preview/

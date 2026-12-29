@@ -1,0 +1,4864 @@
+{
+  "settings": {
+    "brandName": "Brixton Power Pvt Ltd",
+    "logos": {
+      "light": {
+        "src": "/media/brand/1.svg",
+        "alt": "Brixton Power",
+        "width": 1000,
+        "height": 300
+      },
+      "dark": {
+        "src": "/media/brand/2.svg",
+        "alt": "Brixton Power",
+        "width": 1000,
+        "height": 300
+      }
+    },
+    "homeHeaderMode": "minimal",
+    "contact": {
+      "email": "info@brixtonpower.in",
+      "emailHref": "mailto:info@brixtonpower.in",
+      "phone": "+91 98989 67165",
+      "phoneHref": "tel:+919898967165",
+      "address": "Second House, Street No. 47/48, Digvijay Plot, Jamnagar – 361005, Gujarat, India",
+      "whatsappNumber": "+919898967165",
+      "whatsappHref": "https://wa.me/919898967165"
+    },
+    "socials": [
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "href": null
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": null
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "href": null
+      }
+    ],
+    "navigation": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About Us",
+        "href": "/aboutus/"
+      },
+      {
+        "label": "Products",
+        "href": "/products/",
+        "hasMenu": true
+      },
+      {
+        "label": "Blogs",
+        "href": "/blogs/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus/"
+      }
+    ],
+    "footer": {
+      "brandName": "Brixton Power Pvt Ltd",
+      "aboutText": "Brixton Power Pvt Ltd – A trusted manufacturer and exporter of precision brass and metal components, delivering quality, innovation, and reliability to global industries.",
+      "quickLinks": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us",
+          "href": "/aboutus/"
+        },
+        {
+          "label": "Products",
+          "href": "/products/"
+        },
+        {
+          "label": "Blogs",
+          "href": "/blogs/"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contactus/"
+        }
+      ],
+      "links": [
+        {
+          "label": "About Us",
+          "href": "/aboutus/"
+        },
+        {
+          "label": "Products",
+          "href": "/products/"
+        },
+        {
+          "label": "Blogs",
+          "href": "/blogs/"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contactus/"
+        }
+      ],
+      "categoryOrder": [
+        "brass-electric-parts",
+        "brass-hardware-parts",
+        "sanitary-parts",
+        "fasteners-nuts",
+        "gas-parts",
+        "bolts",
+        "agro-parts",
+        "brass-auto-parts"
+      ],
+      "copyright": "© 2026 All Rights Reserved by Brixton Power Pvt Ltd.",
+      "contactStrip": {
+        "heading": "Looking for Reliable Brass & Metal Manufacturing Solutions?",
+        "ctaLabel": "Contact us",
+        "ctaHref": "/contactus/"
+      }
+    },
+    "status": "draft"
+  },
+  "pages": {
+    "home": {
+      "key": "home",
+      "title": "Home",
+      "heroSlides": [
+        {
+          "id": "hero-01",
+          "title": "Empowering Industries with 60+ Years of Strength",
+          "description": "Brixton Power carries forward a six-decade legacy in brass and metal manufacturing, delivering innovative, precision-engineered solutions that empower industries to grow and succeed globally.",
+          "image": {
+            "src": "/media/home/image-105_converted.webp",
+            "alt": "Empowering Industries with 60+ Years of Strength",
+            "width": 1650,
+            "height": 775
+          },
+          "primaryHref": "/products/",
+          "secondaryHref": "/contactus/",
+          "sortOrder": 1
+        },
+        {
+          "id": "hero-02",
+          "title": "Transforming Brass into Global Solutions",
+          "description": "With world-class manufacturing expertise and a strong global supply network, Brixton Power transforms precision brass and metal components into reliable solutions trusted by industries worldwide.",
+          "image": {
+            "src": "/media/home/image-104_converted.webp",
+            "alt": "Transforming Brass into Global Solutions",
+            "width": 1650,
+            "height": 775
+          },
+          "primaryHref": "/products/",
+          "secondaryHref": "/aboutus/",
+          "sortOrder": 2
+        },
+        {
+          "id": "hero-03",
+          "title": "Lead the Future with Quality You Can Trust",
+          "description": "Driven by innovation, transparency, and uncompromising quality, Brixton Power delivers durable brass and metal components that help businesses lead with confidence in global markets.",
+          "image": {
+            "src": "/media/home/23656-1_converted.webp",
+            "alt": "Lead the Future with Quality You Can Trust",
+            "width": 1650,
+            "height": 775
+          },
+          "primaryHref": "/products/",
+          "secondaryHref": "/contactus/",
+          "sortOrder": 3
+        }
+      ],
+      "featuredCategories": {
+        "eyebrow": "Shaping Metal, Driving Progress.",
+        "heading": "Trusted Brass Manufacturing & Export Services",
+        "items": [
+          {
+            "id": "featured-brass-electric-parts",
+            "slug": "brass-electric-parts",
+            "name": "Brass Electric Parts",
+            "href": "/product-category/brass-electric-parts/",
+            "image": {
+              "src": "/media/home/32595-1_converted.webp",
+              "alt": "Brass Electric Parts",
+              "width": 200,
+              "height": 200
+            }
+          },
+          {
+            "id": "featured-sanitary-parts",
+            "slug": "sanitary-parts",
+            "name": "Brass Sanitary Parts",
+            "href": "/product-category/sanitary-parts/",
+            "image": {
+              "src": "/media/home/132625-1_converted.webp",
+              "alt": "Brass Sanitary Parts",
+              "width": 200,
+              "height": 200
+            }
+          },
+          {
+            "id": "featured-fasteners-nuts",
+            "slug": "fasteners-nuts",
+            "name": "Fasteners Nuts",
+            "href": "/product-category/fasteners-nuts/",
+            "image": {
+              "src": "/media/home/2148816428-1_converted.webp",
+              "alt": "Fasteners Nuts",
+              "width": 200,
+              "height": 200
+            }
+          },
+          {
+            "id": "featured-brass-hardware-parts",
+            "slug": "brass-hardware-parts",
+            "name": "Brass Hardware Parts",
+            "href": "/product-category/brass-hardware-parts/",
+            "image": {
+              "src": "/media/home/image-106_converted.webp",
+              "alt": "Brass Hardware Parts",
+              "width": 200,
+              "height": 200
+            }
+          },
+          {
+            "id": "featured-gas-parts",
+            "slug": "gas-parts",
+            "name": "Gas Parts",
+            "href": "/product-category/gas-parts/",
+            "image": {
+              "src": "/media/home/image-107_converted.webp",
+              "alt": "Gas Parts",
+              "width": 200,
+              "height": 200
+            }
+          }
+        ]
+      },
+      "companyOverview": {
+        "eyebrow": "About Brixton Power Pvt Ltd",
+        "heading": "Precision for Global Industries",
+        "body": "Incorporated on 14th August 2025, Brixton Power Pvt Ltd brings 60+ years of combined industrial expertise. We produce 1000+ precision-engineered brass and metal components and serve industries in 20+ countries, delivering 100% quality and reliable solutions globally.",
+        "bodySegments": [
+          {
+            "text": "Incorporated on 14th August 2025, Brixton Power Pvt Ltd",
+            "bold": true
+          },
+          {
+            "text": " brings ",
+            "bold": false
+          },
+          {
+            "text": "60+ years of combined industrial expertise",
+            "bold": true
+          },
+          {
+            "text": ". We produce ",
+            "bold": false
+          },
+          {
+            "text": "1000+ precision-engineered brass and metal components",
+            "bold": true
+          },
+          {
+            "text": " and serve ",
+            "bold": false
+          },
+          {
+            "text": "industries in 20+ countries",
+            "bold": true
+          },
+          {
+            "text": ", delivering ",
+            "bold": false
+          },
+          {
+            "text": "100% quality",
+            "bold": true
+          },
+          {
+            "text": " and ",
+            "bold": false
+          },
+          {
+            "text": "reliable solutions",
+            "bold": true
+          },
+          {
+            "text": " globally.",
+            "bold": false
+          }
+        ],
+        "ctaLabel": "KNOW US MORE",
+        "ctaHref": "/aboutus/",
+        "video": {
+          "videoId": "vVoMe8oYPsw",
+          "title": "Brass Extrusion Process | Brass Rods & Wires Manufacturing | Brixton Power Pvt Ltd",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/vVoMe8oYPsw?autoplay=1&rel=0",
+          "watchUrl": "https://www.youtube.com/watch?v=vVoMe8oYPsw"
+        },
+        "counters": [
+          {
+            "id": "years",
+            "target": 60,
+            "suffix": "+",
+            "label": "Years of Expertise"
+          },
+          {
+            "id": "products",
+            "target": 1000,
+            "suffix": "+",
+            "label": "Products Manufactured"
+          },
+          {
+            "id": "countries",
+            "target": 20,
+            "suffix": "+",
+            "label": "Countries Served"
+          }
+        ],
+        "images": {
+          "main": {
+            "src": "/media/home/abI1.webp",
+            "alt": "Precision metal cutting operation with sparks in workshop",
+            "width": 370,
+            "height": 451
+          },
+          "secondary": {
+            "src": "/media/home/abI2.webp",
+            "alt": "Row of finished brass fasteners",
+            "width": 250,
+            "height": 258
+          },
+          "accent": {
+            "src": "/media/home/abI3.webp",
+            "alt": "Cluster of precision-machined metal components",
+            "width": 245,
+            "height": 240
+          }
+        },
+        "status": "draft"
+      },
+      "benefits": {
+        "eyebrow": "Why Brixton Power?",
+        "heading": "Decades of Expertise, Global Excellence",
+        "ctaLabel": "LEARN MORE",
+        "ctaHref": "/aboutus/",
+        "image": {
+          "src": "/media/home/YBPL.webp",
+          "alt": "Assortment of precision-turned brass components on workshop table",
+          "width": 640,
+          "height": 540
+        },
+        "items": [
+          {
+            "id": "legacy",
+            "icon": "legacy",
+            "title": "Legacy with Innovation",
+            "description": "With over 60+ years of combined expertise, we blend traditional craftsmanship with modern technology to deliver the best in brass and metal solutions."
+          },
+          {
+            "id": "quality",
+            "icon": "quality",
+            "title": "Quality Without Compromise",
+            "description": "Every product undergoes strict quality checks, ensuring durability, precision, and performance that meets international standards."
+          },
+          {
+            "id": "global",
+            "icon": "global",
+            "title": "Global Reach & Reliability",
+            "description": "Supplying to 20+ countries, we are trusted worldwide for our reliable manufacturing and timely delivery."
+          },
+          {
+            "id": "customer",
+            "icon": "customer",
+            "title": "Customer-Centric Approach",
+            "description": "We believe in building long-term partnerships by understanding client needs and delivering tailor-made solutions."
+          }
+        ],
+        "status": "draft"
+      },
+      "industries": {
+        "eyebrow": "Industries We Serve",
+        "heading": "Precision Solutions Across Industries",
+        "items": [
+          {
+            "id": "custom-manufacturing",
+            "name": "Custom Manufacturing",
+            "image": {
+              "src": "/media/industries/Custom-Manufacturing.webp",
+              "alt": "Custom manufactured brass and metal fasteners",
+              "width": 500,
+              "height": 500
+            }
+          },
+          {
+            "id": "sanitary-plumbing",
+            "name": "Sanitary & Plumbing",
+            "image": {
+              "src": "/media/industries/Sanitary-Plumbing.webp",
+              "alt": "Sanitary and plumbing assembly fittings",
+              "width": 500,
+              "height": 500
+            }
+          },
+          {
+            "id": "automotive",
+            "name": "Automotive",
+            "image": {
+              "src": "/media/industries/Automotive.webp",
+              "alt": "Automotive assembly manufacturing line",
+              "width": 500,
+              "height": 500
+            }
+          },
+          {
+            "id": "industrial-fasteners",
+            "name": "Industrial Fasteners",
+            "image": {
+              "src": "/media/industries/Industrial-Fasteners.webp",
+              "alt": "Industrial brass and metal fasteners",
+              "width": 500,
+              "height": 500
+            }
+          },
+          {
+            "id": "electrical-electronics",
+            "name": "Electrical & Electronics",
+            "image": {
+              "src": "/media/industries/Electrical-Electronics.webp",
+              "alt": "Electrical and electronic component hardware",
+              "width": 500,
+              "height": 500
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "blogPreview": {
+        "eyebrow": "OUR BLOGS",
+        "heading": "Get Every Single Updates",
+        "postSlugs": [
+          "the-legacy-of-excellence-in-brass-and-metal-manufacturing",
+          "how-brass-components-are-revolutionizing-global-industries",
+          "5-reasons-to-choose-brixton-power-for-your-brass-metal-needs"
+        ],
+        "status": "draft"
+      },
+      "sections": [
+        {
+          "heading": "Home Source Blocks",
+          "blocks": [
+            {
+              "tag": "h2",
+              "text": "Empowering Industries with 60+ Years of Strength"
+            },
+            {
+              "tag": "p",
+              "text": "Brixton Power carries forward a six-decade legacy in brass and metal manufacturing, delivering innovative, precision-engineered solutions that empower industries to grow and succeed globally."
+            },
+            {
+              "tag": "h2",
+              "text": "Transforming Brass into Global Solutions"
+            },
+            {
+              "tag": "p",
+              "text": "With world-class manufacturing expertise and a strong global supply network, Brixton Power transforms precision brass and metal components into reliable solutions trusted by industries worldwide."
+            },
+            {
+              "tag": "h2",
+              "text": "Lead the Future with Quality You Can Trust"
+            },
+            {
+              "tag": "p",
+              "text": "Driven by innovation, transparency, and uncompromising quality, Brixton Power delivers durable brass and metal components that help businesses lead with confidence in global markets."
+            },
+            {
+              "tag": "h5",
+              "text": "Shaping Metal, Driving Progress."
+            },
+            {
+              "tag": "h1",
+              "text": "Trusted Brass Manufacturing & Export Services"
+            },
+            {
+              "tag": "h3",
+              "text": "Brass Electric Parts"
+            },
+            {
+              "tag": "h2",
+              "text": "Brass Sanitary Parts"
+            },
+            {
+              "tag": "h2",
+              "text": "Fastners Nuts"
+            },
+            {
+              "tag": "h2",
+              "text": "Brass HardwareParts"
+            },
+            {
+              "tag": "h2",
+              "text": "GasParts"
+            },
+            {
+              "tag": "h5",
+              "text": "About Brixton Power Pvt Ltd"
+            },
+            {
+              "tag": "h2",
+              "text": "Precision for Global Industries"
+            },
+            {
+              "tag": "p",
+              "text": "Incorporated on 14th August 2025, Brixton Power Pvt Ltd brings 60+ years of combined industrial expertise. We produce 1000+ precision-engineered brass and metal components and serve industries in 20+ countries, delivering 100% quality and reliable solutions globally."
+            },
+            {
+              "tag": "h5",
+              "text": "Why Brixton Power?"
+            },
+            {
+              "tag": "h2",
+              "text": "Decades of Expertise, Global Excellence"
+            },
+            {
+              "tag": "h3",
+              "text": "Legacy with Innovation"
+            },
+            {
+              "tag": "p",
+              "text": "With over 60+ years of combined expertise, we blend traditional craftsmanship with modern technology to deliver the best in brass and metal solutions."
+            },
+            {
+              "tag": "h3",
+              "text": "Quality Without Compromise"
+            },
+            {
+              "tag": "p",
+              "text": "Every product undergoes strict quality checks, ensuring durability, precision, and performance that meets international standards."
+            },
+            {
+              "tag": "h3",
+              "text": "Global Reach & Reliability"
+            },
+            {
+              "tag": "p",
+              "text": "Supplying to 20+ countries, we are trusted worldwide for our reliable manufacturing and timely delivery."
+            },
+            {
+              "tag": "h3",
+              "text": "Customer-Centric Approach"
+            },
+            {
+              "tag": "p",
+              "text": "We believe in building long-term partnerships by understanding client needs and delivering tailor-made solutions."
+            },
+            {
+              "tag": "h5",
+              "text": "Industries We Serve"
+            },
+            {
+              "tag": "h2",
+              "text": "Precision Solutions Across Industries"
+            },
+            {
+              "tag": "h5",
+              "text": "OUR BLOGS"
+            },
+            {
+              "tag": "h2",
+              "text": "Get Every Single Updates"
+            },
+            {
+              "tag": "h3",
+              "text": "The Legacy of Excellence in Brass and..."
+            },
+            {
+              "tag": "h3",
+              "text": "How Brass Components Are Revolutionizing Global Industries"
+            },
+            {
+              "tag": "h3",
+              "text": "5 Reasons to Choose Brixton Power for..."
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Brixton Power | Brass Manufacturing & Export",
+        "description": "Precision-engineered brass and metal components from Brixton Power Pvt Ltd."
+      },
+      "status": "draft"
+    },
+    "aboutus": {
+      "key": "aboutus",
+      "title": "About Us",
+      "intro": {
+        "eyebrow": "Company Overview",
+        "heading": "Brixton Power Pvt Ltd",
+        "paragraphs": [
+          "Incorporated on 14th August 2025, Brixton Power Pvt Ltd is a modern, forward-looking company rooted in the brass and metal industry. Though newly established, our directors bring over six decades of combined expertise through multiple successful ventures.",
+          "We are committed to precision, innovation, and trust, leveraging generational knowledge in casting, foundry, manufacturing, trading, and global supply chains. Brixton Power Pvt Ltd manufactures and exports high-quality brass and metal components for diverse industries worldwide."
+        ],
+        "image": {
+          "src": "/media/about/About-us-section.webp",
+          "alt": "Extruded brass rods and precision metal bars manufactured by Brixton Power Pvt Ltd",
+          "width": 838,
+          "height": 560
+        }
+      },
+      "roadmap": {
+        "eyebrow": "Why Brixton Power?",
+        "heading": "Our roadmap to success.",
+        "vision": {
+          "title": "Vision",
+          "description": "To establish Brixton Power Pvt Ltd as a global leader in brass and metal manufacturing, carrying forward decades-long excellence and innovation."
+        },
+        "mission": {
+          "title": "Mission",
+          "description": "To deliver high-quality, precision-engineered products that meet world-class standards, reinforcing India’s position in the global brass and metal export market."
+        }
+      },
+      "coreValues": {
+        "eyebrow": "Core Values",
+        "heading": "Excellence, trust, innovation.",
+        "description": "At Brixton Power Pvt Ltd, our core values define who we are and guide every decision we make. They form the foundation of our business and reflect our commitment to excellence, trust, and innovation.",
+        "items": [
+          {
+            "id": "value-01",
+            "title": "Legacy with Innovation"
+          },
+          {
+            "id": "value-02",
+            "title": "Integrity and Transparency"
+          },
+          {
+            "id": "value-03",
+            "title": "Quality without Compromise"
+          },
+          {
+            "id": "value-04",
+            "title": "Long-term Partnerships"
+          }
+        ]
+      },
+      "recognition": {
+        "eyebrow": "Certificate",
+        "heading": "Startup India Recognition – Certificate of Recognition",
+        "description": "Brixton Power Pvt. Ltd. is a DPIIT-recognized Startup under the Government of India’s Startup India initiative, certified for innovation in Technology Hardware & Electronics.",
+        "certificateImage": {
+          "src": "/media/about/BRIXTON-POWER-PRIVATE-LIMITED_page-0001.webp",
+          "alt": "DPIIT Startup India Certificate of Recognition DIPP223243 issued to Brixton Power Private Limited",
+          "width": 1755,
+          "height": 1240
+        },
+        "verifiedDetails": {
+          "certificateNumber": "DIPP223243",
+          "incorporatedOn": "14-08-2025",
+          "issuedOn": "26-09-2025",
+          "validUntil": "13-08-2035",
+          "issuer": "Department for Promotion of Industry and Internal Trade (DPIIT), Government of India"
+        }
+      },
+      "legacy": {
+        "eyebrow": "Our Legacy",
+        "heading": "Decades of expertise shaping the future.",
+        "intro": "Brixton Power Pvt Ltd is built on a rich heritage of excellence across multiple industries. Our foundation combines decades of expertise, innovation, and trust, forming the backbone of everything we do today. This legacy of excellence and innovation guides Brixton Power Pvt Ltd as we continue to deliver high-quality brass and metal components for global industries.",
+        "subheading": "Over the years, our family of companies has made significant contributions in various sectors:",
+        "companies": [
+          {
+            "id": "legacy-atul-casting",
+            "name": "Atul Casting Works",
+            "since": "Since 1959",
+            "description": "A pioneer in brass casting and foundry business in Jamnagar."
+          },
+          {
+            "id": "legacy-bd-enterprise",
+            "name": "B D Enterprise",
+            "since": "Since 1996",
+            "description": "Manufacturer and exporter of precision brass components."
+          },
+          {
+            "id": "legacy-nexfox",
+            "name": "Nexfox Venture Pvt Ltd",
+            "since": "Since 2017",
+            "description": "Engaged in food and defence supply and trading."
+          },
+          {
+            "id": "legacy-binal-shah",
+            "name": "Binal Shah Design Studio",
+            "since": null,
+            "description": "Interior design and creative solutions firm."
+          },
+          {
+            "id": "legacy-sastavala",
+            "name": "Sastavala",
+            "since": "Since 2015",
+            "description": "Food and e-commerce business with a growing online presence."
+          }
+        ]
+      },
+      "benefits": {
+        "eyebrow": "Our Advantage",
+        "heading": "Why Choose Brixton Power Pvt Ltd",
+        "items": [
+          {
+            "id": "adv-expertise",
+            "title": "Expertise",
+            "description": "Over six decades of cumulative experience in brass and metal manufacturing."
+          },
+          {
+            "id": "adv-infrastructure",
+            "title": "Modern Infrastructure",
+            "description": "Advanced machinery and skilled workforce for precision production."
+          },
+          {
+            "id": "adv-quality",
+            "title": "Quality Assurance",
+            "description": "Strict quality control to meet international standards."
+          },
+          {
+            "id": "adv-customization",
+            "title": "Customization",
+            "description": "Solutions tailored to exact client requirements."
+          },
+          {
+            "id": "adv-global-reach",
+            "title": "Global Reach",
+            "description": "Export-ready and compliant with international norms."
+          },
+          {
+            "id": "adv-trust",
+            "title": "Trust",
+            "description": "Transparent operations with long-term partnerships."
+          }
+        ]
+      },
+      "teamApproved": false,
+      "sections": [
+        {
+          "heading": "About Us Source Blocks",
+          "blocks": [
+            {
+              "tag": "h2",
+              "text": "About Us"
+            },
+            {
+              "tag": "h5",
+              "text": "Company Overview"
+            },
+            {
+              "tag": "h2",
+              "text": "Brixton Power Pvt Ltd"
+            },
+            {
+              "tag": "p",
+              "text": "Incorporated on 14th August 2025, Brixton Power Pvt Ltd is a modern, forward-looking company rooted in the brass and metal industry. Though newly established, our directors bring over six decades of combined expertise through multiple successful ventures."
+            },
+            {
+              "tag": "p",
+              "text": "We are committed to precision, innovation, and trust, leveraging generational knowledge in casting, foundry, manufacturing, trading, and global supply chains. Brixton Power Pvt Ltd manufactures and exports high-quality brass and metal components for diverse industries worldwide."
+            },
+            {
+              "tag": "h5",
+              "text": "Why Brixton Power?"
+            },
+            {
+              "tag": "h2",
+              "text": "Our roadmap to success."
+            },
+            {
+              "tag": "h4",
+              "text": "Vision"
+            },
+            {
+              "tag": "p",
+              "text": "To establish Brixton Power Pvt Ltd as a global leader in brass and metal manufacturing, carrying forward decades-long excellence and innovation."
+            },
+            {
+              "tag": "h4",
+              "text": "Mission"
+            },
+            {
+              "tag": "p",
+              "text": "To deliver high-quality, precision-engineered products that meet world-class standards, reinforcing India’s position in the global brass and metal export market."
+            },
+            {
+              "tag": "h4",
+              "text": "Legacy with Innovation"
+            },
+            {
+              "tag": "h4",
+              "text": "Integrity and Transparency"
+            },
+            {
+              "tag": "h4",
+              "text": "Quality without Compromise"
+            },
+            {
+              "tag": "h4",
+              "text": "Long-term Partnerships"
+            },
+            {
+              "tag": "h5",
+              "text": "Core Values"
+            },
+            {
+              "tag": "h2",
+              "text": "Excellence, trust, innovation."
+            },
+            {
+              "tag": "p",
+              "text": "At Brixton Power Pvt Ltd, our core values define who we are and guide every decision we make. They form the foundation of our business and reflect our commitment to excellence, trust, and innovation."
+            },
+            {
+              "tag": "h5",
+              "text": "Certificate"
+            },
+            {
+              "tag": "h2",
+              "text": "Startup India Recognition – Certificate of Recognition"
+            },
+            {
+              "tag": "p",
+              "text": "Brixton Power Pvt. Ltd. is a DPIIT-recognized Startup under the Government of India’s Startup India initiative, certified for innovation in Technology Hardware & Electronics."
+            },
+            {
+              "tag": "h5",
+              "text": "Our Legacy"
+            },
+            {
+              "tag": "h2",
+              "text": "Decades of expertise shaping the future."
+            },
+            {
+              "tag": "p",
+              "text": "Brixton Power Pvt Ltd is built on a rich heritage of excellence across multiple industries. Our foundation combines decades of expertise, innovation, and trust, forming the backbone of everything we do today.This legacy of excellence and innovation guides Brixton Power Pvt Ltd as we continue to deliver high-quality brass and metal components for global industries."
+            },
+            {
+              "tag": "span",
+              "text": "Over the years, our family of companies has made significant contributions in various sectors:"
+            },
+            {
+              "tag": "span",
+              "text": "Atul Casting Works (Since 1959): A pioneer in brass casting and foundry business in Jamnagar."
+            },
+            {
+              "tag": "span",
+              "text": "B D Enterprise (Since 1996): Manufacturer and exporter of precision brass components."
+            },
+            {
+              "tag": "span",
+              "text": "Nexfox Venture Pvt Ltd (Since 2017): Engaged in food and defence supply and trading."
+            },
+            {
+              "tag": "span",
+              "text": "Binal Shah Design Studio: Interior design and creative solutions firm."
+            },
+            {
+              "tag": "span",
+              "text": "Sastavala (Since 2015): Food and e-commerce business with a growing online presence."
+            },
+            {
+              "tag": "h5",
+              "text": "Our Advantage"
+            },
+            {
+              "tag": "h2",
+              "text": "Why Choose Brixton Power Pvt Ltd"
+            },
+            {
+              "tag": "span",
+              "text": "Expertise: Over six decades of cumulative experience in brass and metal manufacturing."
+            },
+            {
+              "tag": "span",
+              "text": "Modern Infrastructure: Advanced machinery and skilled workforce for precision production."
+            },
+            {
+              "tag": "span",
+              "text": "Quality Assurance: Strict quality control to meet international standards."
+            },
+            {
+              "tag": "span",
+              "text": "Customization: Solutions tailored to exact client requirements."
+            },
+            {
+              "tag": "span",
+              "text": "Global Reach: Export-ready and compliant with international norms."
+            },
+            {
+              "tag": "span",
+              "text": "Trust: Transparent operations with long-term partnerships."
+            },
+            {
+              "tag": "h5",
+              "text": "MEET OUR EXPERT TEAM"
+            },
+            {
+              "tag": "h2",
+              "text": "Decades of Expertise, Global Excellence"
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "About Us | Brixton Power",
+        "description": "Company overview, values, legacy, and recognition for Brixton Power Pvt Ltd."
+      },
+      "status": "draft"
+    },
+    "contactus": {
+      "key": "contactus",
+      "title": "Contact Us",
+      "eyebrow": "Send Us a Message",
+      "heading": "We’re Here to Assist You Anytime",
+      "mapEmbedUrl": null,
+      "sections": [
+        {
+          "heading": "Contact Us Source Blocks",
+          "blocks": [
+            {
+              "tag": "h2",
+              "text": "Contact Us"
+            },
+            {
+              "tag": "h3",
+              "text": "Email Address"
+            },
+            {
+              "tag": "p",
+              "text": "info@brixtonpower.in"
+            },
+            {
+              "tag": "h3",
+              "text": "Call Us"
+            },
+            {
+              "tag": "p",
+              "text": "+91 98989 67165"
+            },
+            {
+              "tag": "h3",
+              "text": "Office Address"
+            },
+            {
+              "tag": "p",
+              "text": "Second House, Street No. 47/48, Digvijay Plot, Jamnagar – 361005, Gujarat, India"
+            },
+            {
+              "tag": "h5",
+              "text": "Send Us a Message"
+            },
+            {
+              "tag": "h2",
+              "text": "We’re Here to Assist You Anytime"
+            },
+            {
+              "tag": "p",
+              "text": "Full name"
+            },
+            {
+              "tag": "p",
+              "text": "Email Address"
+            },
+            {
+              "tag": "p",
+              "text": "Phone Number"
+            },
+            {
+              "tag": "p",
+              "text": "Subject"
+            },
+            {
+              "tag": "p",
+              "text": "Message"
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Contact Us | Brixton Power",
+        "description": "Contact Brixton Power Pvt Ltd for B2B brass component enquiries."
+      },
+      "status": "draft"
+    },
+    "blogs": {
+      "key": "blogs",
+      "title": "Blogs",
+      "eyebrow": "Our Insights",
+      "heading": "Latest Articles & Industry Insights",
+      "sections": [
+        {
+          "heading": "Blogs Source Blocks",
+          "blocks": [
+            {
+              "tag": "h2",
+              "text": "Blogs"
+            },
+            {
+              "tag": "h3",
+              "text": "Innovations in Brass Manufacturing: From Foundry to Global Markets"
+            },
+            {
+              "tag": "h3",
+              "text": "5 Reasons to Choose Brixton Power for Your Brass & Metal Needs"
+            },
+            {
+              "tag": "h3",
+              "text": "How Brass Components Are Revolutionizing Global Industries"
+            },
+            {
+              "tag": "h3",
+              "text": "The Legacy of Excellence in Brass and Metal Manufacturing"
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Blogs | Brixton Power",
+        "description": "Articles from Brixton Power Pvt Ltd."
+      },
+      "status": "draft"
+    }
+  },
+  "categories": [
+    {
+      "id": "cat-agro-parts",
+      "name": "Agro Parts",
+      "slug": "agro-parts",
+      "legacyPath": "/product-category/agro-parts/",
+      "sortOrder": 1,
+      "image": null,
+      "productCount": 3,
+      "status": "draft"
+    },
+    {
+      "id": "cat-bolts",
+      "name": "Bolts",
+      "slug": "bolts",
+      "legacyPath": "/product-category/bolts/",
+      "sortOrder": 2,
+      "image": null,
+      "productCount": 10,
+      "status": "draft"
+    },
+    {
+      "id": "cat-brass-auto-parts",
+      "name": "Brass Auto Parts",
+      "slug": "brass-auto-parts",
+      "legacyPath": "/product-category/brass-auto-parts/",
+      "sortOrder": 3,
+      "image": null,
+      "productCount": 1,
+      "status": "draft"
+    },
+    {
+      "id": "cat-brass-electric-parts",
+      "name": "Brass Electric Parts",
+      "slug": "brass-electric-parts",
+      "legacyPath": "/product-category/brass-electric-parts/",
+      "sortOrder": 4,
+      "image": null,
+      "productCount": 1,
+      "status": "draft"
+    },
+    {
+      "id": "cat-brass-hardware-parts",
+      "name": "Brass Hardware Parts",
+      "slug": "brass-hardware-parts",
+      "legacyPath": "/product-category/brass-hardware-parts/",
+      "sortOrder": 5,
+      "image": null,
+      "productCount": 14,
+      "status": "draft"
+    },
+    {
+      "id": "cat-sanitary-parts",
+      "name": "Brass Sanitary Parts",
+      "slug": "sanitary-parts",
+      "legacyPath": "/product-category/sanitary-parts/",
+      "sortOrder": 6,
+      "image": null,
+      "productCount": 1,
+      "status": "draft"
+    },
+    {
+      "id": "cat-fasteners-nuts",
+      "name": "Fasteners Nuts",
+      "slug": "fasteners-nuts",
+      "legacyPath": "/product-category/fasteners-nuts/",
+      "sortOrder": 7,
+      "image": null,
+      "productCount": 12,
+      "status": "draft"
+    },
+    {
+      "id": "cat-gas-parts",
+      "name": "Gas Parts",
+      "slug": "gas-parts",
+      "legacyPath": "/product-category/gas-parts/",
+      "sortOrder": 8,
+      "image": null,
+      "productCount": 8,
+      "status": "draft"
+    }
+  ],
+  "products": [
+    {
+      "id": "grid-001",
+      "slug": "square-nuts",
+      "legacyPath": "/service/square-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Square Nuts",
+      "sortOrder": 1,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Square Nuts are fastening components featuring a four-sided shape that provides a larger surface area and improved grip compared to standard hex nuts. They are commonly used in applications where alignment, load distribution, and resistance to rotation are important. Square nuts are widely used in construction, machinery, and general hardware assemblies.",
+      "types": [
+        {
+          "name": "Standard Square Nuts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Metric Square Nuts",
+          "description": "Designed for metric threaded bolts",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Square Nuts",
+          "description": "Suitable for high-load applications",
+          "image": null
+        },
+        {
+          "name": "Thin Square Nuts",
+          "description": "Used in low-profile assemblies",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Construction and structural assemblies",
+            "Industrial machinery and equipment",
+            "Electrical panels and hardware fittings",
+            "Furniture and general hardware use"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Align nut properly with the bolt or threaded rod",
+            "Tighten evenly using appropriate tools",
+            "Use washers where additional load distribution is required"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect nuts periodically for loosening or thread wear",
+            "Replace nuts if deformation or damage is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Hex Nuts",
+          "items": [
+            "Better Grip: Less likely to rotate during tightening",
+            "Improved Load Distribution: Larger surface contact area",
+            "Suitable for Confined Spaces: Easier alignment in channels or slots"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Square Nuts | Brixton Power",
+        "description": "Square Nuts are fastening components featuring a four-sided shape that provides a larger surface area and improved grip compared to standard hex nuts. They are "
+      }
+    },
+    {
+      "id": "grid-002",
+      "slug": "lock-nuts",
+      "legacyPath": "/service/lock-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Lock Nuts",
+      "sortOrder": 2,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Lock Nuts are specially designed fasteners used to prevent loosening caused by vibration, movement, or torque. They provide secure and reliable fastening in mechanical, automotive, and industrial applications where standard nuts may loosen over time. Lock nuts ensure safety, stability, and long-lasting performance in demanding conditions.",
+      "types": [
+        {
+          "name": "Nylon Insert Lock Nuts",
+          "description": "Use a nylon ring to resist loosening",
+          "image": null
+        },
+        {
+          "name": "All-Metal Lock Nuts",
+          "description": "Designed for high-temperature and heavy-duty use",
+          "image": null
+        },
+        {
+          "name": "Serrated Lock Nuts",
+          "description": "Provide extra grip against the surface",
+          "image": null
+        },
+        {
+          "name": "Prevailing Torque Lock Nuts",
+          "description": "Maintain resistance during tightening",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Automotive and vehicle assemblies",
+            "Industrial machinery and equipment",
+            "Structural and mechanical installations",
+            "Electrical and vibration-prone applications"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size for proper locking action",
+            "Tighten to the recommended torque values",
+            "Avoid reusing lock nuts beyond their service life"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect lock nuts periodically for wear or reduced locking ability",
+            "Replace lock nuts if loosening is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Anti-Loosening: More secure than regular nuts",
+            "Vibration Resistant: Ideal for dynamic applications",
+            "Enhanced Safety: Reduces risk of component failure"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Lock Nuts | Brixton Power",
+        "description": "Lock Nuts are specially designed fasteners used to prevent loosening caused by vibration, movement, or torque. They provide secure and reliable fastening in mec"
+      }
+    },
+    {
+      "id": "grid-003",
+      "slug": "flange-nuts",
+      "legacyPath": "/service/flange-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Flange Nuts",
+      "sortOrder": 3,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Flange Nuts | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-004",
+      "slug": "round-nuts",
+      "legacyPath": "/service/round-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Round Nuts",
+      "sortOrder": 4,
+      "thumbnail": {
+        "src": "/media/products/Brass-Round-nut-300x141.png",
+        "alt": "Round Nuts",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Round Nuts are fastening components designed with a smooth, circular outer shape and internal threading for secure assembly. They are commonly used in applications where space is limited or where a clean, finished appearance is required. Round nuts provide reliable fastening while offering a compact and aesthetically pleasing design.",
+      "types": [
+        {
+          "name": "Standard Round Nuts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Spanner Round Nuts",
+          "description": "Designed for tightening with special spanner tools",
+          "image": null
+        },
+        {
+          "name": "Thin Round Nuts",
+          "description": "Suitable for low-profile assemblies",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Round Nuts",
+          "description": "Used in applications requiring higher strength",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Mechanical and industrial assemblies",
+            "Electrical panels and fittings",
+            "Furniture and decorative hardware",
+            "Automotive and equipment components"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Use the correct spanner or tightening tool",
+            "Ensure proper alignment with the threaded bolt",
+            "Tighten evenly to achieve secure fastening"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect nuts periodically for wear or loosening",
+            "Replace damaged or worn nuts promptly"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Hex Nuts",
+          "items": [
+            "Compact Design: Requires less space than hexagon nuts",
+            "Smooth Finish: Offers a cleaner and safer appearance",
+            "Suitable for Confined Areas: Ideal where tool access is limited"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Round Nuts | Brixton Power",
+        "description": "Round Nuts are fastening components designed with a smooth, circular outer shape and internal threading for secure assembly. They are commonly used in applicati"
+      }
+    },
+    {
+      "id": "grid-005",
+      "slug": "hexagon-nut",
+      "legacyPath": "/service/hexagon-nut/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Hexagon Nut",
+      "sortOrder": 5,
+      "thumbnail": {
+        "src": "/media/products/Standard-Brass-Hex-Nuts.png",
+        "alt": "Hexagon Nut",
+        "width": 1600,
+        "height": 752
+      },
+      "featuredImage": {
+        "src": "/media/products/Standard-Brass-Hex-Nuts.png",
+        "alt": "Hexagon Nut",
+        "width": 1600,
+        "height": 752
+      },
+      "overview": "Hexagon Nuts are one of the most commonly used fastening components, designed with a six-sided shape for easy tightening and loosening using standard tools. They are used with bolts and threaded rods to securely fasten parts in mechanical, electrical, and structural applications. Hexagon nuts offer reliable performance, durability, and versatility across a wide range of industries.",
+      "types": [
+        {
+          "name": "Standard Hexagon Nuts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Metric Hexagon Nuts",
+          "description": "Designed for metric threaded bolts",
+          "image": null
+        },
+        {
+          "name": "Fine Thread Hexagon Nuts",
+          "description": "Suitable for precision assemblies",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Hexagon Nuts",
+          "description": "Used in high-load applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Industrial machinery and equipment",
+            "Construction and structural assemblies",
+            "Automotive and mechanical systems",
+            "Electrical panels and hardware fittings"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select the correct nut size and thread type",
+            "Tighten evenly using appropriate tools",
+            "Use washers if required for load distribution"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect nuts periodically for loosening or thread wear",
+            "Replace nuts if threads are damaged or deformed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Nut Shapes",
+          "items": [
+            "Easy Tool Access: Six-sided design allows better grip",
+            "Versatile Use: Suitable for a wide range of applications",
+            "Strong & Reliable: Handles higher loads than round nuts"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Larger available",
+      "status": "draft",
+      "seo": {
+        "title": "Hexagon Nut | Brixton Power",
+        "description": "Hexagon Nuts are one of the most commonly used fastening components, designed with a six-sided shape for easy tightening and loosening using standard tools. The"
+      }
+    },
+    {
+      "id": "grid-006",
+      "slug": "plain-nuts",
+      "legacyPath": "/service/plain-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Plain Nuts",
+      "sortOrder": 6,
+      "thumbnail": {
+        "src": "/media/products/Brass-Plain-nut-300x141.png",
+        "alt": "Plain Nuts",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Plain Nuts are standard fastening components used with bolts and threaded rods to securely join parts in mechanical, electrical, and structural assemblies. Known for their simple design and reliable performance, plain nuts are widely used across various industries. They provide secure fastening where locking features are not required.",
+      "types": [
+        {
+          "name": "Hex Plain Nuts",
+          "description": "Most commonly used general-purpose nuts",
+          "image": null
+        },
+        {
+          "name": "Square Plain Nuts",
+          "description": "Provide better grip and load distribution",
+          "image": null
+        },
+        {
+          "name": "Metric Plain Nuts",
+          "description": "Designed for metric threaded bolts",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Plain Nuts",
+          "description": "Suitable for high-load applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Mechanical and structural assemblies",
+            "Industrial machinery and equipment",
+            "Electrical panels and fittings",
+            "Construction and general hardware use"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size for proper fit",
+            "Tighten evenly to achieve secure fastening",
+            "Use washers where additional load distribution is needed"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect nuts periodically for loosening or wear",
+            "Replace nuts if threads are damaged or stripped"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Locking Nuts",
+          "items": [
+            "Simple & Cost-Effective: More economical than special locking nuts",
+            "Easy Installation: Faster to install in standard applications",
+            "Versatile Use: Suitable for a wide range of assemblies"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Plain Nuts | Brixton Power",
+        "description": "Plain Nuts are standard fastening components used with bolts and threaded rods to securely join parts in mechanical, electrical, and structural assemblies. Know"
+      }
+    },
+    {
+      "id": "grid-007",
+      "slug": "wheel-nuts",
+      "legacyPath": "/service/wheel-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Wheel Nuts",
+      "sortOrder": 7,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Wheel Nuts are critical fastening components used to securely attach wheels to vehicle hubs, ensuring safety and stability during operation. Designed to withstand high loads, vibration, and varying road conditions, wheel nuts are manufactured with precision for reliable performance. They are commonly used in automobiles, commercial vehicles, and industrial equipment.",
+      "types": [
+        {
+          "name": "Hex Wheel Nuts",
+          "description": "Standard design used in most vehicles",
+          "image": null
+        },
+        {
+          "name": "Conical Seat Wheel Nuts",
+          "description": "Provide self-centering and secure seating",
+          "image": null
+        },
+        {
+          "name": "Spherical Seat Wheel Nuts",
+          "description": "Used for specific wheel designs",
+          "image": null
+        },
+        {
+          "name": "Locking Wheel Nuts",
+          "description": "Offer added security against wheel theft",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Passenger and commercial vehicles",
+            "Automotive service and maintenance",
+            "Industrial and utility vehicles",
+            "Heavy-duty machinery with wheeled assemblies"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size and seat type before installation",
+            "Tighten wheel nuts using recommended torque values",
+            "Re-check tightness after initial vehicle use"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect wheel nuts regularly for wear or corrosion",
+            "Replace damaged or stripped nuts immediately"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Fasteners",
+          "items": [
+            "High Strength: Designed to handle heavy loads and vibration",
+            "Secure Fit: Provides safer wheel mounting than regular nuts",
+            "Enhanced Safety: Reduces risk of wheel loosening during operation"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Wheel Nuts | Brixton Power",
+        "description": "Wheel Nuts are critical fastening components used to securely attach wheels to vehicle hubs, ensuring safety and stability during operation. Designed to withsta"
+      }
+    },
+    {
+      "id": "grid-008",
+      "slug": "special-nuts",
+      "legacyPath": "/service/special-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Special Nuts",
+      "sortOrder": 8,
+      "thumbnail": {
+        "src": "/media/products/Brass-Special-nut-300x141.png",
+        "alt": "Special Nuts",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Special Nuts are custom-designed fastening components developed to meet specific application requirements where standard nuts are not suitable. These nuts are manufactured in various shapes, sizes, and thread patterns to provide secure fastening, improved performance, and precise fit. Special nuts are widely used in industrial, automotive, electrical, and mechanical applications that demand customized solutions.",
+      "types": [
+        {
+          "name": "Custom Profile Nuts",
+          "description": "Manufactured as per drawings and specifications",
+          "image": null
+        },
+        {
+          "name": "Flanged Special Nuts",
+          "description": "Designed for better load distribution",
+          "image": null
+        },
+        {
+          "name": "Locking Special Nuts",
+          "description": "Prevent loosening in vibration-prone environments",
+          "image": null
+        },
+        {
+          "name": "Precision Special Nuts",
+          "description": "Used in high-accuracy assemblies",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Industrial machinery and equipment",
+            "Automotive and mechanical assemblies",
+            "Electrical and electronic components",
+            "Customized engineering and OEM applications"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Verify dimensions and thread specifications before installation",
+            "Verify dimensions and thread specifications before installation",
+            "Follow recommended torque values for secure fastening"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect special nuts periodically for wear or damage",
+            "Replace nuts if deformation or thread wear is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Custom Fit: Designed to meet exact application needs",
+            "Enhanced Performance: Performs better than standard nuts in specific uses",
+            "Versatile Applications: Suitable for complex and specialized assemblies"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Special Nuts | Brixton Power",
+        "description": "Special Nuts are custom-designed fastening components developed to meet specific application requirements where standard nuts are not suitable. These nuts are m"
+      }
+    },
+    {
+      "id": "grid-009",
+      "slug": "slotted-nuts",
+      "legacyPath": "/service/slotted-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Slotted Nuts",
+      "sortOrder": 9,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Slotted Nuts are specially designed fasteners featuring slots on the top that allow the use of a cotter pin for secure locking. This design helps prevent loosening caused by vibration or movement, making slotted nuts ideal for safety-critical applications. They are widely used in mechanical and automotive assemblies where reliability and secure fastening are essential.",
+      "types": [
+        {
+          "name": "Standard Slotted Nuts",
+          "description": "Used with cotter pins for basic locking",
+          "image": null
+        },
+        {
+          "name": "Fine Thread Slotted Nuts",
+          "description": "Suitable for precision and alignment applications",
+          "image": null
+        },
+        {
+          "name": "Metric Slotted Nuts",
+          "description": "Designed for metric threaded bolts",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Slotted Nuts",
+          "description": "Used in high-load and vibration-prone environments",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Automotive steering and suspension systems",
+            "Industrial machinery and equipment",
+            "Mechanical assemblies requiring anti-loosening protection",
+            "Agricultural and heavy-duty applications"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Align the nut slots with the bolt’s drilled hole",
+            "Insert and secure the cotter pin properly after tightening",
+            "Avoid over-tightening to maintain thread integrity"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect cotter pins and nut slots periodically",
+            "Replace slotted nuts if slots are worn or damaged"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Anti-Loosening Feature: More secure than regular hex nuts",
+            "Vibration Resistant: Ideal for moving or dynamic applications",
+            "Enhanced Safety: Provides reliable locking in critical assemblies"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "No image tag",
+      "status": "draft",
+      "seo": {
+        "title": "Slotted Nuts | Brixton Power",
+        "description": "Slotted Nuts are specially designed fasteners featuring slots on the top that allow the use of a cotter pin for secure locking. This design helps prevent loosen"
+      }
+    },
+    {
+      "id": "grid-010",
+      "slug": "collar-nuts",
+      "legacyPath": "/service/collar-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Collar Nuts",
+      "sortOrder": 10,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Collar Nuts are specialized fasteners designed with an integrated collar or flange that provides a larger bearing surface for improved load distribution. This design helps reduce surface damage and minimizes the need for separate washers. Collar nuts are commonly used in mechanical, automotive, and industrial applications where secure fastening and stability are required.",
+      "types": [
+        {
+          "name": "Standard Collar Nuts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Flanged Collar Nuts",
+          "description": "Provide better load distribution and stability",
+          "image": null
+        },
+        {
+          "name": "Fine Thread Collar Nuts",
+          "description": "Suitable for precision assemblies",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Collar Nuts",
+          "description": "Designed for high-load and vibration-prone environments",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Automotive and mechanical assemblies",
+            "Industrial machinery and equipment",
+            "Structural and hardware installations",
+            "Equipment requiring stable and secure fastening"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure the collar sits flush against the surface",
+            "Match thread size accurately with the bolt",
+            "Tighten evenly to maintain proper load distribution"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect collar and threads periodically for wear",
+            "Replace nuts showing deformation or corrosion"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Built-In Washer Effect: Eliminates the need for separate washers",
+            "Improved Load Distribution: Reduces risk of surface damage",
+            "Improved Load Distribution: Reduces risk of surface damage"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Collar Nuts | Brixton Power",
+        "description": "Collar Nuts are specialized fasteners designed with an integrated collar or flange that provides a larger bearing surface for improved load distribution. This d"
+      }
+    },
+    {
+      "id": "grid-011",
+      "slug": "wing-nuts",
+      "legacyPath": "/service/wing-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Wing Nuts",
+      "sortOrder": 11,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Wing Nuts are hand-operated fasteners designed for quick and easy tightening or loosening without the need for tools. Featuring two protruding “wings,” these nuts allow secure fastening while enabling frequent adjustments. Wing nuts are widely used in applications where convenience, speed, and reusability are important.",
+      "types": [
+        {
+          "name": "Standard Wing Nuts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Butterfly Wing Nuts",
+          "description": "Designed for easy grip and operation",
+          "image": null
+        },
+        {
+          "name": "Metric Wing Nuts",
+          "description": "Suitable for metric threaded bolts",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Wing Nuts",
+          "description": "Used in applications requiring higher strength",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Furniture and temporary fixtures",
+            "Electrical and lighting fittings",
+            "Industrial equipment requiring frequent adjustment",
+            "DIY, maintenance, and assembly tasks"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size for smooth fitting",
+            "Hand-tighten evenly for secure fastening",
+            "Avoid excessive force to prevent thread damage"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Keep threads clean for easy operation",
+            "Replace nuts if wings are bent or damaged"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Tool-Free Operation: Faster and easier than hex nuts",
+            "Reusable & Adjustable: Ideal for frequent assembly and disassembly",
+            "Convenient Design: Saves time in maintenance and setup"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Wing Nuts | Brixton Power",
+        "description": "Wing Nuts are hand-operated fasteners designed for quick and easy tightening or loosening without the need for tools. Featuring two protruding “wings,” these nu"
+      }
+    },
+    {
+      "id": "grid-012",
+      "slug": "castle-nuts",
+      "legacyPath": "/service/castle-nuts/",
+      "categorySlug": "fasteners-nuts",
+      "name": "Castle Nuts",
+      "sortOrder": 12,
+      "thumbnail": {
+        "src": "/media/products/Brass-Castle-Nuts-300x141.png",
+        "alt": "Castle Nuts",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Castle Nuts are specialized fasteners designed with slots (notches) on the top to allow secure locking using a cotter pin. They are widely used in mechanical and automotive applications where preventing loosening due to vibration is critical. Manufactured from high-quality materials, castle nuts offer strength, reliability, and long service life under demanding conditions.",
+      "types": [
+        {
+          "name": "Standard Castle Nuts",
+          "description": "Used with bolts and cotter pins for secure locking",
+          "image": null
+        },
+        {
+          "name": "Slotted Castle Nuts",
+          "description": "Designed for precise alignment with cotter pins",
+          "image": null
+        },
+        {
+          "name": "Fine Thread Castle Nuts",
+          "description": "Suitable for applications requiring precise adjustment",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Castle Nuts",
+          "description": "Used in high-load and vibration-prone environments",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Automotive suspension and steering systems",
+            "Industrial machinery and equipment",
+            "Mechanical assemblies requiring vibration resistance",
+            "Agricultural and heavy-duty equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Align nut slots properly with the drilled bolt hole",
+            "Insert and secure cotter pin correctly after tightening",
+            "Avoid over-tightening to maintain thread integrity"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect cotter pins and nuts periodically for wear",
+            "Replace damaged or corroded nuts immediately"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Nuts",
+          "items": [
+            "Anti-Loosening Design: More secure than regular hex nuts",
+            "Vibration Resistant: Ideal for dynamic and moving assemblies",
+            "Enhanced Safety: Provides added locking assurance"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Castle Nuts | Brixton Power",
+        "description": "Castle Nuts are specialized fasteners designed with slots (notches) on the top to allow secure locking using a cotter pin. They are widely used in mechanical an"
+      }
+    },
+    {
+      "id": "grid-013",
+      "slug": "pipe-fittings",
+      "legacyPath": "/service/pipe-fittings/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Pipe Fittings",
+      "sortOrder": 13,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Pipe Fittings are essential components used to connect, control, and redirect piping systems in plumbing, industrial, and mechanical applications. Manufactured from high-quality materials such as brass, stainless steel, or PVC, pipe fittings provide durability, leak-proof performance, and long-term reliability. They ensure efficient flow and secure connections across various piping networks.",
+      "types": [
+        {
+          "name": "Elbow Fittings",
+          "description": "Change the direction of pipe flow",
+          "image": null
+        },
+        {
+          "name": "Tee Fittings",
+          "description": "Connect three pipes at a junction",
+          "image": null
+        },
+        {
+          "name": "Reducer Fittings",
+          "description": "Join pipes of different diameters",
+          "image": null
+        },
+        {
+          "name": "Coupling Fittings",
+          "description": "Connect two straight pipes for continuous flow",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Plumbing systems in residential and commercial buildings",
+            "Industrial piping and machinery",
+            "Water supply and drainage systems",
+            "HVAC and fluid transportation systems"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select fittings compatible with pipe material and size",
+            "Use thread sealant or tape to prevent leaks",
+            "Tighten fittings securely without over-stressing threads"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect joints periodically for leaks or corrosion",
+            "Clean fittings to remove dirt or scale buildup"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Materials",
+          "items": [
+            "Corrosion Resistant: Performs better than steel in wet environments",
+            "Durable & Reliable: Longer lifespan compared to plastic alternatives",
+            "Cost-Effective: Offers a balance of strength, performance, and affordability"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Pipe Fittings | Brixton Power",
+        "description": "Pipe Fittings are essential components used to connect, control, and redirect piping systems in plumbing, industrial, and mechanical applications. Manufactured "
+      }
+    },
+    {
+      "id": "grid-014",
+      "slug": "curtain-fittings",
+      "legacyPath": "/service/curtain-fittings/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Curtain Fittings",
+      "sortOrder": 14,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Curtain Fittings are essential hardware components used to hang, support, and operate curtains in homes, offices, and commercial spaces. Made from high-quality materials such as brass, stainless steel, or aluminum, these fittings provide durability, smooth operation, and aesthetic appeal. Curtain fittings are designed to ensure long-lasting performance while complementing interior decor.",
+      "types": [
+        {
+          "name": "Curtain Rods",
+          "description": "Provide sturdy support for curtains of various weights",
+          "image": null
+        },
+        {
+          "name": "Curtain Brackets",
+          "description": "Secure rods to walls or ceilings",
+          "image": null
+        },
+        {
+          "name": "Curtain Rings and Hooks",
+          "description": "Facilitate smooth opening and closing of curtains",
+          "image": null
+        },
+        {
+          "name": "Finials",
+          "description": "Decorative end pieces that enhance the visual appeal",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential homes and apartments",
+            "Offices and commercial buildings",
+            "Hotels and hospitality projects",
+            "Public and institutional spaces"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Measure accurately to select the correct rod length",
+            "Ensure brackets are level and securely fixed",
+            "Use appropriate fasteners for wall or ceiling type"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean rods, brackets, and rings regularly to maintain finish",
+            "Inspect brackets and screws periodically for stability"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Basic Fittings",
+          "items": [
+            "Durable & Reliable: Lasts longer than low-quality curtain hardware",
+            "Smooth Operation: Enables effortless opening and closing of curtains",
+            "Aesthetic Appeal: Adds style and elegance to interiors"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Curtain Fittings | Brixton Power",
+        "description": "Curtain Fittings are essential hardware components used to hang, support, and operate curtains in homes, offices, and commercial spaces. Made from high-quality "
+      }
+    },
+    {
+      "id": "grid-015",
+      "slug": "locks",
+      "legacyPath": "/service/locks/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Locks",
+      "sortOrder": 15,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Locks are essential hardware components used to secure doors, windows, cabinets, and enclosures. Designed for reliability and durability, locks provide safety, privacy, and controlled access in residential, commercial, and industrial applications. High-quality locks offer smooth operation, resistance to tampering, and long-lasting performance.",
+      "types": [
+        {
+          "name": "Cylinder Locks",
+          "description": "Deadbolt Locks – Provides enhanced security for residential and commercial doorsWidely used for doors and cabinets with key access",
+          "image": null
+        },
+        {
+          "name": "Deadbolt Locks",
+          "description": "Provides enhanced security for residential and commercial doors",
+          "image": null
+        },
+        {
+          "name": "Padlocks",
+          "description": "Portable and versatile locking solution",
+          "image": null
+        },
+        {
+          "name": "Cam Locks",
+          "description": "Ideal for cabinets, drawers, and furniture",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential doors and windows",
+            "Office and commercial buildings",
+            "Cabinets and storage units",
+            "Industrial enclosures and equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure compatibility with door or cabinet thickness",
+            "Align lock components accurately before fixing",
+            "Tighten screws and fasteners securely for proper function"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Lubricate keyholes and moving parts periodically",
+            "Check lock alignment and fasteners regularly"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Security Solutions",
+          "items": [
+            "Enhanced Security: Provides controlled access and protection",
+            "Durable Construction: Longer lifespan than low-quality locking solutions",
+            "Reliable Operation: Smooth and consistent performance with repeated use"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Locks | Brixton Power",
+        "description": "Locks are essential hardware components used to secure doors, windows, cabinets, and enclosures. Designed for reliability and durability, locks provide safety, "
+      }
+    },
+    {
+      "id": "grid-016",
+      "slug": "glass-fittings",
+      "legacyPath": "/service/glass-fittings/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Glass Fittings",
+      "sortOrder": 16,
+      "thumbnail": {
+        "src": "/media/products/Brass-Glass-Fittings-300x141.png",
+        "alt": "Glass Fittings",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Glass Fittings are essential hardware components designed to securely hold, support, and enhance glass panels in doors, windows, partitions, and furniture. Made from high-quality materials such as brass, stainless steel, or aluminum, these fittings provide durability, safety, and a modern aesthetic. Glass fittings are widely used in residential, commercial, and office spaces for both functional and decorative purposes.",
+      "types": [
+        {
+          "name": "Glass Clamps",
+          "description": "Hold glass panels firmly in place",
+          "image": null
+        },
+        {
+          "name": "Glass Standoffs",
+          "description": "Provide spacing and support for glass installations",
+          "image": null
+        },
+        {
+          "name": "Glass Door Handles",
+          "description": "Facilitate easy operation of glass doors",
+          "image": null
+        },
+        {
+          "name": "Glass Hinges",
+          "description": "Enable smooth opening and closing of glass doors",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Glass doors and partitions in offices",
+            "Shower enclosures and bathrooms",
+            "Balustrades and railings",
+            "Display cabinets and furniture"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure glass thickness compatibility with fittings",
+            "Align fittings accurately before securing",
+            "Use proper fasteners and anchors for stability"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean fittings regularly to maintain shine and appearance",
+            "Inspect fasteners and connections periodically for safety"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Basic Fittings",
+          "items": [
+            "Enhanced Safety: Provides secure support for glass panels",
+            "Durable & Reliable: Lasts longer than low-grade alternatives",
+            "Modern Aesthetics: Enhances the visual appeal of interiors"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Glass Fittings | Brixton Power",
+        "description": "Glass Fittings are essential hardware components designed to securely hold, support, and enhance glass panels in doors, windows, partitions, and furniture. Made"
+      }
+    },
+    {
+      "id": "grid-017",
+      "slug": "bathroom-fittings-and-accessories",
+      "legacyPath": "/service/bathroom-fittings-and-accessories/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Bathroom Fittings and Accessories",
+      "sortOrder": 17,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Bathroom Fittings and Accessories are essential components designed to enhance functionality, safety, and aesthetics in bathrooms. Made from high-quality materials, these fittings offer durability, corrosion resistance, and long-lasting performance. Suitable for residential, commercial, and hospitality applications, bathroom fittings and accessories provide convenience and a modern finish.",
+      "types": [
+        {
+          "name": "Taps and Faucets",
+          "description": "For water supply and controlled flow",
+          "image": null
+        },
+        {
+          "name": "Shower Heads and Jet Sprays",
+          "description": "Provide efficient and comfortable water delivery",
+          "image": null
+        },
+        {
+          "name": "Soap Holders and Towel Rails",
+          "description": "Organize and maintain cleanliness",
+          "image": null
+        },
+        {
+          "name": "Bathroom Hooks and Stands",
+          "description": "For added convenience and accessibility",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential bathrooms and toilets",
+            "Hotels and hospitality projects",
+            "Commercial washrooms",
+            "Apartments and housing developments"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure proper water inlet and outlet connections",
+            "Use quality fittings and seals to prevent leakage",
+            "Fix accessories securely for safe and reliable use"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean fittings regularly to maintain finish and hygiene",
+            "Inspect connections and moving parts periodically for leaks or wear"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Basic Fittings",
+          "items": [
+            "Durable & Reliable: Lasts longer than low-grade materials",
+            "Corrosion Resistant: Performs well in wet and humid environments",
+            "Modern Aesthetics: Enhances the look and feel of bathrooms"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "No image tag",
+      "status": "draft",
+      "seo": {
+        "title": "Bathroom Fittings and Accessories | Brixton Power",
+        "description": "Bathroom Fittings and Accessories are essential components designed to enhance functionality, safety, and aesthetics in bathrooms. Made from high-quality materi"
+      }
+    },
+    {
+      "id": "grid-018",
+      "slug": "cabinet-fittings",
+      "legacyPath": "/service/cabinet-fittings/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Cabinet Fittings",
+      "sortOrder": 18,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Cabinet Fittings are essential hardware components used to ensure smooth operation, functionality, and enhanced appearance of cabinets and storage units. Designed for durability and ease of use, cabinet fittings play a key role in residential, commercial, and industrial furniture applications. High-quality cabinet fittings offer reliable performance, long service life, and a refined finish.",
+      "types": [
+        {
+          "name": "Cabinet Hinges",
+          "description": "Allow smooth opening and closing of cabinet doors",
+          "image": null
+        },
+        {
+          "name": "Cabinet Knobs and Handles",
+          "description": "Used for easy grip and operation",
+          "image": null
+        },
+        {
+          "name": "Drawer Slides",
+          "description": "Enable smooth and controlled drawer movement",
+          "image": null
+        },
+        {
+          "name": "Cabinet Locks",
+          "description": "Provide safety and secure storage",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Kitchen cabinets and modular furniture",
+            "Wardrobes and storage units",
+            "Office and commercial furniture",
+            "Retail display cabinets"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure accurate measurements before installation",
+            "Align fittings properly for smooth operation",
+            "Use suitable screws and fasteners for secure fixing"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean fittings periodically to maintain finish",
+            "Inspect moving parts regularly to ensure proper functioning"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Basic Hardware",
+          "items": [
+            "Smooth Operation: Enhances ease of use and comfort",
+            "Durable Performance: Longer lifespan than low-grade fittings",
+            "Improved Aesthetics: Provides a clean and professional look"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Cabinet Fittings | Brixton Power",
+        "description": "Cabinet Fittings are essential hardware components used to ensure smooth operation, functionality, and enhanced appearance of cabinets and storage units. Design"
+      }
+    },
+    {
+      "id": "grid-019",
+      "slug": "tower-bolt",
+      "legacyPath": "/service/tower-bolt/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Tower Bolt",
+      "sortOrder": 19,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Tower Bolts are essential door and window fittings used to provide secure locking and controlled movement. Designed for durability and ease of use, tower bolts are commonly used in residential, commercial, and industrial applications. High-quality tower bolts offer smooth sliding action, reliable locking, and long-lasting performance.",
+      "types": [
+        {
+          "name": "Straight Tower Bolt",
+          "description": "Standard design for doors and windows",
+          "image": null
+        },
+        {
+          "name": "Barrel Tower Bolt",
+          "description": "Provides smooth and stable locking",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Tower Bolt",
+          "description": "Suitable for high-traffic and industrial use",
+          "image": null
+        },
+        {
+          "name": "Concealed Tower Bolt",
+          "description": "Installed discreetly for a clean appearance",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential doors and windows",
+            "Cabinets and cupboards",
+            "Commercial buildings and offices",
+            "Industrial enclosures and shutters"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Align bolt and socket properly before fixing",
+            "Ensure smooth sliding movement after installation",
+            "Fix securely using appropriate screws"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Lubricate sliding parts periodically",
+            "Inspect fasteners to ensure firm locking"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Locks",
+          "items": [
+            "Simple & Reliable: Easier to use than complex locking systems",
+            "Durable Construction: Long-lasting compared to plastic latches",
+            "Cost-Effective: Affordable solution for basic security needs"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Tower Bolt | Brixton Power",
+        "description": "Tower Bolts are essential door and window fittings used to provide secure locking and controlled movement. Designed for durability and ease of use, tower bolts "
+      }
+    },
+    {
+      "id": "grid-020",
+      "slug": "pull-handles",
+      "legacyPath": "/service/pull-handles/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Pull Handles",
+      "sortOrder": 20,
+      "thumbnail": {
+        "src": "/media/products/Pull-Handles-300x141.png",
+        "alt": "Pull Handles",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Pull Handles are functional hardware fittings designed for easy opening and closing of doors, drawers, cabinets, and panels. Known for their simple operation and strong grip, pull handles are widely used in residential, commercial, and industrial applications. High-quality pull handles offer durability, corrosion resistance, and a clean, modern appearance suitable for everyday use.",
+      "types": [
+        {
+          "name": "Door Pull Handles",
+          "description": "Used for main doors and entryways",
+          "image": null
+        },
+        {
+          "name": "Cabinet Pull Handles",
+          "description": "Suitable for cabinets and drawers",
+          "image": null
+        },
+        {
+          "name": "Glass Door Pull Handles",
+          "description": "Designed for glass and sliding doors",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Pull Handles",
+          "description": "Used in industrial and high-traffic areas",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential doors and furniture",
+            "Commercial buildings and offices",
+            "Hotels and hospitality projects",
+            "Industrial equipment and enclosures"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct handle size and hole spacing",
+            "Align handles properly before tightening",
+            "Use suitable fasteners for secure fixing"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean handles regularly to maintain finish",
+            "Check fixing screws periodically for tightness"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Knobs",
+          "items": [
+            "Better Grip: Easier to hold compared to small knobs",
+            "Modern Look: Enhances the appearance of doors and furniture",
+            "Durable Design: Suitable for frequent and heavy use"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Pull Handles | Brixton Power",
+        "description": "Pull Handles are functional hardware fittings designed for easy opening and closing of doors, drawers, cabinets, and panels. Known for their simple operation an"
+      }
+    },
+    {
+      "id": "grid-021",
+      "slug": "stoppers",
+      "legacyPath": "/service/stoppers/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Stoppers",
+      "sortOrder": 21,
+      "thumbnail": {
+        "src": "/media/products/Stoppers-300x141.png",
+        "alt": "Stoppers",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Stoppers | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-022",
+      "slug": "doors-and-windows-fittings",
+      "legacyPath": "/service/doors-and-windows-fittings/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Doors and Windows Fittings",
+      "sortOrder": 22,
+      "thumbnail": {
+        "src": "/media/products/Doors-And-Windows-fittings-300x141.png",
+        "alt": "Doors and Windows Fittings",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Doors and Windows Fittings are essential hardware components used to ensure smooth operation, safety, and durability of doors and windows. These fittings enhance functionality while also contributing to the overall appearance of residential, commercial, and industrial spaces. High-quality doors and windows fittings provide reliable performance, long service life, and ease of use in everyday applications.",
+      "types": [
+        {
+          "name": "Hinges",
+          "description": "Allow smooth opening and closing of doors and windows",
+          "image": null
+        },
+        {
+          "name": "Handles and Knobs",
+          "description": "Used for easy operation and grip",
+          "image": null
+        },
+        {
+          "name": "Locks and Latches",
+          "description": "Provide safety and secure closure",
+          "image": null
+        },
+        {
+          "name": "Stays and Stoppers",
+          "description": "Control movement and positioning",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential homes and apartments",
+            "Commercial buildings and offices",
+            "Hotels and hospitality projects",
+            "Industrial and institutional structures"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select fittings compatible with door or window type",
+            "Ensure proper alignment before fixing",
+            "Use suitable screws and fasteners for secure installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean fittings periodically to maintain finish",
+            "Inspect moving parts and fasteners regularly"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Basic Fittings",
+          "items": [
+            "Smooth Operation: Provides better functionality and ease of use",
+            "Enhanced Durability: Lasts longer than low-grade hardware",
+            "Improved Aesthetics: Offers a refined and professional finish"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Doors and Windows Fittings | Brixton Power",
+        "description": "Doors and Windows Fittings are essential hardware components used to ensure smooth operation, safety, and durability of doors and windows. These fittings enhanc"
+      }
+    },
+    {
+      "id": "grid-023",
+      "slug": "cabinet-knob",
+      "legacyPath": "/service/cabinet-knob/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Cabinet Knob",
+      "sortOrder": 23,
+      "thumbnail": {
+        "src": "/media/products/Cabinet-Knob-300x141.png",
+        "alt": "Cabinet Knob",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Cabinet Knobs are decorative and functional hardware fittings used to open and close cabinets, drawers, and cupboards with ease. Designed to enhance both usability and appearance, cabinet knobs are widely used in residential and commercial furniture. High-quality cabinet knobs offer durability, a comfortable grip, and long-lasting finish, making them ideal for everyday use.",
+      "types": [
+        {
+          "name": "Round Cabinet Knobs",
+          "description": "Classic and versatile design",
+          "image": null
+        },
+        {
+          "name": "Square Cabinet Knobs",
+          "description": "Modern and contemporary appearance",
+          "image": null
+        },
+        {
+          "name": "Decorative Cabinet Knobs",
+          "description": "Designed to enhance interior aesthetics",
+          "image": null
+        },
+        {
+          "name": "Minimalist Cabinet Knobs",
+          "description": "Simple design for clean finishes",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Kitchen cabinets and drawers",
+            "Wardrobes and cupboards",
+            "Office and commercial furniture",
+            "Home and interior decor projects"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Mark drilling points accurately for proper alignment",
+            "Use appropriate screws for secure fixing",
+            "Tighten knobs firmly without over-tightening"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean knobs regularly to maintain appearance",
+            "Check fittings periodically to ensure they remain tight"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Handles",
+          "items": [
+            "Compact Design: Requires less space compared to long handles",
+            "Easy Installation: Faster to install than complex hardware fittings",
+            "Stylish Appearance: Enhances furniture aesthetics with minimal effort"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Cabinet Knob | Brixton Power",
+        "description": "Cabinet Knobs are decorative and functional hardware fittings used to open and close cabinets, drawers, and cupboards with ease. Designed to enhance both usabil"
+      }
+    },
+    {
+      "id": "grid-024",
+      "slug": "window-handles",
+      "legacyPath": "/service/window-handles/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Window Handles",
+      "sortOrder": 24,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Window Handles are essential hardware components used for opening, closing, and securing windows with ease and safety. Designed to provide smooth operation and a comfortable grip, window handles play an important role in both functionality and appearance. High-quality window handles offer durability, corrosion resistance, and reliable performance for residential, commercial, and industrial applications.",
+      "types": [
+        {
+          "name": "Casement Window Handles",
+          "description": "Commonly used for side-hinged windows",
+          "image": null
+        },
+        {
+          "name": "Espag Window Handles",
+          "description": "Suitable for modern multi-locking systems",
+          "image": null
+        },
+        {
+          "name": "Tilt and Turn Handles",
+          "description": "Designed for tilt-and-turn window mechanisms",
+          "image": null
+        },
+        {
+          "name": "Lockable Window Handles",
+          "description": "Provide added safety and security",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential homes and apartments",
+            "Commercial buildings and offices",
+            "Hotels and hospitality projects",
+            "UPVC, aluminum, and wooden windows"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure handle compatibility with window type and mechanism",
+            "Align the spindle correctly before fixing",
+            "Tighten screws securely for smooth operation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean handles regularly to maintain finish",
+            "Check locking mechanism periodically for proper functioning"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Window Fittings",
+          "items": [
+            "Easy Operation: Provides smooth and controlled window movement",
+            "Enhanced Safety: Lockable options offer better security",
+            "Long Service Life: More durable than low-grade plastic fittings"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Window Handles | Brixton Power",
+        "description": "Window Handles are essential hardware components used for opening, closing, and securing windows with ease and safety. Designed to provide smooth operation and "
+      }
+    },
+    {
+      "id": "grid-025",
+      "slug": "door-knob",
+      "legacyPath": "/service/door-knob/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Door Knob",
+      "sortOrder": 25,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Door Knobs are essential hardware fittings used for opening and closing doors while providing secure grip and smooth operation. Designed for both functionality and aesthetics, door knobs are widely used in residential, commercial, and industrial spaces. High-quality door knobs offer durability, corrosion resistance, and reliable performance, making them suitable for daily use.",
+      "types": [
+        {
+          "name": "Round Door Knobs",
+          "description": "Classic design suitable for most doors",
+          "image": null
+        },
+        {
+          "name": "Lever Door Knobs",
+          "description": "Easy to operate and ergonomic in design",
+          "image": null
+        },
+        {
+          "name": "Mortise Door Knobs",
+          "description": "Used with mortise lock systems",
+          "image": null
+        },
+        {
+          "name": "Decorative Door Knobs",
+          "description": "Designed for enhanced visual appeal",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Residential homes and apartments",
+            "Offices and commercial buildings",
+            "Hotels and hospitality projects",
+            "Interior and exterior doors"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure door thickness compatibility before installation",
+            "Align knob and latch mechanism properly",
+            "Tighten screws securely to avoid loosening"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean the surface regularly to maintain finish",
+            "Check fixing screws periodically for tightness"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Door Handles",
+          "items": [
+            "Easy Operation: Simple and comfortable to use",
+            "Durable Construction: Longer lifespan compared to plastic handles",
+            "Aesthetic Appeal: Offers better design flexibility than standard pull handles"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Door Knob | Brixton Power",
+        "description": "Door Knobs are essential hardware fittings used for opening and closing doors while providing secure grip and smooth operation. Designed for both functionality "
+      }
+    },
+    {
+      "id": "grid-026",
+      "slug": "hinges",
+      "legacyPath": "/service/hinges/",
+      "categorySlug": "brass-hardware-parts",
+      "name": "Hinges",
+      "sortOrder": 26,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Hinges are essential hardware components used to connect and support doors, panels, cabinets, and enclosures while allowing smooth opening and closing movement. Manufactured using durable materials, hinges provide strength, stability, and long-term performance. They are widely used in residential, commercial, and industrial applications where reliable operation and proper alignment are required.",
+      "types": [
+        {
+          "name": "Butt Hinges",
+          "description": "Commonly used for doors and cabinets",
+          "image": null
+        },
+        {
+          "name": "Concealed Hinges",
+          "description": "Provide a clean and modern appearance",
+          "image": null
+        },
+        {
+          "name": "Piano Hinges",
+          "description": "Suitable for long and continuous support",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Hinges",
+          "description": "Designed for high-load and industrial applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Doors and cabinets",
+            "Electrical enclosures and panels",
+            "Furniture and storage units",
+            "Industrial equipment and machinery"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure proper alignment before fixing the hinges",
+            "Use suitable screws based on door or panel material",
+            "Tighten fasteners evenly for smooth operation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Lubricate hinge joints periodically for smooth movement",
+            "Check screws regularly to ensure they remain tight"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Materials",
+          "items": [
+            "Smooth Operation: Provides better movement compared to sliding fittings",
+            "Strong & Reliable: Offers better load-bearing capacity than plastic fittings",
+            "Long Service Life: Durable construction ensures extended usability"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Hinges | Brixton Power",
+        "description": "Hinges are essential hardware components used to connect and support doors, panels, cabinets, and enclosures while allowing smooth opening and closing movement."
+      }
+    },
+    {
+      "id": "grid-027",
+      "slug": "agricultural-pump-parts",
+      "legacyPath": "/service/agricultural-pump-parts/",
+      "categorySlug": "agro-parts",
+      "name": "Agricultural Pump Parts",
+      "sortOrder": 27,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Agricultural Pump Parts are essential components used in water pumping systems for farming and irrigation applications. These parts ensure efficient water flow, reliable performance, and long service life of agricultural pumps. Designed to operate under demanding outdoor and field conditions, agricultural pump parts help maintain consistent irrigation and water supply.",
+      "types": [
+        {
+          "name": "Pump Impellers",
+          "description": "Drive water flow within the pump",
+          "image": null
+        },
+        {
+          "name": "Pump Shafts and Sleeves",
+          "description": "Support smooth rotation and alignment",
+          "image": null
+        },
+        {
+          "name": "Pump Bushes and Bearings",
+          "description": "Reduce friction and wear",
+          "image": null
+        },
+        {
+          "name": "Pump Connectors and Fittings",
+          "description": "Ensure secure pipe connections",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Agricultural irrigation and water supply systems",
+            "Borewell and surface water pumps",
+            "Drip and sprinkler irrigation setups",
+            "Farming and rural water management"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct part compatibility with pump model",
+            "Align components properly during assembly",
+            "Test pump operation after installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect pump parts regularly for wear or damage",
+            "Replace worn components to maintain pump efficiency"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Low-Grade Parts",
+          "items": [
+            "Reliable Performance: Ensures smooth pump operation",
+            "Long Service Life: Withstands continuous agricultural use",
+            "Reduced Downtime: Minimizes pump failure and maintenance issues"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "No image tag",
+      "status": "draft",
+      "seo": {
+        "title": "Agricultural Pump Parts | Brixton Power",
+        "description": "Agricultural Pump Parts are essential components used in water pumping systems for farming and irrigation applications. These parts ensure efficient water flow,"
+      }
+    },
+    {
+      "id": "grid-028",
+      "slug": "sprinkler-parts",
+      "legacyPath": "/service/sprinkler-parts/",
+      "categorySlug": "agro-parts",
+      "name": "Sprinkler Parts",
+      "sortOrder": 28,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Sprinkler Parts | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-029",
+      "slug": "brass-spray-nozzles",
+      "legacyPath": "/service/brass-spray-nozzles/",
+      "categorySlug": "agro-parts",
+      "name": "Brass Spray Nozzles",
+      "sortOrder": 29,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Brass Spray Nozzles are precision-engineered components designed to control and distribute liquid flow in the form of spray patterns. Manufactured from high-quality brass, these nozzles offer excellent corrosion resistance, durability, and consistent performance. They are widely used in industrial, agricultural, cleaning, and cooling applications where reliable spray control is required.",
+      "types": [
+        {
+          "name": "Full Cone Spray Nozzles",
+          "description": "Provide uniform spray coverage",
+          "image": null
+        },
+        {
+          "name": "Hollow Cone Spray Nozzles",
+          "description": "Suitable for fine mist and cooling",
+          "image": null
+        },
+        {
+          "name": "Flat Fan Spray Nozzles",
+          "description": "Deliver even spray in a flat pattern",
+          "image": null
+        },
+        {
+          "name": "Jet Spray Nozzles",
+          "description": "Produce focused and high-pressure spray",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Agricultural spraying and irrigation systems",
+            "Industrial cleaning and washing operations",
+            "Cooling and dust suppression systems",
+            "Chemical processing and fluid handling"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select nozzle type based on required spray pattern and flow rate",
+            "Ensure proper thread fitting to avoid leakage",
+            "Align nozzle correctly for effective spray distribution"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean nozzles regularly to prevent clogging",
+            "Inspect for wear or blockage and replace if necessary"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Plastic Nozzles",
+          "items": [
+            "High Durability: Longer service life than plastic nozzles",
+            "Corrosion Resistant: Performs well in harsh environments",
+            "Consistent Performance: Maintains spray accuracy over time"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Brass Spray Nozzles | Brixton Power",
+        "description": "Brass Spray Nozzles are precision-engineered components designed to control and distribute liquid flow in the form of spray patterns. Manufactured from high-qua"
+      }
+    },
+    {
+      "id": "grid-030",
+      "slug": "quick-connectors",
+      "legacyPath": "/service/quick-connectors/",
+      "categorySlug": "gas-parts",
+      "name": "Quick Connectors",
+      "sortOrder": 30,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Quick-connectors.png",
+        "alt": "Quick Connectors",
+        "width": 1600,
+        "height": 752
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Gas-Quick-connectors.png",
+        "alt": "Quick Connectors",
+        "width": 1600,
+        "height": 752
+      },
+      "overview": "Quick Connectors are specialized fittings designed to allow fast, secure, and tool-free connection and disconnection of hoses, pipes, or lines. They are widely used in fluid, air, and gas systems where efficiency, safety, and convenience are essential. Quick connectors help reduce installation time while ensuring leak-proof performance.",
+      "types": [
+        {
+          "name": "Push-Type Quick Connectors",
+          "description": "Allow instant connection by pushing the line",
+          "image": null
+        },
+        {
+          "name": "Snap-On Quick Connectors",
+          "description": "Provide secure locking with easy release",
+          "image": null
+        },
+        {
+          "name": "Threaded Quick Connectors",
+          "description": "Combine quick connection with threaded safety",
+          "image": null
+        },
+        {
+          "name": "Quick Coupling Connectors",
+          "description": "Used for frequent connect–disconnect operations",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Pneumatic and air systems",
+            "Water and fluid transfer lines",
+            "Gas and fuel supply connections",
+            "Industrial machinery and equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure connector compatibility with line size and medium",
+            "Push or lock connectors fully until secure",
+            "Check for leaks after connection"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect connectors regularly for wear or seal damage",
+            "Clean connectors to maintain smooth operation"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Traditional Fittings",
+          "items": [
+            "Fast Installation: Saves time compared to threaded fittings",
+            "Tool-Free Operation: Easy to connect and disconnect",
+            "Leak-Proof Performance: Provides reliable sealing"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Larger available",
+      "status": "draft",
+      "seo": {
+        "title": "Quick Connectors | Brixton Power",
+        "description": "Quick Connectors are specialized fittings designed to allow fast, secure, and tool-free connection and disconnection of hoses, pipes, or lines. They are widely "
+      }
+    },
+    {
+      "id": "grid-031",
+      "slug": "gas-burners",
+      "legacyPath": "/service/gas-burners/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Burners",
+      "sortOrder": 31,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-stove-Burner.png",
+        "alt": "Gas Burners",
+        "width": 1600,
+        "height": 752
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Gas-stove-Burner.png",
+        "alt": "Gas Burners",
+        "width": 1600,
+        "height": 752
+      },
+      "overview": "Gas Burners are essential components used to mix gas with air and produce a controlled flame for heating and cooking applications. Designed for efficiency, safety, and durability, gas burners ensure consistent heat output and reliable performance. They are widely used in domestic, commercial, and industrial gas-powered equipment.",
+      "types": [
+        {
+          "name": "Domestic Gas Burners",
+          "description": "Used in household cooking appliances",
+          "image": null
+        },
+        {
+          "name": "Commercial Gas Burners",
+          "description": "Designed for hotels and commercial kitchens",
+          "image": null
+        },
+        {
+          "name": "Industrial Gas Burners",
+          "description": "Suitable for high-heat and heavy-duty applications",
+          "image": null
+        },
+        {
+          "name": "High-Efficiency Gas Burners",
+          "description": "Engineered for optimized fuel consumption",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Gas stoves and cooking ranges",
+            "Commercial kitchen equipment",
+            "Industrial heating and processing systems",
+            "Gas-powered appliances and machinery"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Install burner with proper air–gas mixing alignment",
+            "Test flame quality after installation",
+            "Test flame quality after installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean burner ports regularly to avoid blockage",
+            "Inspect burner for uneven flame or damage"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Heating Methods",
+          "items": [
+            "Efficient Heating: Provides faster and controlled heat",
+            "Fuel Economical: Consumes less gas with optimized combustion",
+            "Reliable Performance: Consistent flame and long service life"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Larger available",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Burners | Brixton Power",
+        "description": "Gas Burners are essential components used to mix gas with air and produce a controlled flame for heating and cooking applications. Designed for efficiency, safe"
+      }
+    },
+    {
+      "id": "grid-032",
+      "slug": "hose-connectors",
+      "legacyPath": "/service/hose-connectors/",
+      "categorySlug": "gas-parts",
+      "name": "Hose Connectors",
+      "sortOrder": 32,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Hose Connectors | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-033",
+      "slug": "gas-nozzles",
+      "legacyPath": "/service/gas-nozzles/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Nozzles",
+      "sortOrder": 33,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Gas Nozzles are precision components designed to control and direct the flow of gas in various domestic, commercial, and industrial applications. They ensure efficient gas distribution, proper mixing, and safe operation of gas-powered equipment. Manufactured to meet safety standards, gas nozzles provide reliable performance and long service life.",
+      "types": [
+        {
+          "name": "LPG Gas Nozzles",
+          "description": "Designed specifically for LPG systems",
+          "image": null
+        },
+        {
+          "name": "PNG Gas Nozzles",
+          "description": "Used in piped natural gas installations",
+          "image": null
+        },
+        {
+          "name": "Threaded Gas Nozzles",
+          "description": "Provide secure and leak-proof connections",
+          "image": null
+        },
+        {
+          "name": "High-Pressure Gas Nozzles",
+          "description": "Suitable for industrial gas applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Gas stoves and cooking appliances",
+            "Commercial kitchen equipment",
+            "Industrial burners and gas systems",
+            "Heating and gas-powered machinery"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct nozzle size for gas type and flow rate",
+            "Tighten securely using appropriate tools",
+            "Test for leaks after installation before operation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean nozzles periodically to prevent blockage",
+            "Replace nozzles if wear or deformation is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Improper Gas Outlets",
+          "items": [
+            "Controlled Gas Flow: Ensures efficient and safe combustion",
+            "Leak Prevention: Designed for secure gas connections",
+            "Long-Lasting Performance: More reliable than non-standard outlets"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Nozzles | Brixton Power",
+        "description": "Gas Nozzles are precision components designed to control and direct the flow of gas in various domestic, commercial, and industrial applications. They ensure ef"
+      }
+    },
+    {
+      "id": "grid-034",
+      "slug": "gas-fittings",
+      "legacyPath": "/service/gas-fittings/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Fittings",
+      "sortOrder": 34,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-fittings-300x141.png",
+        "alt": "Gas Fittings",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Gas Fittings are specialized components used to connect, control, and direct gas flow safely within gas distribution systems. Designed to meet safety standards, gas fittings ensure leak-proof connections and reliable performance in domestic, commercial, and industrial gas applications. They play a critical role in maintaining system safety and efficiency.",
+      "types": [
+        {
+          "name": "Gas Elbows",
+          "description": "Change the direction of gas pipelines",
+          "image": null
+        },
+        {
+          "name": "Gas Tees",
+          "description": "Connect three gas lines at a junction",
+          "image": null
+        },
+        {
+          "name": "Gas Nipples",
+          "description": "Join two female-threaded gas components",
+          "image": null
+        },
+        {
+          "name": "Gas Couplings",
+          "description": "Connect straight gas pipes securely",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Domestic LPG and PNG gas installations",
+            "Commercial kitchens and food service units",
+            "Industrial gas pipelines and equipment",
+            "Gas-powered appliances and machinery"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure fittings are compatible with gas type and pressure",
+            "Use approved gas-grade sealants or tape",
+            "Perform leak testing after installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect fittings periodically for leakage or corrosion",
+            "Replace fittings if wear or damage is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Improper Connections",
+          "items": [
+            "Leak-Proof Performance: Ensures safe gas flow",
+            "High Safety Standards: Designed for gas applications",
+            "Durable Construction: Longer service life than general fittings"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Fittings | Brixton Power",
+        "description": "Gas Fittings are specialized components used to connect, control, and direct gas flow safely within gas distribution systems. Designed to meet safety standards,"
+      }
+    },
+    {
+      "id": "grid-035",
+      "slug": "gas-regulator",
+      "legacyPath": "/service/gas-regulator/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Regulator",
+      "sortOrder": 35,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Regulators-300x141.png",
+        "alt": "Gas Regulator",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Gas Regulators are essential control devices used to reduce and maintain gas pressure at a safe and consistent level. They ensure smooth and regulated gas flow from the supply source to appliances or equipment. Gas regulators are widely used in domestic, commercial, and industrial applications where safety, accuracy, and reliable pressure control are required.",
+      "types": [
+        {
+          "name": "Low-Pressure Gas Regulators",
+          "description": "Used for domestic and small appliances",
+          "image": null
+        },
+        {
+          "name": "High-Pressure Gas Regulators",
+          "description": "Suitable for industrial applications",
+          "image": null
+        },
+        {
+          "name": "Single-Stage Gas Regulators",
+          "description": "Provide basic pressure control",
+          "image": null
+        },
+        {
+          "name": "Double-Stage Gas Regulators",
+          "description": "Offer more precise and stable regulation",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Domestic LPG and PNG gas systems",
+            "Commercial kitchens and food service units",
+            "Industrial gas supply and processing equipment",
+            "Gas-powered machinery and appliances"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure compatibility with gas type and pressure rating",
+            "Install regulator in correct flow direction",
+            "Test system for leaks before operation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect regulator periodically for wear or blockage",
+            "Replace regulator if pressure control becomes unstable"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Unregulated Supply",
+          "items": [
+            "Enhanced Safety: Prevents over-pressure and gas leakage",
+            "Stable Performance: Maintains consistent gas flow",
+            "Long Service Life: Designed for continuous and reliable operation"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Regulator | Brixton Power",
+        "description": "Gas Regulators are essential control devices used to reduce and maintain gas pressure at a safe and consistent level. They ensure smooth and regulated gas flow "
+      }
+    },
+    {
+      "id": "grid-036",
+      "slug": "gas-connectors",
+      "legacyPath": "/service/gas-connectors/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Connectors",
+      "sortOrder": 36,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Connectors.png",
+        "alt": "Gas Connectors",
+        "width": 1600,
+        "height": 752
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Gas-Connectors.png",
+        "alt": "Gas Connectors",
+        "width": 1600,
+        "height": 752
+      },
+      "overview": "Gas Connectors are flexible or rigid components used to safely connect gas appliances to gas supply lines. Designed for secure, leak-proof performance, gas connectors ensure reliable gas flow while accommodating movement and installation flexibility. They are commonly used in residential, commercial, and industrial gas systems.",
+      "types": [
+        {
+          "name": "Flexible Gas Connectors",
+          "description": "Allow easy connection and movement",
+          "image": null
+        },
+        {
+          "name": "Rigid Gas Connectors",
+          "description": "Used for fixed and permanent installations",
+          "image": null
+        },
+        {
+          "name": "Threaded Gas Connectors",
+          "description": "Provide secure threaded connections",
+          "image": null
+        },
+        {
+          "name": "Quick-Connect Gas Connectors",
+          "description": "Enable fast and convenient installation",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Domestic gas appliances such as stoves and heaters",
+            "Commercial kitchens and hospitality setups",
+            "Industrial gas equipment and machinery",
+            "Gas supply and distribution systems"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure connector compatibility with gas type and appliance",
+            "Use approved sealants for gas connections",
+            "Check thoroughly for leaks after installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect connectors periodically for wear or damage",
+            "Replace connectors showing cracks, corrosion, or leakage"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Fixed Piping",
+          "items": [
+            "Installation Flexibility: Easier to install than rigid pipes",
+            "Leak-Proof Design: Safer and more reliable gas connections",
+            "Reduced Stress: Minimizes strain on gas lines and appliances"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Larger available",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Connectors | Brixton Power",
+        "description": "Gas Connectors are flexible or rigid components used to safely connect gas appliances to gas supply lines. Designed for secure, leak-proof performance, gas conn"
+      }
+    },
+    {
+      "id": "grid-037",
+      "slug": "gas-valves",
+      "legacyPath": "/service/gas-valves/",
+      "categorySlug": "gas-parts",
+      "name": "Gas Valves",
+      "sortOrder": 37,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Valves.png",
+        "alt": "Gas Valves",
+        "width": 1600,
+        "height": 752
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Gas-Valves.png",
+        "alt": "Gas Valves",
+        "width": 1600,
+        "height": 752
+      },
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Larger available",
+      "status": "draft",
+      "seo": {
+        "title": "Gas Valves | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-038",
+      "slug": "nozzle",
+      "legacyPath": "/service/nozzle/",
+      "categorySlug": "bolts",
+      "name": "Nozzle",
+      "sortOrder": 38,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Nozzles are precision components designed to control, direct, or regulate the flow of liquids or gases in various systems. They are widely used in industrial, agricultural, plumbing, and fluid-handling applications. High-quality nozzles ensure efficient flow distribution, controlled pressure, and reliable performance over long-term use.",
+      "types": [
+        {
+          "name": "Spray Nozzles",
+          "description": "Used for controlled liquid spraying",
+          "image": null
+        },
+        {
+          "name": "Jet Nozzles",
+          "description": "Designed for focused and high-pressure flow",
+          "image": null
+        },
+        {
+          "name": "Mist Nozzles",
+          "description": "Produce fine spray for cooling or humidification",
+          "image": null
+        },
+        {
+          "name": "Threaded Nozzles",
+          "description": "Suitable for secure pipe or hose connections",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Industrial fluid control systems",
+            "Agricultural spraying and irrigation",
+            "Plumbing and water distribution systems",
+            "Cleaning and washing equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size and pressure compatibility",
+            "Use thread seal tape to prevent leakage",
+            "Align nozzle properly for desired spray direction"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Clean nozzles regularly to prevent clogging",
+            "Inspect for wear or damage and replace if required"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Open Flow Outlets",
+          "items": [
+            "Controlled Flow: Provides precise direction and spray pattern",
+            "Improved Efficiency: Reduces water or fluid wastage",
+            "Durable Performance: Longer service life than basic outlets"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Nozzle | Brixton Power",
+        "description": "Nozzles are precision components designed to control, direct, or regulate the flow of liquids or gases in various systems. They are widely used in industrial, a"
+      }
+    },
+    {
+      "id": "grid-039",
+      "slug": "automotive-fasteners",
+      "legacyPath": "/service/automotive-fasteners/",
+      "categorySlug": "bolts",
+      "name": "Automotive Fasteners",
+      "sortOrder": 39,
+      "thumbnail": {
+        "src": "/media/products/Brass-auto-Parts-300x141.png",
+        "alt": "Automotive Fasteners",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Automotive Fasteners are specialized fastening components designed to meet the demanding requirements of the automotive industry. They are used to securely assemble vehicle parts while withstanding vibration, heat, and mechanical stress. Manufactured with precision and high-strength materials, automotive fasteners ensure safety, durability, and reliable performance in vehicles.",
+      "types": [
+        {
+          "name": "Bolts and Nuts",
+          "description": "Used for structural and mechanical assemblies",
+          "image": null
+        },
+        {
+          "name": "Screws",
+          "description": "Suitable for interior and exterior vehicle components",
+          "image": null
+        },
+        {
+          "name": "Washers",
+          "description": "Provide load distribution and vibration resistance",
+          "image": null
+        },
+        {
+          "name": "Special Automotive Fasteners",
+          "description": "Designed for specific vehicle applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Engine and transmission assemblies",
+            "Chassis and suspension systems",
+            "Interior and exterior vehicle components",
+            "Automotive electrical and electronic systems"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Use fasteners specified by the manufacturer",
+            "Tighten using recommended torque values",
+            "Replace worn or damaged fasteners immediately"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect fasteners periodically for loosening or corrosion",
+            "Retighten or replace fasteners as needed during servicing"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With General Fasteners",
+          "items": [
+            "High Strength: Designed to handle automotive loads and vibration",
+            "Reliable Performance: Better durability than standard fasteners",
+            "Safety Assured: Meets automotive application requirements"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Automotive Fasteners | Brixton Power",
+        "description": "Automotive Fasteners are specialized fastening components designed to meet the demanding requirements of the automotive industry. They are used to securely asse"
+      }
+    },
+    {
+      "id": "grid-040",
+      "slug": "washers",
+      "legacyPath": "/service/washers/",
+      "categorySlug": "bolts",
+      "name": "Washers",
+      "sortOrder": 40,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Washers are flat, disc-shaped components used with bolts and nuts to distribute load, prevent surface damage, and improve fastening stability. They play a critical role in ensuring secure and long-lasting assemblies in mechanical, electrical, automotive, and industrial applications. High-quality washers enhance joint strength and reduce the risk of loosening.",
+      "types": [
+        {
+          "name": "Plain Washers",
+          "description": "Used for basic load distribution",
+          "image": null
+        },
+        {
+          "name": "Spring Washers",
+          "description": "Help resist loosening due to vibration",
+          "image": null
+        },
+        {
+          "name": "Flat Washers",
+          "description": "Protect surfaces from damage",
+          "image": null
+        },
+        {
+          "name": "Lock Washers",
+          "description": "Provide additional locking support",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Mechanical and structural assemblies",
+            "Automotive and industrial equipment",
+            "Electrical panels and fittings",
+            "Construction and general hardware use"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select washer size matching bolt and nut dimensions",
+            "Place washer between nut/bolt head and surface",
+            "Ensure proper alignment before tightening"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect washers for deformation or wear",
+            "Replace damaged washers during maintenance"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With No Washer",
+          "items": [
+            "Improved Load Distribution: Reduces stress on surfaces",
+            "Prevents Damage: Protects material from wear and deformation",
+            "Enhanced Stability: Improves fastening reliability"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "No image tag",
+      "status": "draft",
+      "seo": {
+        "title": "Washers | Brixton Power",
+        "description": "Washers are flat, disc-shaped components used with bolts and nuts to distribute load, prevent surface damage, and improve fastening stability. They play a criti"
+      }
+    },
+    {
+      "id": "grid-041",
+      "slug": "eye-bolts",
+      "legacyPath": "/service/eye-bolts/",
+      "categorySlug": "bolts",
+      "name": "Eye Bolts",
+      "sortOrder": 41,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Eye Bolts are specialized fasteners featuring a circular eye at one end, designed for lifting, rigging, and anchoring applications. They are widely used to attach ropes, cables, chains, or hooks securely to structures or equipment. Manufactured with precision and strength, eye bolts provide reliable load-bearing performance in industrial and mechanical applications.",
+      "types": [
+        {
+          "name": "Shoulder Eye Bolts",
+          "description": "Designed for angular and heavy lifting loads",
+          "image": null
+        },
+        {
+          "name": "Non-Shoulder Eye Bolts",
+          "description": "Suitable for straight vertical loads",
+          "image": null
+        },
+        {
+          "name": "Threaded Eye Bolts",
+          "description": "Used for permanent or removable installations",
+          "image": null
+        },
+        {
+          "name": "Machinery Eye Bolts",
+          "description": "Commonly used in equipment handling",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Lifting and rigging operations",
+            "Industrial machinery and equipment handling",
+            "Construction and structural anchoring",
+            "Marine and utility installations"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread engagement and load rating",
+            "Align eye bolt in the direction of applied load",
+            "Tighten securely according to recommended torque"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect eye bolts regularly for wear or deformation",
+            "Replace eye bolts showing cracks or damage"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Bolts",
+          "items": [
+            "Designed for Lifting: Safer than using regular bolts for lifting loads",
+            "Strong & Reliable: Handles higher loads with secure attachment",
+            "Versatile Use: Suitable for multiple rigging and anchoring applications"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Eye Bolts | Brixton Power",
+        "description": "Eye Bolts are specialized fasteners featuring a circular eye at one end, designed for lifting, rigging, and anchoring applications. They are widely used to atta"
+      }
+    },
+    {
+      "id": "grid-042",
+      "slug": "nipples",
+      "legacyPath": "/service/nipples/",
+      "categorySlug": "bolts",
+      "name": "Nipples",
+      "sortOrder": 42,
+      "thumbnail": {
+        "src": "/media/products/Hex-Reducing-Nipples-300x141.png",
+        "alt": "Nipples",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Nipples are short pipe fittings used to connect two female-threaded components in plumbing, industrial, and fluid handling systems. Designed for secure and leak-proof connections, nipples allow easy extension or joining of pipelines and fittings. They are widely used in water, gas, air, and hydraulic applications where reliable flow and durability are required.",
+      "types": [
+        {
+          "name": "Hex Nipples",
+          "description": "Feature a hexagonal centre for easy tightening",
+          "image": null
+        },
+        {
+          "name": "Close Nipples",
+          "description": "Have minimal spacing between threads",
+          "image": null
+        },
+        {
+          "name": "Reducing Nipples",
+          "description": "Connect pipes of different sizes",
+          "image": null
+        },
+        {
+          "name": "Threaded Nipples",
+          "description": "Used for standard pipe connections",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Plumbing and water supply systems",
+            "Gas, air, and fluid pipelines",
+            "Industrial machinery and equipment",
+            "HVAC and hydraulic installations"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size and compatibility",
+            "Use thread seal tape or sealant to prevent leakage",
+            "Tighten securely without over-stressing threads"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect connections periodically for leaks",
+            "Replace nipples if threads show wear or damage"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Couplings",
+          "items": [
+            "Compact Design: Requires less space than couplings",
+            "Secure Connection: Provides strong threaded joint",
+            "Easy Installation: Simple and quick to fit"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Nipples | Brixton Power",
+        "description": "Nipples are short pipe fittings used to connect two female-threaded components in plumbing, industrial, and fluid handling systems. Designed for secure and leak"
+      }
+    },
+    {
+      "id": "grid-043",
+      "slug": "hexagonal-bolts",
+      "legacyPath": "/service/hexagonal-bolts/",
+      "categorySlug": "bolts",
+      "name": "Hexagonal Bolts",
+      "sortOrder": 43,
+      "thumbnail": {
+        "src": "/media/products/Brass-Hex-Boults-300x141.png",
+        "alt": "Hexagonal Bolts",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Hexagonal Bolts are one of the most commonly used fastening components, featuring a six-sided head that allows easy tightening and loosening using standard tools. Designed for strength and reliability, hexagonal bolts are widely used in mechanical, structural, automotive, and industrial applications where secure fastening is required.",
+      "types": [
+        {
+          "name": "Standard Hexagonal Bolts",
+          "description": "Used for general fastening applications",
+          "image": null
+        },
+        {
+          "name": "Full Thread Hexagonal Bolts",
+          "description": "Provide better grip along the entire length",
+          "image": null
+        },
+        {
+          "name": "Half Thread Hexagonal Bolts",
+          "description": "Suitable for high-strength structural joints",
+          "image": null
+        },
+        {
+          "name": "Heavy-Duty Hexagonal Bolts",
+          "description": "Designed for high-load applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Industrial machinery and equipment",
+            "Construction and structural assemblies",
+            "Automotive and mechanical systems",
+            "Electrical panels and heavy hardware fittings"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select correct bolt length and thread type",
+            "Use washers to distribute load evenly",
+            "Tighten using recommended torque values"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect bolts periodically for loosening or corrosion",
+            "Replace bolts showing thread damage or deformation"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Other Bolt Types",
+          "items": [
+            "Easy Tool Access: Six-sided head allows secure tightening",
+            "High Strength: Suitable for heavy-load applications",
+            "Wide Availability: Compatible with standard tools and fittings"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Hexagonal Bolts | Brixton Power",
+        "description": "Hexagonal Bolts are one of the most commonly used fastening components, featuring a six-sided head that allows easy tightening and loosening using standard tool"
+      }
+    },
+    {
+      "id": "grid-044",
+      "slug": "rings",
+      "legacyPath": "/service/rings/",
+      "categorySlug": "bolts",
+      "name": "Rings",
+      "sortOrder": 44,
+      "thumbnail": {
+        "src": "/media/products/Brass-Rings-300x141.png",
+        "alt": "Rings",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "",
+      "types": [],
+      "sections": [],
+      "provisionalName": true,
+      "detailStatus": "Empty",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Rings | Brixton Power",
+        "description": ""
+      }
+    },
+    {
+      "id": "grid-045",
+      "slug": "bush",
+      "legacyPath": "/service/bush/",
+      "categorySlug": "bolts",
+      "name": "Bush",
+      "sortOrder": 45,
+      "thumbnail": {
+        "src": "/media/products/Hex-Brass-Bushes-300x141.png",
+        "alt": "Bush",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Bushes are cylindrical mechanical components used to reduce friction, absorb wear, and provide smooth movement between moving parts. They act as a protective interface between shafts and housings, enhancing performance and extending equipment life. Bushes are widely used in automotive, industrial, and mechanical applications where durability and precision are required.",
+      "types": [
+        {
+          "name": "Plain Bush",
+          "description": "Used for general-purpose applications",
+          "image": null
+        },
+        {
+          "name": "Flanged Bush",
+          "description": "Provides better positioning and load distribution",
+          "image": null
+        },
+        {
+          "name": "Sleeve Bush",
+          "description": "Suitable for rotating or sliding components",
+          "image": null
+        },
+        {
+          "name": "Custom Bush",
+          "description": "Manufactured as per drawings and specifications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Industrial machinery and equipment",
+            "Automotive and mechanical assemblies",
+            "Pumps, motors, and gear systems",
+            "Electrical and hardware fittings"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct bush size and housing alignment",
+            "Press-fit bushes using proper tools",
+            "Apply suitable lubrication where required"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect bushes periodically for wear",
+            "Replace bushes if excessive play or noise is observed"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Bearings",
+          "items": [
+            "Cost-Effective: More economical than rolling bearings",
+            "Simple Design: Easy to install and replace",
+            "Reliable Performance: Suitable for moderate load and speed applications"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Bush | Brixton Power",
+        "description": "Bushes are cylindrical mechanical components used to reduce friction, absorb wear, and provide smooth movement between moving parts. They act as a protective in"
+      }
+    },
+    {
+      "id": "grid-046",
+      "slug": "industrial-fasteners",
+      "legacyPath": "/service/industrial-fasteners/",
+      "categorySlug": "bolts",
+      "name": "Industrial Fasteners",
+      "sortOrder": 46,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Industrial Fasteners are critical components used to assemble, secure, and support parts in heavy-duty and industrial applications. Designed to withstand high loads, vibration, and harsh operating conditions, these fasteners ensure structural integrity and long-term reliability. They are widely used across manufacturing, construction, automotive, and engineering industries.",
+      "types": [
+        {
+          "name": "Bolts and Nuts",
+          "description": "Used for structural and mechanical fastening",
+          "image": null
+        },
+        {
+          "name": "Screws and Studs",
+          "description": "Suitable for precise and secure assembly",
+          "image": null
+        },
+        {
+          "name": "Washers",
+          "description": "Help distribute load and reduce vibration",
+          "image": null
+        },
+        {
+          "name": "Special Industrial Fasteners",
+          "description": "Custom-designed for specific applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Heavy machinery and industrial equipment",
+            "Construction and structural assemblies",
+            "Automotive and engineering industries",
+            "Manufacturing and production units"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select fasteners according to load and application requirements",
+            "Tighten using recommended torque values",
+            "Replace damaged or worn fasteners immediately"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect fasteners periodically for loosening or corrosion",
+            "Retighten or replace fasteners during routine maintenance"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Standard Fasteners",
+          "items": [
+            "High Strength: Designed for demanding industrial conditions",
+            "Reliable Performance: Longer service life than general-purpose fasteners",
+            "Safety Focused: Reduces risk of equipment failure"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "No image tag",
+      "status": "draft",
+      "seo": {
+        "title": "Industrial Fasteners | Brixton Power",
+        "description": "Industrial Fasteners are critical components used to assemble, secure, and support parts in heavy-duty and industrial applications. Designed to withstand high l"
+      }
+    },
+    {
+      "id": "grid-047",
+      "slug": "rivets",
+      "legacyPath": "/service/rivets/",
+      "categorySlug": "bolts",
+      "name": "Rivets",
+      "sortOrder": 47,
+      "thumbnail": {
+        "src": "/media/products/Brass-Rivets-bolt-300x141.png",
+        "alt": "Rivets",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Rivets are permanent mechanical fasteners used to join two or more materials securely. They are widely used in applications where welding or threaded fasteners are not suitable. Rivets provide strong, vibration-resistant joints and are commonly used in automotive, construction, industrial, and fabrication industries.",
+      "types": [
+        {
+          "name": "Solid Rivets",
+          "description": "Used for high-strength permanent joints",
+          "image": null
+        },
+        {
+          "name": "Blind (Pop) Rivets",
+          "description": "Suitable where access is available from one side only",
+          "image": null
+        },
+        {
+          "name": "Tubular Rivets",
+          "description": "Used for light-duty and decorative applications",
+          "image": null
+        },
+        {
+          "name": "Semi-Tubular Rivets",
+          "description": "Require less force for installation",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Automotive body and panel assemblies",
+            "Sheet metal fabrication",
+            "Construction and structural joints",
+            "Furniture and appliance manufacturing"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select the correct rivet size and length for material thickness",
+            "Use appropriate riveting tools for proper setting",
+            "Ensure materials are aligned before installation"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect riveted joints periodically for loosening",
+            "Replace rivets if joint integrity is compromised"
+          ]
+        },
+        {
+          "heading": "Advantages / Comparison With Bolts",
+          "items": [
+            "Permanent Joint: More secure than removable fasteners",
+            "Vibration Resistant: Ideal for dynamic applications",
+            "Low Maintenance: Requires minimal upkeep after installation"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Rivets | Brixton Power",
+        "description": "Rivets are permanent mechanical fasteners used to join two or more materials securely. They are widely used in applications where welding or threaded fasteners "
+      }
+    },
+    {
+      "id": "grid-048",
+      "slug": "electric-terminals-2",
+      "legacyPath": "/service/electric-terminals-2/",
+      "categorySlug": "brass-auto-parts",
+      "name": "Electric Terminals",
+      "sortOrder": 48,
+      "thumbnail": null,
+      "featuredImage": null,
+      "overview": "Electric Terminals are essential components used to connect, terminate, and secure electrical wires for safe and efficient current flow. Designed for reliability and ease of installation, electric terminals ensure stable electrical connections in panels, equipment, and wiring systems. They are widely used in residential, commercial, and industrial electrical applications.",
+      "types": [
+        {
+          "name": "Screw Type Terminals",
+          "description": "Used for secure and adjustable wire connections",
+          "image": null
+        },
+        {
+          "name": "Ring Terminals",
+          "description": "Provide strong and vibration-resistant connectionsSpade Terminals – Allow quick connection and disconnection",
+          "image": null
+        },
+        {
+          "name": "Spade Terminals",
+          "description": "Allow quick connection and disconnection",
+          "image": null
+        },
+        {
+          "name": "Block Terminals",
+          "description": "Suitable for multi-wire and panel applications",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Electrical control panels and distribution boards",
+            "Industrial machinery and automation systems",
+            "Automotive and wiring harness applications",
+            "Home appliances and electronic equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select terminals based on wire size and current rating",
+            "Ensure proper tightening for stable and safe connections",
+            "Use insulated terminals where safety is required"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Periodically inspect terminals for loose connections",
+            "Replace damaged or overheated terminals immediately"
+          ]
+        },
+        {
+          "heading": "Comparison With Other Connection Methods",
+          "items": [
+            "Secure Connections: More reliable than direct wire twisting",
+            "Easy Installation: Faster and cleaner compared to soldered joints",
+            "Improved Safety: Reduces risk of short circuits and overheating"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Missing",
+      "status": "draft",
+      "seo": {
+        "title": "Electric Terminals | Brixton Power",
+        "description": "Electric Terminals are essential components used to connect, terminate, and secure electrical wires for safe and efficient current flow. Designed for reliabilit"
+      }
+    },
+    {
+      "id": "grid-049",
+      "slug": "brass-reducers",
+      "legacyPath": "/products/brass-reducers/",
+      "categorySlug": "sanitary-parts",
+      "name": "Brass Reducers",
+      "sortOrder": 49,
+      "thumbnail": {
+        "src": "/media/products/Brass-Reducers-1-300x141.png",
+        "alt": "Brass Reducers",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Brass Reducers are precision-engineered fittings used to connect pipes or components of different diameters while ensuring a secure and leak-proof connection. Manufactured from high-quality brass, these reducers offer excellent corrosion resistance, durability, and mechanical strength. They are widely used in plumbing, industrial piping, and fluid control systems where smooth flow transition and long service life are required.",
+      "types": [
+        {
+          "name": "Male to Female Brass Reducer",
+          "description": "Connects pipes with different thread sizes",
+          "image": null
+        },
+        {
+          "name": "Female to Female Brass Reducer",
+          "description": "Used to join two male-threaded components",
+          "image": null
+        },
+        {
+          "name": "Male to Male Brass Reducer",
+          "description": "Connects two female-threaded components",
+          "image": null
+        },
+        {
+          "name": "Threaded Brass Reducer",
+          "description": "Suitable for standard BSP/NPT threaded connections",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Plumbing and water supply systems",
+            "Industrial pipelines and machinery",
+            "Air, gas, and fluid distribution systems",
+            "HVAC and hydraulic applications"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Ensure correct thread size and type before installation",
+            "Use thread seal tape or sealant to prevent leakage",
+            "Tighten fittings evenly without applying excessive force"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Inspect periodically for leaks or thread damage",
+            "Replace reducers showing wear or corrosion"
+          ]
+        },
+        {
+          "heading": "Comparison With Other Materials",
+          "items": [
+            "Corrosion Resistant: Performs better than steel in moisture-prone environments",
+            "Strong & Durable: More reliable than plastic fittings under pressure",
+            "Cost-Effective: Offers long service life at a lower cost compared to copper"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Brass Reducers | Brixton Power",
+        "description": "Brass Reducers are precision-engineered fittings used to connect pipes or components of different diameters while ensuring a secure and leak-proof connection. M"
+      }
+    },
+    {
+      "id": "grid-050",
+      "slug": "brass-terminsal",
+      "legacyPath": "/service/brass-terminsal/",
+      "categorySlug": "brass-electric-parts",
+      "name": "Brass Terminsal",
+      "sortOrder": 50,
+      "thumbnail": {
+        "src": "/media/products/Brass-Terminsal-300x141.png",
+        "alt": "Brass Terminsal",
+        "width": 300,
+        "height": 141
+      },
+      "featuredImage": null,
+      "overview": "Brass Terminals are high-quality electrical components designed to provide secure and efficient electrical connections. Made from premium-grade brass, these terminals offer excellent conductivity, corrosion resistance, and mechanical strength. They are commonly used in electrical panels, switchgear, and industrial equipment where dependable current flow and long service life are essential.",
+      "types": [
+        {
+          "name": "Brass Neutral Terminal",
+          "description": "Used for neutral wire connections in electrical panels",
+          "image": null
+        },
+        {
+          "name": "Brass Earth Terminal",
+          "description": "Ensures safe grounding and earthing connections",
+          "image": null
+        },
+        {
+          "name": "Brass Stud Terminal",
+          "description": "Suitable for high-current and heavy-duty connections",
+          "image": null
+        },
+        {
+          "name": "Brass Screw Terminal",
+          "description": "Used for quick and secure wire fastening",
+          "image": null
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Applications",
+          "items": [
+            "Electrical control panels and distribution boards",
+            "Switchgear and circuit breaker assemblies",
+            "Automotive and industrial wiring systems",
+            "Power and renewable energy equipment"
+          ]
+        },
+        {
+          "heading": "Installation Tips",
+          "items": [
+            "Select the correct terminal size according to cable and current rating",
+            "Tighten screws or fasteners securely without over-tightening",
+            "Ensure clean contact surfaces for proper electrical conductivity"
+          ]
+        },
+        {
+          "heading": "Maintenance",
+          "items": [
+            "Periodically check for loose connections or signs of wear",
+            "Clean terminals if dust or oxidation is observed"
+          ]
+        },
+        {
+          "heading": "Comparison With Other Materials",
+          "items": [
+            "Better Conductivity: Brass provides superior electrical conductivity compared to steel",
+            "Corrosion Resistant: Performs better than aluminum in humid and harsh environments",
+            "Cost-Effective & Durable: Offers a balanced alternative to copper with long service life"
+          ]
+        }
+      ],
+      "provisionalName": false,
+      "detailStatus": "Present",
+      "imageStatus": "Thumbnail only",
+      "status": "draft",
+      "seo": {
+        "title": "Brass Terminsal | Brixton Power",
+        "description": "Brass Terminals are high-quality electrical components designed to provide secure and efficient electrical connections. Made from premium-grade brass, these ter"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-01",
+      "title": "Innovations in Brass Manufacturing: From Foundry to Global Markets",
+      "slug": "innovations-in-brass-manufacturing-from-foundry-to-global-markets",
+      "legacyPath": "/innovations-in-brass-manufacturing-from-foundry-to-global-markets/",
+      "cover": {
+        "src": "/media/blog/blog4-768x361.webp",
+        "alt": "Innovations in Brass Manufacturing: From Foundry to Global Markets",
+        "width": 768,
+        "height": 361
+      },
+      "excerpt": "Brass manufacturing has evolved significantly, combining traditional craftsmanship with modern technology. Brixton Power Pvt Ltd bridges this gap, bringing innovation to every step of the process.",
+      "bodyBlocks": [
+        {
+          "tag": "p",
+          "text": "Introduction:Brass manufacturing has evolved significantly, combining traditional craftsmanship with modern technology. Brixton Power Pvt Ltd bridges this gap, bringing innovation to every step of the process."
+        },
+        {
+          "tag": "p",
+          "text": "Traditional Foundry Expertise:Our foundation in brass casting and foundry operations, inherited from Atul Casting Works, ensures that every product starts with quality craftsmanship."
+        },
+        {
+          "tag": "p",
+          "text": "Modern Manufacturing Techniques:We integrate advanced CNC machining, precision engineering, and automated quality control to deliver consistent, high-quality brass parts."
+        },
+        {
+          "tag": "p",
+          "text": "Sustainability & Efficiency:Brixton Power emphasizes eco-friendly processes, waste reduction, and energy-efficient manufacturing without compromising quality."
+        },
+        {
+          "tag": "p",
+          "text": "Global Export Readiness:All products are export-ready, complying with international standards and catering to clients across plumbing, automotive, electronics, and industrial sectors."
+        },
+        {
+          "tag": "p",
+          "text": "Conclusion:By combining legacy with innovation, Brixton Power Pvt Ltd delivers brass and metal components that meet the demands of modern industries worldwide."
+        }
+      ],
+      "publishedAt": null,
+      "status": "draft",
+      "seo": {
+        "title": "Innovations in Brass Manufacturing: From Foundry to Global Markets | Brixton Power",
+        "description": "Brass manufacturing has evolved significantly, combining traditional craftsmanship with modern technology. Brixton Power Pvt Ltd bridges this gap, bringing inno"
+      }
+    },
+    {
+      "id": "post-02",
+      "title": "5 Reasons to Choose Brixton Power for Your Brass & Metal Needs",
+      "slug": "5-reasons-to-choose-brixton-power-for-your-brass-metal-needs",
+      "legacyPath": "/5-reasons-to-choose-brixton-power-for-your-brass-metal-needs/",
+      "cover": {
+        "src": "/media/blog/blog2-1024x481.webp",
+        "alt": "5 Reasons to Choose Brixton Power for Your Brass & Metal Needs",
+        "width": 1024,
+        "height": 481
+      },
+      "excerpt": "Selecting a reliable brass and metal manufacturer is critical for any industry. Brixton Power Pvt Ltd combines heritage, technology, and precision to meet global standards.",
+      "bodyBlocks": [
+        {
+          "tag": "p",
+          "text": "Introduction:Selecting a reliable brass and metal manufacturer is critical for any industry. Brixton Power Pvt Ltd combines heritage, technology, and precision to meet global standards."
+        },
+        {
+          "tag": "p",
+          "text": "1. Expertise:Decades of family experience in brass and metal manufacturing ensure excellence in every product."
+        },
+        {
+          "tag": "p",
+          "text": "2. Modern Infrastructure:Our state-of-the-art machinery, CNC equipment, and skilled workforce allow us to handle complex manufacturing requirements with ease."
+        },
+        {
+          "tag": "p",
+          "text": "3. Quality Assurance:Stringent quality control and precision standards ensure our products meet international benchmarks."
+        },
+        {
+          "tag": "p",
+          "text": "4. Customization & Flexibility:From standard brass fasteners to tailor-made industrial components, we offer solutions that match your specifications perfectly."
+        },
+        {
+          "tag": "p",
+          "text": "5. Global Reach & Trust:Transparent business practices and compliance with international standards make us a trusted partner in exports worldwide."
+        },
+        {
+          "tag": "p",
+          "text": "Conclusion:When you partner with Brixton Power, you’re choosing a company that values precision, quality, and long-term relationships."
+        }
+      ],
+      "publishedAt": null,
+      "status": "draft",
+      "seo": {
+        "title": "5 Reasons to Choose Brixton Power for Your Brass & Metal Needs | Brixton Power",
+        "description": "Selecting a reliable brass and metal manufacturer is critical for any industry. Brixton Power Pvt Ltd combines heritage, technology, and precision to meet globa"
+      }
+    },
+    {
+      "id": "post-03",
+      "title": "How Brass Components Are Revolutionizing Global Industries",
+      "slug": "how-brass-components-are-revolutionizing-global-industries",
+      "legacyPath": "/how-brass-components-are-revolutionizing-global-industries/",
+      "cover": {
+        "src": "/media/blog/blog3-1024x481.webp",
+        "alt": "How Brass Components Are Revolutionizing Global Industries",
+        "width": 1024,
+        "height": 481
+      },
+      "excerpt": "Brass components have been at the heart of industrial innovation for decades. From plumbing to automotive applications, their durability, precision, and reliability make them indispensable. Brixton Power Pvt Ltd ensures ",
+      "bodyBlocks": [
+        {
+          "tag": "p",
+          "text": "Introduction:Brass components have been at the heart of industrial innovation for decades. From plumbing to automotive applications, their durability, precision, and reliability make them indispensable. Brixton Power Pvt Ltd ensures that these essential components meet the highest global standards."
+        },
+        {
+          "tag": "p",
+          "text": "Industries Benefiting from Brass Components:"
+        },
+        {
+          "tag": "p",
+          "text": "Precision & Quality Matters:Every brass part is manufactured with strict quality control and precision engineering, ensuring consistency and reliability. Our processes guarantee components that perform under demanding conditions."
+        },
+        {
+          "tag": "p",
+          "text": "Custom Solutions for Every Need:Brixton Power offers tailor-made brass parts as per client drawings and specifications, enabling businesses to get exactly what they need for their applications."
+        },
+        {
+          "tag": "p",
+          "text": "Conclusion:With decades of experience and modern manufacturing facilities, Brixton Power is revolutionizing how industries access high-quality brass components."
+        }
+      ],
+      "publishedAt": null,
+      "status": "draft",
+      "seo": {
+        "title": "How Brass Components Are Revolutionizing Global Industries | Brixton Power",
+        "description": "Brass components have been at the heart of industrial innovation for decades. From plumbing to automotive applications, their durability, precision, and reliabi"
+      }
+    },
+    {
+      "id": "post-04",
+      "title": "The Legacy of Excellence in Brass and Metal Manufacturing",
+      "slug": "the-legacy-of-excellence-in-brass-and-metal-manufacturing",
+      "legacyPath": "/the-legacy-of-excellence-in-brass-and-metal-manufacturing/",
+      "cover": {
+        "src": "/media/blog/blog1-1024x481.webp",
+        "alt": "The Legacy of Excellence in Brass and Metal Manufacturing",
+        "width": 1024,
+        "height": 481
+      },
+      "excerpt": "Founded on 14th August 2025, Brixton Power Pvt Ltd may be a young company, but its roots run deep in India’s brass and metal industry. Backed by six decades of experience through multiple successful ventures, we bring pr",
+      "bodyBlocks": [
+        {
+          "tag": "p",
+          "text": "Introduction:Founded on 14th August 2025, Brixton Power Pvt Ltd may be a young company, but its roots run deep in India’s brass and metal industry. Backed by six decades of experience through multiple successful ventures, we bring precision, innovation, and trust to every product we manufacture."
+        },
+        {
+          "tag": "p",
+          "text": "Our Industrial Legacy:"
+        },
+        {
+          "tag": "p",
+          "text": "Why Legacy Matters:Generations of expertise have honed our understanding of casting, foundry, and precision manufacturing. This ensures our products meet international standards, providing reliability and durability to clients worldwide."
+        },
+        {
+          "tag": "p",
+          "text": "Vision Forward:At Brixton Power, we combine our rich legacy with modern technology, advanced machinery, and a skilled workforce to manufacture high-quality brass and metal components for global industries."
+        },
+        {
+          "tag": "p",
+          "text": "Conclusion:When you choose Brixton Power, you’re choosing a company that stands on a foundation of decades of excellence, innovation, and trust."
+        }
+      ],
+      "publishedAt": null,
+      "status": "draft",
+      "seo": {
+        "title": "The Legacy of Excellence in Brass and Metal Manufacturing | Brixton Power",
+        "description": "Founded on 14th August 2025, Brixton Power Pvt Ltd may be a young company, but its roots run deep in India’s brass and metal industry. Backed by six decades of "
+      }
+    }
+  ]
+}
