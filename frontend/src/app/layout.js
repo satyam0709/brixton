@@ -21,7 +21,10 @@ export default function RootLayout({ children }) {
       className={`${brandSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-brand-white text-brand-navy font-sans">
+      <body
+        className="min-h-full flex flex-col bg-brand-white text-brand-navy font-sans"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
