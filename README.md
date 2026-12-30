@@ -91,3 +91,8 @@ $env:ADMIN_BOOTSTRAP_PASSWORD = "<STRONG_UNIQUE_PASSWORD>"; Set-Location "D:\all
 ```powershell
 Set-Location "D:\all c\Desktop\brixtonpower\frontend"; npm run build
 ```
+
+## Staging & Launch Documentation
+
+- [`docs/Staging-and-Launch-Runbook.md`](docs/Staging-and-Launch-Runbook.md) — Hosting topology, secret separation, install/build/start, health checks, same-origin routing, TLS, media host, sender verification, backups, restore rehearsal, monitoring, and rollback.
+- [`docs/Launch-Checklist.md`](docs/Launch-Checklist.md) — Owner sign-off checklist for content approvals, final `147`-route URL mapping, and staging acceptance vs untested production steps.

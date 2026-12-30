@@ -1683,3 +1683,88 @@ Reference screenshots inspected: `1st.png` (`1900x987`), `11th.png` (`1901x988`)
 ### Next Step
 
 - Phase 17 complete; **do not push to remote** without instruction. Address the `768px` hero arrow padding polish, live deployment config/security blockers, and owner content/media sign-offs before final production release (Phase 18 if applicable). Stop after Phase 17.
+
+---
+
+## Phase 18 | Staging and launch runbook
+
+- **Status:** Completed (local staging rehearsal passed; live staging and production cutover remain pending owner authorization and approvals)
+- **Date:** 2026-12-30
+
+### Scope Completed
+
+- **Hosting, security & operations runbook (`docs/Staging-and-Launch-Runbook.md`):**
+  - Documented the 4-component hosting topology: Next.js `16.5.3` runtime (`frontend/`), **always-on persistent** Express `^5.3.0` service (`backend/`, avoiding sleeping free-tier cold starts such as Render free-tier ~42s exceeding `MAX_API_TIMEOUT_MS = 30000`), in-process `startEnquiryMailWorker` (`backend/src/server.js`, atomic MongoDB leases + exponential backoff capped at `300000ms` + graceful `SIGTERM`/`SIGINT` drain), and managed MongoDB `7+` replica set (`mongodb+srv://` TLS).
+  - Separated staging and production secrets/env tables, documenting every fail-closed `NODE_ENV=production` guard enforced by `backend/src/config/env.js` (rejects `ALLOW_PREVIEW_CONTENT=true`, `MAIL_MODE=capture`, `ADMIN_COOKIE_SECURE=false`, weak/`<32`-char `SESSION_SECRET`, `@example.test`/`@example.com` addresses, and DB names containing `dev`/`test`/`preview`), private `npm run admin:provision` commands, and rotation of the Atlas password exposed in earlier screenshots.
+  - Documented install/build/start/graceful shutdown (including build-time `API_INTERNAL_URL` coupling in `frontend/next.config.mjs` `rewrites()`), health & readiness checks (`/api/v1/health`, `/api/v1/ready`, `/`, `/robots.txt`), same-origin routing with reference Nginx TLS/HSTS config, `MEDIA_UPLOAD_DIR` persistent volume requirements (`49` static files in `frontend/public/media/` + isolated upload storage served with `nosniff` and `CSP: default-src 'none'`), DNS SPF/DKIM/DMARC sender verification, automated backups + isolated `mongorestore` drill procedure, monitoring/alert thresholds, preserving the live site until staging acceptance, and rollback plan.
+- **Content approval & final URL mapping checklist (`docs/Launch-Checklist.md`):**
+  - Exact 15-item content/media/brand/legal/CMS sign-off table (`C-01`..`C-15`) covering empty `backend/data/approved/catalogue.json` (`0` records), `6` grid products missing legacy HTML, `26` missing + `19` thumbnail-only product images, `5` featured category image subject/watermark/size issues, `4` unverified blog dates/covers, `"60+"` claim, font license (`Circular Std` vs `Plus Jakarta Sans`), social URLs, WhatsApp number, legal/privacy copy, `768px` hero arrow polish, and staff account provisioning.
+  - Exact `147`-route `Pages.csv` URL mapping table verified against `artifacts/phase-17/pages-reconciliation.json`: `68` retained (`200`), `2` verified `308` redirects (`/about/` -> `/aboutus/`, `/blog/` -> `/blogs/`), `10` retired (`404`, listed verbatim), and `67` unresolved (`404` default: **`58` non-grid `/products/*` + `9` non-`/products/`** listed verbatim; clarifies the earlier prose count of `59` in `artifacts/qa.md`).
+  - Split staging acceptance into **Verified in Local Rehearsal** vs **Untested — Required on Authorized Live Staging Before Production Cutover**.
+- **README & local staging rehearsal:**
+  - Updated `README.md` with links to `docs/Staging-and-Launch-Runbook.md` and `docs/Launch-Checklist.md`.
+  - Created zero-comment `artifacts/phase-18/rehearse-staging.mjs` and executed an isolated production-mode local rehearsal (`frontend: 3180`, `backend: 5180`, loopback SMTP sink on `127.0.0.1:60119`, MongoDB `7.0.16` memory server `brixton_staging_rehearsal`, restore target `brixton_staging_restore_check`).
+  - Rebuilt `frontend/` cleanly with default `.env.local` afterward so `.next/` is not left targeting `:5180`.
+  - Preserved pre-existing unstaged modification to `frontend/.env.example`. **No production changes, no Git pushes, no DNS changes, and no external email sends were performed.**
+
+### Files Created / Modified
+
+- Created: `docs/Staging-and-Launch-Runbook.md`
+- Created: `docs/Launch-Checklist.md`
+- Modified: `README.md`
+- Modified: `PROGRESS.md`
+- Created (gitignored): `artifacts/phase-18/rehearse-staging.mjs`, `artifacts/phase-18/rehearsal-report.json`, `artifacts/phase-18/rehearsal-backup.json`, `artifacts/phase-18/gravitas/{policy-decision,contract,evidence}.json`
+
+### Rollback Triggers, Previous Build Identifiers & Database Restore Summary
+
+- **Rollback triggers:** `/api/v1/ready` `503` > `2 min`, `5xx > 1%` over `5 min` / `API_TIMEOUT` storm, enquiry persistence failure, redirect loop or wrong canonical (`localhost` / `staging.`), unintended draft/admin/secret exposure, or critical desktop/mobile regression.
+- **Previous build identifiers recorded:**
+  - Git HEAD: `3d45ad7` (`feat: complete phase 17 SEO/redirects QA, hero layout polish, and Products hover mega-menu`; prior: `9a65bc5`, `87d3a89`)
+  - Frontend `.next/BUILD_ID`: `4sNShxis3801K_PyhprmW` (pre-Phase-18 baseline) -> `6PvQ3XESn_HlavUYLLZZX` (isolated `:5180` rehearsal build) -> `61TDhJZnBduG5TgNyuKIo` (clean default build restored after rehearsal)
+- **Database restore procedure (full commands in `docs/Staging-and-Launch-Runbook.md` Section 9 & 12):** Freeze Express writes, take a forensic dump first, restore the pre-release `mongodump` archive with `mongorestore --uri="$MONGODB_URI" --archive=... --gzip --drop` (always rehearsed first into isolated `brixton_restore_check` using `--nsFrom`/`--nsTo`), restore matching `MEDIA_UPLOAD_DIR` tarball if uploads were affected, restart Express, and verify `/api/v1/ready` `200` plus collection counts and enquiry integrity.
+
+### Exact Windows PowerShell Commands & Verified Outcomes
+
+1. **Isolated local staging rehearsal (`NODE_ENV=production`, real Next.js `rewrites()`, local loopback SMTP)**
+   ```powershell
+   node artifacts/phase-18/rehearse-staging.mjs
+   ```
+   Outcome: exit `0` — `PHASE18_REHEARSAL_OK {"rehearsalBuildId":"6PvQ3XESn_HlavUYLLZZX","enquiryId":"enq_6988e01334ef4abc82da27ebb22106a8","sitemapUrls":68,"backupBytes":144058}` *(first run failed only on selector `[data-testid="product-card"]`; updated to `[data-testid^="product-card-"]` and `#contact-*` form IDs and re-ran cleanly)*:
+   - Health & readiness: `GET /api/v1/health` -> `200`, `GET /api/v1/ready` -> `200` (`database: "up"`, `catalogueStore: "up"`).
+   - Page loads: `8/8` retained routes returned `200` with `1` `<h1>` each (`/`, `/products/`, `/product-category/fasteners-nuts/`, `/service/square-nuts/`, `/products/brass-reducers/`, `/aboutus/`, `/blogs/`, `/contactus/`); `consoleErrors: 0`, `pageErrors: 0`.
+   - Filter state: `/products/` showed `50` cards; `/products/?category=fasteners-nuts` showed `12` cards and remained `12` after full page reload.
+   - Enquiry & local SMTP worker: submitted contact enquiry via real Next.js same-origin rewrite `POST /api/v1/enquiries/` -> receipt rendered (`enq_6988e01334ef4abc82da27ebb22106a8`) -> `1` message captured on `127.0.0.1:60119` (`From: <staging-noreply@brixtonpower.internal>`, `To: <staging-test-inbox@brixtonpower.internal>`, `Reply-To: buyer@example.org`, matching subject) -> MongoDB `mailJob.state === "sent"` with `providerMessageId`.
+   - Persistence & backup/restore drill: enquiry persisted intact after clean backend `SIGTERM` shutdown and restart; JSON backup (`144058` bytes) restored into isolated `brixton_staging_restore_check` with exact count parity across all `9` collections (`cms_categories: 8`, `cms_media: 0`, `cms_pages: 4`, `cms_posts: 4`, `cms_products: 50`, `cms_redirects: 0`, `cms_revisions: 1`, `cms_settings: 1`, `enquiries: 1`).
+   - Redirects, SEO & `404`s: `/about/` -> `308 /aboutus/`, `/blog/` -> `308 /blogs/`, `/robots.txt` `200`, `/sitemap.xml` `200` (`68` unique URLs, `0` forbidden), `5/5` retired/unresolved probes returned `404`.
+
+2. **Build kit, backend lint, tests & approved content check**
+   ```powershell
+   node "D:\all c\Desktop\Brixton-Build-Kit\BrixtonPower\verify.mjs"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Set-Location "D:\all c\Desktop\brixtonpower\backend"; npm run lint; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm run validate:content
+   ```
+   Outcome: exit `0` — `Kit verified. 50 cards, 44 detail texts, 24 image matches, 8 categories, 3 slides, 56 screenshots, 150 assets, 18 prompts.`; backend lint passed (`70` JS files); backend tests `50/50` passed (`11` suites); `validate:content` `valid: true` (`approved/catalogue.json`, `0` records).
+
+3. **Frontend tests, ESLint, clean default build & zero-comment check**
+   ```powershell
+   Set-Location "D:\all c\Desktop\brixtonpower\frontend"; npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm run lint; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm run build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output "CLEAN_BUILD_ID:"; Get-Content ".next\BUILD_ID"; $hits = Select-String -Path "..\artifacts\phase-18\rehearse-staging.mjs" -Pattern '^\s*//|/\*|\*/|\s//'; if ($hits) { Write-Output "COMMENT_HITS: $($hits.Count)"; $hits } else { Write-Output "ZERO_COMMENT_HITS: 0" }
+   ```
+   Outcome: exit `0` — frontend tests `23/23` (`7` suites); ESLint `0` errors / `0` warnings; Next.js `16.5.3` Turbopack clean build succeeded in `740ms` (`CLEAN_BUILD_ID: 61TDhJZnBduG5TgNyuKIo`); `ZERO_COMMENT_HITS: 0`.
+
+### Untested Live Staging / Production Steps (Not Run Locally)
+
+- Managed hosting provisioning & always-on Express runtime (avoiding free-tier sleep/cold starts).
+- Public HTTPS/TLS certificate termination, HSTS, and `Secure` admin cookies over HTTPS.
+- Real DNS SPF, DKIM, and DMARC records on the owner's sender domain.
+- External SMTP delivery to the owner's designated test mailbox (local rehearsal used a loopback SMTP sink only).
+- Managed MongoDB Atlas daily snapshots / PITR restore drill and rotation of the exposed Atlas password.
+- Persistent upload volume mount retention across backend redeploys (`MEDIA_UPLOAD_DIR`).
+- External uptime monitoring and alert firing.
+- Final DNS cutover (requires explicit written owner authorization).
+
+### Outstanding Decisions (from `docs/Decisions.md` & `docs/Launch-Checklist.md`)
+
+- **Hosting & security:** Approve Next.js / always-on Express / managed MongoDB hosts, rotate exposed Atlas DB password, decide single-instance vs multi-instance (Redis rate limiter + shared upload storage), provision secret managers, TLS, SPF/DKIM/DMARC, backups, monitoring, and initial staff emails/roles for `npm run admin:provision`.
+- **Content, media & URL sign-offs:** Complete `docs/Launch-Checklist.md` (`C-01`..`C-15`, `10` retired `404`s, `9` unresolved non-`/products/` routes, `58` unresolved non-grid `/products/*` routes), including `backend/data/approved/catalogue.json` (`0` records), `6` missing detail HTML descriptions, `26` missing / `19` thumbnail-only product images, `5` featured category images, `4` blog dates/covers, `"60+"` claim, font license, social/WhatsApp confirmation, legal copy, `phone` optional vs required, hero pause control, and `768px` hero arrow padding polish.
+
+### Next Step
+
+- Stop after Phase 18. Await owner review of `docs/Staging-and-Launch-Runbook.md` and `docs/Launch-Checklist.md`, completion of content/media/URL approvals, and explicit authorization before provisioning live staging, sending external test emails, pushing to a remote, or cutting over production DNS.
