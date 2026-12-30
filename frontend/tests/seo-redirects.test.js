@@ -150,7 +150,7 @@ describe("Verified legacy redirects and reserved slugs", () => {
   it("redirects only verified /about and /blog paths without loops or home redirects", async () => {
     const rules = await nextConfig.redirects();
     assert.ok(Array.isArray(rules));
-    assert.equal(rules.length, 4);
+    assert.equal(rules.length, 6);
 
     const sources = new Set(rules.map((rule) => rule.source));
     for (const rule of rules) {
@@ -161,6 +161,13 @@ describe("Verified legacy redirects and reserved slugs", () => {
 
     assert.ok(rules.some((rule) => rule.source === "/about/" && rule.destination === "/aboutus/"));
     assert.ok(rules.some((rule) => rule.source === "/blog/" && rule.destination === "/blogs/"));
+    assert.ok(
+      rules.some(
+        (rule) =>
+          rule.source === "/product-category/engineering-parts/" &&
+          rule.destination === "/product-category/enginerring-parts/"
+      )
+    );
     assert.equal(RESERVED_ROOT_SLUGS.has("about"), true);
     assert.equal(RESERVED_ROOT_SLUGS.has("blog"), true);
   });

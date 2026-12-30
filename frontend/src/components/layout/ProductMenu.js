@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  orderCategoriesBySlugs,
+  PRODUCTS_MENU_CATEGORY_ORDER,
+  withEngineeringCategory,
+} from "@/lib/content/engineering-parts";
 import { ChevronDownIcon } from "./Icons";
 
 const CLOSE_DELAY_MS = 120;
 const MAX_PRODUCTS_PER_CATEGORY = 3;
 
 function buildMenuStructure(categories, products) {
+  const orderedCategories = orderCategoriesBySlugs(
+    withEngineeringCategory(categories),
+    PRODUCTS_MENU_CATEGORY_ORDER
+  );
   const byCategory = new Map();
   for (const product of products) {
     if (!product?.categorySlug || !product?.legacyPath) {
@@ -21,7 +30,7 @@ function buildMenuStructure(categories, products) {
   }
 
   let cursor = 0;
-  const groups = categories.map((category) => {
+  const groups = orderedCategories.map((category) => {
     const headingIndex = cursor;
     cursor += 1;
     const rawItems = byCategory.get(category.slug) || [];
@@ -206,7 +215,7 @@ export function ProductMenu({ categories = [], products = [], isActive = false }
           className="absolute inset-x-0 top-full z-50 px-4 lg:px-8"
         >
           <div className="site-container rounded-b-md border border-t-0 border-border-subtle bg-brand-white px-8 py-8 shadow-2xl">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-7 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
               {groupedCategories.map((category) => (
                 <div key={category.slug} role="none" className="min-w-0">
                   <Link

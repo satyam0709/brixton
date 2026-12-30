@@ -36,6 +36,16 @@ const nextConfig = {
         destination: "/blogs/",
         permanent: true,
       },
+      {
+        source: "/product-category/engineering-parts",
+        destination: "/product-category/enginerring-parts/",
+        permanent: true,
+      },
+      {
+        source: "/product-category/engineering-parts/",
+        destination: "/product-category/enginerring-parts/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

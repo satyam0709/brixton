@@ -2,7 +2,12 @@
 
 import Image from "@/components/ui/CmsImage";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  orderCategoriesBySlugs,
+  PRODUCTS_MENU_CATEGORY_ORDER,
+  withEngineeringCategory,
+} from "@/lib/content/engineering-parts";
 import { ChevronDownIcon, CloseIcon, MailIcon, PhoneIcon } from "./Icons";
 import { SocialLinks } from "./SocialLinks";
 
@@ -20,6 +25,14 @@ export function MobileDrawer({
   const [productsExpanded, setProductsExpanded] = useState(false);
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const orderedCategories = useMemo(
+    () =>
+      orderCategoriesBySlugs(
+        withEngineeringCategory(categories),
+        PRODUCTS_MENU_CATEGORY_ORDER
+      ),
+    [categories]
+  );
 
   useEffect(() => {
     if (!open) {
@@ -166,7 +179,7 @@ export function MobileDrawer({
                             All Products
                           </Link>
                         </li>
-                        {categories.map((category) => (
+                        {orderedCategories.map((category) => (
                           <li key={category.slug}>
                             <Link
                               href={category.legacyPath}
