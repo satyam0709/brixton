@@ -102,6 +102,13 @@ export function MainHeader({ settings, categories, products = [] }) {
               </Link>
             );
           })}
+          <Link
+            href="/admin/login/"
+            data-testid="header-login-button"
+            className="ml-1 inline-flex items-center whitespace-nowrap rounded-[4px] border border-brand-red px-4 py-2 text-[13px] font-semibold uppercase tracking-wider text-brand-red transition-colors hover:bg-brand-red hover:text-brand-white"
+          >
+            Login
+          </Link>
         </nav>
 
         <button

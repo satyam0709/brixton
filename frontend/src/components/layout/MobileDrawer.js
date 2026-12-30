@@ -211,6 +211,16 @@ export function MobileDrawer({
                 </li>
               );
             })}
+            <li className="pt-3">
+              <Link
+                href="/admin/login/"
+                onClick={onClose}
+                data-testid="mobile-login-button"
+                className="flex w-full items-center justify-center rounded-[4px] border border-brand-red px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-red transition-colors hover:bg-brand-red hover:text-brand-white"
+              >
+                Login
+              </Link>
+            </li>
           </ul>
         </nav>
 
