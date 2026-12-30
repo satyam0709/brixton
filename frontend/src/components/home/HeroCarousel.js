@@ -2,11 +2,15 @@
 
 import Image from "@/components/ui/CmsImage";
 import Link from "next/link";
+import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { A11y, Autoplay, EffectFade, Keyboard } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/effect-fade";
 import { ArrowUpRightIcon, ChevronRightIcon } from "@/components/layout/Icons";
 
 const AUTOPLAY_INTERVAL_MS = 5000;
-const SWIPE_THRESHOLD_PX = 40;
 
 const SLIDE_IMAGE_POSITION = {
   "hero-01": "object-center",
@@ -55,6 +59,21 @@ function getSecondaryAction(slide) {
   return { label: "CONTACT US", showIcon: true };
 }
 
+function renderSplitHeading(title) {
+  const words = String(title || "").trim().split(/\s+/).filter(Boolean);
+  return words.map((word, wordIndex) => (
+    <span
+      key={`${word}-${wordIndex}`}
+      className="inline-block overflow-hidden align-bottom"
+    >
+      <span data-hero-word className="inline-block">
+        {word}
+        {wordIndex < words.length - 1 ? "\u00A0" : ""}
+      </span>
+    </span>
+  ));
+}
+
 export function HeroCarousel({ slides = [] }) {
   const orderedSlides = slides.slice(0, 3);
   const slideCount = orderedSlides.length;
@@ -63,7 +82,10 @@ export function HeroCarousel({ slides = [] }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
-  const touchStartRef = useRef(null);
+  const swiperRef = useRef(null);
+  const sectionRef = useRef(null);
+  const zoomTweenRef = useRef(null);
+  const textTimelineRef = useRef(null);
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -72,50 +94,136 @@ export function HeroCarousel({ slides = [] }) {
   );
 
   const effectivelyPaused =
-    slideCount <= 1 ||
-    isHovered ||
-    isFocused ||
-    prefersReducedMotion;
+    slideCount <= 1 || isHovered || isFocused || prefersReducedMotion;
+
+  const animateSlide = useCallback(
+    (index) => {
+      if (prefersReducedMotion || !sectionRef.current) {
+        return;
+      }
+
+      const activeSlide = sectionRef.current.querySelector(
+        `[data-hero-slide-index="${index}"]`
+      );
+      if (!activeSlide) {
+        return;
+      }
+
+      zoomTweenRef.current?.kill();
+      textTimelineRef.current?.kill();
+
+      const bgNode = activeSlide.querySelector("[data-hero-bg]");
+      if (bgNode) {
+        zoomTweenRef.current = gsap.fromTo(
+          bgNode,
+          { scale: 1 },
+          { scale: 1.1, duration: 6, ease: "none" }
+        );
+      }
+
+      const words = activeSlide.querySelectorAll("[data-hero-word]");
+      const description = activeSlide.querySelector("[data-hero-description]");
+      const actions = activeSlide.querySelector("[data-hero-actions]");
+
+      const timeline = gsap.timeline();
+      if (words.length > 0) {
+        timeline.fromTo(
+          words,
+          { yPercent: 110, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.045,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+      if (description) {
+        timeline.fromTo(
+          description,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          },
+          "+=0.15"
+        );
+      }
+      if (actions) {
+        timeline.fromTo(
+          actions,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          },
+          "+=0.15"
+        );
+      }
+      textTimelineRef.current = timeline;
+    },
+    [prefersReducedMotion]
+  );
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      animateSlide(activeIndex);
+    });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [activeIndex, animateSlide]);
+
+  useEffect(() => {
+    return () => {
+      zoomTweenRef.current?.kill();
+      textTimelineRef.current?.kill();
+    };
+  }, []);
+
+  useEffect(() => {
+    const swiper = swiperRef.current;
+    if (!swiper || !swiper.autoplay) {
+      return;
+    }
+    if (effectivelyPaused) {
+      swiper.autoplay.stop();
+    } else {
+      swiper.autoplay.start();
+    }
+  }, [effectivelyPaused]);
 
   const goToSlide = useCallback(
     (index) => {
-      if (slideCount === 0) {
+      const swiper = swiperRef.current;
+      if (!swiper || slideCount === 0) {
         return;
       }
-      setActiveIndex(((index % slideCount) + slideCount) % slideCount);
+      const target = ((index % slideCount) + slideCount) % slideCount;
+      if (typeof swiper.slideToLoop === "function" && slideCount > 1) {
+        swiper.slideToLoop(target);
+      } else {
+        swiper.slideTo(target);
+      }
     },
     [slideCount]
   );
 
   const goToPrevious = useCallback(() => {
-    goToSlide(activeIndex - 1);
-  }, [activeIndex, goToSlide]);
+    swiperRef.current?.slidePrev();
+  }, []);
 
   const goToNext = useCallback(() => {
-    goToSlide(activeIndex + 1);
-  }, [activeIndex, goToSlide]);
-
-  useEffect(() => {
-    if (effectivelyPaused) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((previous) => (previous + 1) % slideCount);
-    }, AUTOPLAY_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [effectivelyPaused, slideCount]);
-
-  function handleKeyDown(event) {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goToPrevious();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goToNext();
-    }
-  }
+    swiperRef.current?.slideNext();
+  }, []);
 
   function handleFocus() {
     setIsFocused(true);
@@ -127,41 +235,13 @@ export function HeroCarousel({ slides = [] }) {
     }
   }
 
-  function handleTouchStart(event) {
-    const touch = event.touches[0];
-    if (!touch) {
-      return;
-    }
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-  }
-
-  function handleTouchEnd(event) {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    if (!start) {
-      return;
-    }
-    const touch = event.changedTouches[0];
-    if (!touch) {
-      return;
-    }
-    const deltaX = touch.clientX - start.x;
-    const deltaY = touch.clientY - start.y;
-    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX && Math.abs(deltaX) > Math.abs(deltaY)) {
-      if (deltaX < 0) {
-        goToNext();
-      } else {
-        goToPrevious();
-      }
-    }
-  }
-
   if (slideCount === 0) {
     return null;
   }
 
   return (
     <section
+      ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="Featured manufacturing highlights"
       data-active-slide={activeIndex}
@@ -170,95 +250,126 @@ export function HeroCarousel({ slides = [] }) {
       onMouseLeave={() => setIsHovered(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      onKeyDown={handleKeyDown}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
       className="relative h-[calc(100svh-116px)] min-h-[480px] w-full overflow-hidden bg-brand-navy text-brand-white sm:min-h-[520px] lg:h-[calc(100svh-128px)] lg:min-h-[560px]"
     >
-      {orderedSlides.map((slide, index) => {
-        const isActive = index === activeIndex;
-        const secondaryAction = getSecondaryAction(slide);
-        const slideTitle = slide.title || slide.heading || "";
-        const primaryHref = slide.primaryHref || slide.ctaHref || "/products/";
-        const primaryLabel = slide.ctaLabel || "OUR PRODUCTS";
-        const secondaryHref = slide.secondaryHref || "/contactus/";
-        const objectPositionClass =
-          SLIDE_IMAGE_POSITION[slide.id] || "object-center";
-        const HeadingTag = index === 0 ? "h1" : "h2";
+      <Swiper
+        modules={[A11y, Autoplay, EffectFade, Keyboard]}
+        effect="fade"
+        fadeEffect={{ crossFade: true }}
+        speed={prefersReducedMotion ? 0 : 1000}
+        loop={slideCount > 1}
+        autoplay={
+          prefersReducedMotion || slideCount <= 1
+            ? false
+            : {
+                delay: AUTOPLAY_INTERVAL_MS,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }
+        }
+        keyboard={{ enabled: true }}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
+        onSlideChange={(swiper) => {
+          setActiveIndex(swiper.realIndex);
+        }}
+        className="hero-swiper"
+      >
+        {orderedSlides.map((slide, index) => {
+          const isActive = index === activeIndex;
+          const secondaryAction = getSecondaryAction(slide);
+          const slideTitle = slide.title || slide.heading || "";
+          const primaryHref = slide.primaryHref || slide.ctaHref || "/products/";
+          const primaryLabel = slide.ctaLabel || "OUR PRODUCTS";
+          const secondaryHref = slide.secondaryHref || "/contactus/";
+          const objectPositionClass =
+            SLIDE_IMAGE_POSITION[slide.id] || "object-center";
+          const HeadingTag = index === 0 ? "h1" : "h2";
 
-        return (
-          <div
-            key={slide.id || index}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`Slide ${index + 1} of ${slideCount}`}
-            aria-hidden={!isActive}
-            data-testid={`hero-slide-${index + 1}`}
-            className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-              isActive
-                ? "z-10 opacity-100"
-                : "pointer-events-none z-0 opacity-0"
-            }`}
-          >
-            {slide.image?.src && (
-              <Image
-                src={slide.image.src}
-                alt={slide.image.alt || slideTitle}
-                width={slide.image.width}
-                height={slide.image.height}
-                sizes="100vw"
-                priority={index === 0}
-                fetchPriority={index === 0 ? "high" : undefined}
-                loading={index === 0 ? "eager" : "lazy"}
-                className={`absolute inset-0 h-full w-full object-cover ${objectPositionClass}`}
-              />
-            )}
+          return (
+            <SwiperSlide key={slide.id || index}>
+              <div
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Slide ${index + 1} of ${slideCount}`}
+                aria-hidden={!isActive}
+                data-hero-slide-index={index}
+                data-testid={`hero-slide-${index + 1}`}
+                className="relative h-full w-full overflow-hidden"
+              >
+                {slide.image?.src && (
+                  <div
+                    data-hero-bg
+                    className="absolute inset-0 h-full w-full will-change-transform"
+                  >
+                    <Image
+                      src={slide.image.src}
+                      alt={slide.image.alt || slideTitle}
+                      width={slide.image.width}
+                      height={slide.image.height}
+                      sizes="100vw"
+                      priority={index === 0}
+                      fetchPriority={index === 0 ? "high" : undefined}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      className={`h-full w-full object-cover ${objectPositionClass}`}
+                    />
+                  </div>
+                )}
 
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(33, 30, 59, 0.85) 0%, rgba(33, 30, 59, 0.45) 50%, rgba(16, 14, 34, 0.12) 100%)",
-              }}
-              aria-hidden="true"
-            />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(33, 30, 59, 0.85) 0%, rgba(33, 30, 59, 0.45) 50%, rgba(16, 14, 34, 0.12) 100%)",
+                  }}
+                  aria-hidden="true"
+                />
 
-            <div className="site-container relative z-10 flex h-full flex-col items-center justify-center px-6 pb-20 pt-10 text-center sm:px-24 sm:pb-16">
-              <HeadingTag className="max-w-[1160px] text-[30px] font-bold leading-[1.18] tracking-tight text-brand-white sm:text-4xl lg:text-[42px] xl:text-[46px]">
-                {slideTitle}
-              </HeadingTag>
+                <div className="site-container relative z-10 flex h-full flex-col items-center justify-center px-6 pb-20 pt-10 text-center sm:px-24 sm:pb-16">
+                  <HeadingTag className="max-w-[1160px] text-[30px] font-bold leading-[1.18] tracking-tight text-brand-white sm:text-4xl lg:text-[42px] xl:text-[46px]">
+                    {renderSplitHeading(slideTitle)}
+                  </HeadingTag>
 
-              <p className="mt-5 max-w-[740px] text-sm leading-[1.75] text-brand-white/95 sm:text-base">
-                {slide.description}
-              </p>
+                  <p
+                    data-hero-description
+                    className="mt-5 max-w-[740px] text-sm leading-[1.75] text-brand-white/95 sm:text-base"
+                  >
+                    {slide.description}
+                  </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href={primaryHref}
-                  tabIndex={isActive ? undefined : -1}
-                  data-testid={`hero-slide-${index + 1}-primary`}
-                  className="inline-flex items-center gap-2.5 rounded-[4px] bg-brand-red px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-colors hover:bg-brand-red-hover focus-on-dark sm:px-7 sm:text-[13px]"
-                >
-                  <span>{primaryLabel}</span>
-                  <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
-                </Link>
+                  <div
+                    data-hero-actions
+                    className="mt-8 flex flex-wrap items-center justify-center gap-4"
+                  >
+                    <Link
+                      href={primaryHref}
+                      tabIndex={isActive ? undefined : -1}
+                      data-testid={`hero-slide-${index + 1}-primary`}
+                      className="group/btn inline-flex items-center gap-2.5 rounded-[4px] bg-brand-red px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-brand-red-hover focus-on-dark motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-7 sm:text-[13px]"
+                    >
+                      <span>{primaryLabel}</span>
+                      <ArrowUpRightIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transition-none" />
+                    </Link>
 
-                <Link
-                  href={secondaryHref}
-                  tabIndex={isActive ? undefined : -1}
-                  data-testid={`hero-slide-${index + 1}-secondary`}
-                  className="inline-flex items-center gap-2.5 rounded-[4px] border border-brand-white/80 bg-brand-navy/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-colors hover:bg-brand-white hover:text-brand-navy focus-on-dark sm:px-7 sm:text-[13px]"
-                >
-                  <span>{secondaryAction.label}</span>
-                  {secondaryAction.showIcon && (
-                    <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
-                  )}
-                </Link>
+                    <Link
+                      href={secondaryHref}
+                      tabIndex={isActive ? undefined : -1}
+                      data-testid={`hero-slide-${index + 1}-secondary`}
+                      className="group/btn inline-flex items-center gap-2.5 rounded-[4px] border border-brand-white/80 bg-brand-navy/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:bg-brand-white hover:text-brand-navy focus-on-dark motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-7 sm:text-[13px]"
+                    >
+                      <span>{secondaryAction.label}</span>
+                      {secondaryAction.showIcon && (
+                        <ArrowUpRightIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transition-none" />
+                      )}
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        );
-      })}
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
 
       <button
         type="button"
@@ -293,7 +404,7 @@ export function HeroCarousel({ slides = [] }) {
             const isActive = index === activeIndex;
             return (
               <button
-                key={slide.id}
+                key={slide.id || index}
                 type="button"
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}

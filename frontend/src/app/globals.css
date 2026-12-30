@@ -103,3 +103,27 @@ body {
   outline: 2px solid var(--color-brand-white);
   outline-offset: 2px;
 }
+
+.hero-swiper,
+.hero-swiper .swiper-wrapper,
+.hero-swiper .swiper-slide {
+  height: 100%;
+  width: 100%;
+}
+
+.industries-swiper {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate],
+  [data-animate-group] [data-animate="stagger-item"],
+  [data-hero-word],
+  [data-hero-description],
+  [data-hero-actions] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

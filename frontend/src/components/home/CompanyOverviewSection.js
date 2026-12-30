@@ -68,36 +68,48 @@ export function CompanyOverviewSection({ companyOverview }) {
                   }}
                 />
 
-                <div className="absolute right-[2%] top-[4%] z-0 aspect-[245/240] w-[40%] overflow-hidden bg-brand-blush">
+                <div
+                  data-animate="image-wipe"
+                  className="absolute right-[2%] top-[4%] z-0 aspect-[245/240] w-[40%] overflow-hidden bg-brand-blush"
+                >
                   <Image
+                    data-animate="parallax"
                     src={images.accent.src}
                     alt={images.accent.alt}
                     width={images.accent.width}
                     height={images.accent.height}
                     sizes="(min-width: 1024px) 216px, (min-width: 640px) 40vw, 40vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover will-change-transform"
                   />
                 </div>
 
-                <div className="absolute left-[18%] top-[10%] z-10 aspect-[370/451] w-[56%] overflow-hidden bg-brand-blush shadow-md">
+                <div
+                  data-animate="image-wipe"
+                  className="absolute left-[18%] top-[10%] z-10 aspect-[370/451] w-[56%] overflow-hidden bg-brand-blush shadow-md"
+                >
                   <Image
+                    data-animate="parallax"
                     src={images.main.src}
                     alt={images.main.alt}
                     width={images.main.width}
                     height={images.main.height}
                     sizes="(min-width: 1024px) 302px, (min-width: 640px) 56vw, 56vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover will-change-transform"
                   />
                 </div>
 
-                <div className="absolute bottom-[2%] left-0 z-20 aspect-[250/258] w-[38%] overflow-hidden bg-brand-blush shadow-lg">
+                <div
+                  data-animate="image-wipe"
+                  className="absolute bottom-[2%] left-0 z-20 aspect-[250/258] w-[38%] overflow-hidden bg-brand-blush shadow-lg"
+                >
                   <Image
+                    data-animate="parallax"
                     src={images.secondary.src}
                     alt={images.secondary.alt}
                     width={images.secondary.width}
                     height={images.secondary.height}
                     sizes="(min-width: 1024px) 205px, (min-width: 640px) 38vw, 38vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover will-change-transform"
                   />
                 </div>
 
@@ -121,41 +133,43 @@ export function CompanyOverviewSection({ companyOverview }) {
           )}
 
           <div className={hasCollage ? "lg:col-span-6 lg:pl-4" : "lg:col-span-12"}>
-            {eyebrow && (
-              <p className="inline-block rounded-full bg-brand-red px-5 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white">
-                {eyebrow}
-              </p>
-            )}
-            <h2
-              id="company-overview-heading"
-              className="mt-5 text-3xl font-bold leading-[1.18] tracking-tight text-brand-navy sm:text-4xl lg:text-[42px]"
-            >
-              {heading}
-            </h2>
+            <div data-animate="fade-up">
+              {eyebrow && (
+                <p className="inline-block rounded-full bg-brand-red px-5 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white">
+                  {eyebrow}
+                </p>
+              )}
+              <h2
+                id="company-overview-heading"
+                className="mt-5 text-3xl font-bold leading-[1.18] tracking-tight text-brand-navy sm:text-4xl lg:text-[42px]"
+              >
+                {heading}
+              </h2>
 
-            <p className="mt-5 text-[15px] leading-[1.85] text-brand-gray sm:text-base">
-              {Array.isArray(bodySegments) && bodySegments.length > 0
-                ? bodySegments.map((segment, index) =>
-                    segment.bold ? (
-                      <strong key={index} className="font-bold text-brand-navy">
-                        {segment.text}
-                      </strong>
-                    ) : (
-                      <span key={index}>{segment.text}</span>
+              <p className="mt-5 text-[15px] leading-[1.85] text-brand-gray sm:text-base">
+                {Array.isArray(bodySegments) && bodySegments.length > 0
+                  ? bodySegments.map((segment, index) =>
+                      segment.bold ? (
+                        <strong key={index} className="font-bold text-brand-navy">
+                          {segment.text}
+                        </strong>
+                      ) : (
+                        <span key={index}>{segment.text}</span>
+                      )
                     )
-                  )
-                : body}
-            </p>
+                  : body}
+              </p>
+            </div>
 
             <CompanyCounters counters={counters || []} />
 
             <div className="mt-9">
               <Link
                 href={ctaHref || "/aboutus/"}
-                className="inline-flex items-center gap-3 rounded-[4px] bg-brand-red px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-colors hover:bg-brand-red-hover sm:text-[13px]"
+                className="group/btn inline-flex items-center gap-3 rounded-[4px] bg-brand-red px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-brand-red-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[13px]"
               >
                 <span>{ctaLabel || "Know Us More"}</span>
-                <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
+                <ArrowUpRightIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transition-none" />
               </Link>
             </div>
           </div>

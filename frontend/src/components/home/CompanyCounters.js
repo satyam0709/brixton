@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CountUp } from "countup.js";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
-const ANIMATION_DURATION_MS = 900;
 const numberFormatter = new Intl.NumberFormat("en-US");
 
 function subscribeReducedMotion(callback) {
@@ -21,10 +21,8 @@ function getReducedMotionServerSnapshot() {
 
 export function CompanyCounters({ counters = [] }) {
   const containerRef = useRef(null);
+  const valueRefs = useRef([]);
   const hasAnimatedRef = useRef(false);
-  const [displayValues, setDisplayValues] = useState(() =>
-    counters.map((counter) => counter.target)
-  );
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -47,8 +45,6 @@ export function CompanyCounters({ counters = [] }) {
       return undefined;
     }
 
-    let frameId = null;
-
     const observer = new IntersectionObserver(
       (entries) => {
         const isVisible = entries.some((entry) => entry.isIntersecting);
@@ -58,22 +54,22 @@ export function CompanyCounters({ counters = [] }) {
         hasAnimatedRef.current = true;
         observer.disconnect();
 
-        const startTime = performance.now();
-
-        function tick(now) {
-          const progress = Math.min((now - startTime) / ANIMATION_DURATION_MS, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplayValues(
-            counters.map((counter) => Math.round(counter.target * eased))
-          );
-          if (progress < 1) {
-            frameId = window.requestAnimationFrame(tick);
-          } else {
-            setDisplayValues(counters.map((counter) => counter.target));
+        counters.forEach((counter, index) => {
+          const targetEl = valueRefs.current[index];
+          if (!targetEl) {
+            return;
           }
-        }
-
-        frameId = window.requestAnimationFrame(tick);
+          const instance = new CountUp(targetEl, counter.target, {
+            startVal: 0,
+            duration: 2,
+            separator: ",",
+            suffix: counter.suffix || "",
+            useEasing: true,
+          });
+          if (!instance.error) {
+            instance.start();
+          }
+        });
       },
       { threshold: 0.25 }
     );
@@ -82,9 +78,6 @@ export function CompanyCounters({ counters = [] }) {
 
     return () => {
       observer.disconnect();
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId);
-      }
     };
   }, [counters, prefersReducedMotion]);
 
@@ -99,14 +92,16 @@ export function CompanyCounters({ counters = [] }) {
       className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4"
     >
       {counters.map((counter, index) => {
-        const value = displayValues[index] ?? counter.target;
-        const formatted = `${numberFormatter.format(value)}${counter.suffix || ""}`;
+        const formatted = `${numberFormatter.format(counter.target)}${counter.suffix || ""}`;
         return (
           <div key={counter.id} className="flex flex-col">
             <dt className="order-2 mt-1.5 text-sm font-medium text-brand-gray">
               {counter.label}
             </dt>
             <dd
+              ref={(el) => {
+                valueRefs.current[index] = el;
+              }}
               data-testid={`counter-value-${counter.id}`}
               className="order-1 text-[32px] font-extrabold leading-none tracking-tight text-brand-navy tabular-nums"
             >

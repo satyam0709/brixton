@@ -110,7 +110,7 @@ export function BenefitsSection({ benefits }) {
       className="bg-brand-blush py-16 lg:py-24"
     >
       <div className="site-container">
-        <div className="text-center">
+        <div data-animate="fade-up" className="text-center">
           <p className="inline-block rounded-full bg-brand-red px-5 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white">
             {benefits.eyebrow}
           </p>
@@ -123,11 +123,18 @@ export function BenefitsSection({ benefits }) {
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-          <ul className="space-y-9 lg:col-span-6">
+          <ul
+            data-animate-group="stagger"
+            className="space-y-9 lg:col-span-6"
+          >
             {items.map((item) => {
               const Icon = ICON_COMPONENTS[item.icon] || LightbulbHandsIcon;
               return (
-                <li key={item.id} className="flex items-start gap-5 sm:gap-6">
+                <li
+                  key={item.id}
+                  data-animate="stagger-item"
+                  className="flex items-start gap-5 sm:gap-6"
+                >
                   <div className="shrink-0 pt-1 text-brand-red">
                     <Icon className="h-12 w-12 sm:h-14 sm:w-14" />
                   </div>
@@ -146,14 +153,18 @@ export function BenefitsSection({ benefits }) {
 
           <div className="lg:col-span-6">
             {benefits.image?.src && (
-              <div className="overflow-hidden rounded-[8px] bg-brand-white shadow-[0_8px_28px_rgba(33,30,59,0.08)]">
+              <div
+                data-animate="image-wipe"
+                className="overflow-hidden rounded-[8px] bg-brand-white shadow-[0_8px_28px_rgba(33,30,59,0.08)]"
+              >
                 <Image
+                  data-animate="parallax"
                   src={benefits.image.src}
                   alt={benefits.image.alt || benefits.heading || "Benefits"}
                   width={benefits.image.width}
                   height={benefits.image.height}
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="aspect-[640/540] h-full w-full object-cover"
+                  className="aspect-[640/540] h-full w-full object-cover will-change-transform"
                 />
               </div>
             )}
@@ -161,10 +172,10 @@ export function BenefitsSection({ benefits }) {
             <div className="mt-7">
               <Link
                 href={benefits.ctaHref || "/aboutus/"}
-                className="inline-flex items-center gap-3 rounded-[4px] bg-brand-red px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-colors hover:bg-brand-red-hover sm:text-[13px]"
+                className="group/btn inline-flex items-center gap-3 rounded-[4px] bg-brand-red px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-brand-red-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[13px]"
               >
                 <span>{benefits.ctaLabel || "Learn More"}</span>
-                <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
+                <ArrowUpRightIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transition-none" />
               </Link>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import Image from "@/components/ui/CmsImage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MenuIcon } from "./Icons";
 import { MobileDrawer } from "./MobileDrawer";
 import { ProductMenu } from "./ProductMenu";
@@ -11,15 +11,39 @@ import { ProductMenu } from "./ProductMenu";
 export function MainHeader({ settings, categories, products = [] }) {
   const pathname = usePathname() || "/";
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef(null);
 
   const handleCloseDrawer = useCallback(() => {
     setDrawerOpen(false);
   }, []);
 
+  useEffect(() => {
+    function updateScrolled() {
+      setIsScrolled(window.scrollY > 24);
+    }
+
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrolled);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-brand-white shadow-[0_2px_10px_rgba(33,30,59,0.06)]">
-      <div className="site-container flex h-[72px] items-center justify-between gap-4 lg:h-[84px]">
+    <header
+      data-scrolled={String(isScrolled)}
+      className={`sticky top-0 z-40 border-b border-border-subtle bg-brand-white transition-shadow duration-300 motion-reduce:transition-none ${
+        isScrolled
+          ? "shadow-[0_10px_30px_rgba(33,30,59,0.12)]"
+          : "shadow-[0_2px_10px_rgba(33,30,59,0.06)]"
+      }`}
+    >
+      <div
+        className={`site-container flex items-center justify-between gap-4 transition-[height] duration-300 motion-reduce:transition-none ${
+          isScrolled ? "h-[60px] lg:h-[68px]" : "h-[72px] lg:h-[84px]"
+        }`}
+      >
         <Link
           href="/"
           aria-label={settings.brandName}
@@ -31,7 +55,9 @@ export function MainHeader({ settings, categories, products = [] }) {
             width={175}
             height={52}
             priority
-            className="h-[42px] w-auto lg:h-[52px]"
+            className={`w-auto transition-[height] duration-300 motion-reduce:transition-none ${
+              isScrolled ? "h-[34px] lg:h-[42px]" : "h-[42px] lg:h-[52px]"
+            }`}
           />
         </Link>
 

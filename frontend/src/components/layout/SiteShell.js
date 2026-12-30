@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ContactStrip } from "./ContactStrip";
 import { FloatingActions } from "./FloatingActions";
 import { Footer } from "./Footer";
@@ -9,6 +10,7 @@ import { TopBar } from "./TopBar";
 export function SiteShell({ settings, categories, products = [], children }) {
   return (
     <div className="flex min-h-screen flex-col bg-brand-white text-brand-navy">
+      <MotionProvider />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

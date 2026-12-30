@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "@/components/ui/CmsImage";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 import { ChevronRightIcon } from "@/components/layout/Icons";
 
 function ChevronLeftIcon({ className = "h-5 w-5" }) {
@@ -21,49 +24,49 @@ function ChevronLeftIcon({ className = "h-5 w-5" }) {
   );
 }
 
+function subscribeReducedMotion(callback) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 export function IndustriesStrip({ industries }) {
   const items = industries?.items || [];
   const count = items.length;
-  const [startIndex, setStartIndex] = useState(0);
+  const swiperRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
 
   const handlePrevious = useCallback(() => {
-    if (count === 0) {
-      return;
-    }
-    setStartIndex((previous) => (previous - 1 + count) % count);
-  }, [count]);
+    swiperRef.current?.slidePrev();
+  }, []);
 
   const handleNext = useCallback(() => {
-    if (count === 0) {
-      return;
-    }
-    setStartIndex((previous) => (previous + 1) % count);
-  }, [count]);
-
-  function handleKeyDown(event) {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      handlePrevious();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      handleNext();
-    }
-  }
+    swiperRef.current?.slideNext();
+  }, []);
 
   if (!industries || count === 0) {
     return null;
   }
 
-  const orderedItems = items.map(
-    (_, offset) => items[(startIndex + offset) % count]
-  );
-
   return (
     <section
       id="industries-we-serve"
       aria-labelledby="industries-heading"
-      data-active-index={startIndex}
-      onKeyDown={handleKeyDown}
+      data-active-index={activeIndex}
       className="relative overflow-hidden bg-brand-white py-16 lg:py-24"
     >
       <div
@@ -77,7 +80,7 @@ export function IndustriesStrip({ industries }) {
       />
 
       <div className="site-container relative">
-        <div className="text-center">
+        <div data-animate="fade-up" className="text-center">
           <p className="inline-block rounded-full bg-brand-red px-5 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white">
             {industries.eyebrow}
           </p>
@@ -100,42 +103,64 @@ export function IndustriesStrip({ industries }) {
             <ChevronLeftIcon className="h-5 w-5" />
           </button>
 
-          <div
-            className="grid flex-1 grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10"
-            aria-live="polite"
-          >
-            {orderedItems.map((item, offset) => {
-              const visibilityClass =
-                offset === 0
-                  ? "block"
-                  : offset === 1
-                    ? "hidden sm:block"
-                    : offset === 2
-                      ? "hidden lg:block"
-                      : "hidden";
-
-              return (
-                <article
-                  key={item.id}
-                  data-testid={`industry-card-${item.id}`}
-                  className={`${visibilityClass} text-center`}
-                >
-                  <div className="mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-[12px] bg-brand-blush shadow-[0_6px_22px_rgba(33,30,59,0.06)]">
-                    <Image
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      width={item.image.width}
-                      height={item.image.height}
-                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 42vw, 76vw"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <h3 className="mt-5 text-[18px] font-bold leading-snug text-brand-navy sm:text-[19px]">
-                    {item.name}
-                  </h3>
-                </article>
-              );
-            })}
+          <div className="min-w-0 flex-1 py-2">
+            <Swiper
+              modules={[A11y, Autoplay, Keyboard]}
+              loop={count > 3}
+              speed={prefersReducedMotion ? 0 : 700}
+              slidesPerView={1}
+              spaceBetween={28}
+              breakpoints={{
+                640: {
+                  slidesPerView: 2,
+                  spaceBetween: 28,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 40,
+                },
+              }}
+              autoplay={
+                prefersReducedMotion || count <= 1
+                  ? false
+                  : {
+                      delay: 2800,
+                      disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
+                    }
+              }
+              keyboard={{ enabled: true }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => {
+                setActiveIndex(swiper.realIndex);
+              }}
+              className="industries-swiper"
+            >
+              {items.map((item) => (
+                <SwiperSlide key={item.id}>
+                  <article
+                    data-testid={`industry-card-${item.id}`}
+                    className="group text-center transition-transform duration-300 ease-out hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <div className="mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-[12px] bg-brand-blush shadow-[0_6px_22px_rgba(33,30,59,0.06)] transition-shadow duration-300 group-hover:shadow-[0_14px_32px_rgba(33,30,59,0.12)]">
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        width={item.image.width}
+                        height={item.image.height}
+                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 42vw, 76vw"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                    </div>
+                    <h3 className="mt-5 text-[18px] font-bold leading-snug text-brand-navy sm:text-[19px]">
+                      {item.name}
+                    </h3>
+                  </article>
+                </SwiperSlide>
+              ))}
+            </Swiper>
           </div>
 
           <button
@@ -148,10 +173,6 @@ export function IndustriesStrip({ industries }) {
             <ChevronRightIcon className="h-5 w-5" />
           </button>
         </div>
-
-        <p className="sr-only">
-          Showing {orderedItems[0]?.name} through {orderedItems[2]?.name}
-        </p>
       </div>
     </section>
   );
