@@ -15,6 +15,7 @@ export default async function AdminPage() {
   const workspace = await getServerAdminWorkspaceData({
     cookieValue,
     role: session.user.role,
+    permissions: session.user.permissions || [],
   });
 
   return (
@@ -22,6 +23,9 @@ export default async function AdminPage() {
       initialSession={session}
       modules={workspace.modules}
       initialStaffUsers={workspace.staffUsers}
+      stats={workspace.stats}
+      recentEnquiries={workspace.recentEnquiries}
+      recentActivity={workspace.recentActivity}
     />
   );
 }

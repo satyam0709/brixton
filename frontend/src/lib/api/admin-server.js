@@ -138,20 +138,107 @@ export async function getServerAdminSession() {
   };
 }
 
-export async function getServerAdminWorkspaceData({ cookieValue, role }) {
+export async function getServerAdminWorkspaceData({
+  cookieValue,
+  role,
+  permissions = [],
+}) {
   assertServerOnly();
-  const accessRes = await fetchAdminEndpoint("/admin/access", { cookieValue });
-  let staffUsers = null;
+  const permissionSet = new Set(Array.isArray(permissions) ? permissions : []);
+  const canReadCatalogue = permissionSet.has("catalogue:read");
+  const canReadEnquiries = permissionSet.has("enquiries:read");
 
-  if (role === "admin") {
-    const usersRes = await fetchAdminEndpoint("/admin/users", { cookieValue });
-    staffUsers = Array.isArray(usersRes.payload.data) ? usersRes.payload.data : [];
+  const accessRes = await fetchAdminEndpoint("/admin/access", { cookieValue });
+
+  const [
+    usersResult,
+    categoriesResult,
+    productsResult,
+    postsResult,
+    mediaResult,
+    enquiriesResult,
+    historyResult,
+  ] = await Promise.allSettled([
+    role === "admin"
+      ? fetchAdminEndpoint("/admin/users", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    canReadCatalogue
+      ? fetchAdminEndpoint("/admin/categories", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    canReadCatalogue
+      ? fetchAdminEndpoint("/admin/products", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    canReadCatalogue
+      ? fetchAdminEndpoint("/admin/posts", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    canReadCatalogue
+      ? fetchAdminEndpoint("/admin/media", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    canReadEnquiries
+      ? fetchAdminEndpoint("/admin/enquiries", { cookieValue, allowForbidden: true })
+      : Promise.resolve(null),
+    fetchAdminEndpoint("/admin/history", { cookieValue, allowForbidden: true }),
+  ]);
+
+  function extractArray(settled) {
+    if (
+      settled.status === "fulfilled" &&
+      settled.value?.payload &&
+      Array.isArray(settled.value.payload.data)
+    ) {
+      return settled.value.payload.data;
+    }
+    return null;
   }
+
+  const staffUsers = role === "admin" ? extractArray(usersResult) || [] : null;
+  const categories = extractArray(categoriesResult);
+  const products = extractArray(productsResult);
+  const posts = extractArray(postsResult);
+  const media = extractArray(mediaResult);
+  const enquiries = extractArray(enquiriesResult);
+  const history = extractArray(historyResult) || [];
+
+  const stats = {
+    categories: categories
+      ? {
+          total: categories.length,
+          published: categories.filter((item) => item.status === "published").length,
+          draft: categories.filter((item) => item.status === "draft").length,
+        }
+      : null,
+    products: products
+      ? {
+          total: products.length,
+          published: products.filter((item) => item.status === "published").length,
+          draft: products.filter((item) => item.status === "draft").length,
+        }
+      : null,
+    posts: posts
+      ? {
+          total: posts.length,
+          published: posts.filter((item) => item.status === "published").length,
+          draft: posts.filter((item) => item.status === "draft").length,
+        }
+      : null,
+    media: media ? { total: media.length } : null,
+    enquiries: enquiries
+      ? {
+          total: enquiries.length,
+          received: enquiries.filter((item) => item.status === "received").length,
+          inReview: enquiries.filter((item) => item.status === "in_review").length,
+          responded: enquiries.filter((item) => item.status === "responded").length,
+        }
+      : null,
+  };
 
   return {
     modules: Array.isArray(accessRes.payload.data?.modules)
       ? accessRes.payload.data.modules
       : [],
     staffUsers,
+    stats,
+    recentEnquiries: enquiries ? enquiries.slice(0, 5) : null,
+    recentActivity: history.slice(0, 5),
   };
 }
