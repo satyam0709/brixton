@@ -68,6 +68,10 @@
     {
       "key": "mediaFileName",
       "value": "med_00000000000000000000000000000000.webp"
+    },
+    {
+      "key": "resetToken",
+      "value": ""
     }
   ],
   "item": [
@@ -614,6 +618,135 @@
                 }
               }
             }
+          }
+        },
+        {
+          "name": "Forgot Password — Request Reset Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{appOrigin}}"
+              },
+              {
+                "key": "x-csrf-intent",
+                "value": "admin-password-reset"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/password-reset/request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "password-reset",
+                "request"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sends a one-time 15-minute password reset link via SMTP. Always returns 200 to prevent email enumeration."
+          }
+        },
+        {
+          "name": "Forgot Password — Verify Reset Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{appOrigin}}"
+              },
+              {
+                "key": "x-csrf-intent",
+                "value": "admin-password-reset"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/password-reset/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "password-reset",
+                "verify"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Checks in real time whether a reset token is valid and unexpired without consuming it."
+          }
+        },
+        {
+          "name": "Forgot Password — Confirm New Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{appOrigin}}"
+              },
+              {
+                "key": "x-csrf-intent",
+                "value": "admin-password-reset"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/password-reset/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "password-reset",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"NewStrong#Password99\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Atomically consumes the reset token, enforces password strength, updates scrypt hash, and revokes all active sessions."
           }
         }
       ]

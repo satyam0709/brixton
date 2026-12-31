@@ -1,9 +1,15 @@
 import crypto from "node:crypto";
 import { AppError } from "../../middleware/errors.js";
+import { buildPasswordResetEmail } from "../mail/mailTemplates.js";
 import { serializeAdminUser } from "./adminUser.model.js";
 import { hashSessionToken } from "./auth.repository.js";
 import { deriveCsrfToken } from "./csrf.js";
-import { verifyDummyPassword, verifyPassword } from "./password.js";
+import {
+  hashPassword,
+  validatePasswordStrength,
+  verifyDummyPassword,
+  verifyPassword,
+} from "./password.js";
 import { PERMISSIONS, roleHasPermission } from "./roles.js";
 
 const MODULE_DEFINITIONS = Object.freeze([
@@ -96,10 +102,15 @@ export function createAuthService({
   sessionIdleTtlMs = 3600000,
   loginRateLimitWindowMs = 900000,
   loginRateLimitMax = 5,
+  passwordResetTtlMs = 900000,
+  mailTransport = null,
+  mailFrom = "no-reply@brixtonpower.in",
+  appOrigin = "http://localhost:3000",
   maxTrackedEmails = 5000,
   nowFn = () => Date.now(),
 }) {
   const failedEmailAttempts = new Map();
+  const resetEmailAttempts = new Map();
 
   function assertDatabaseReady() {
     if (!databaseConnection || databaseConnection.readyState !== 1) {
@@ -324,6 +335,215 @@ export function createAuthService({
     };
   }
 
+  function maskEmailForHint(email) {
+    const normalized = String(email || "").trim().toLowerCase();
+    const parts = normalized.split("@");
+    if (parts.length !== 2) {
+      return "staff account";
+    }
+    const [local, domain] = parts;
+    const prefix = local.slice(0, Math.min(2, local.length));
+    return `${prefix}***@${domain}`;
+  }
+
+  function checkResetEmailThrottle(email, now) {
+    const bucket = resetEmailAttempts.get(email);
+    if (!bucket) {
+      return;
+    }
+    if (bucket.resetAt <= now) {
+      resetEmailAttempts.delete(email);
+      return;
+    }
+    if (bucket.count >= 3) {
+      const error = new AppError({
+        statusCode: 429,
+        code: "RATE_LIMITED",
+        message: "Too many password reset requests. Please try again later.",
+      });
+      error.retryAfterSeconds = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+      throw error;
+    }
+  }
+
+  function recordResetAttempt(email, now) {
+    let bucket = resetEmailAttempts.get(email);
+    if (!bucket || bucket.resetAt <= now) {
+      if (resetEmailAttempts.size >= maxTrackedEmails) {
+        for (const [key, item] of resetEmailAttempts.entries()) {
+          if (item.resetAt <= now) {
+            resetEmailAttempts.delete(key);
+          }
+        }
+      }
+      bucket = { count: 0, resetAt: now + loginRateLimitWindowMs };
+      resetEmailAttempts.set(email, bucket);
+    }
+    bucket.count += 1;
+  }
+
+  async function requestPasswordReset({ email, ipHint = null }) {
+    assertDatabaseReady();
+    const now = nowFn();
+    const nowDate = new Date(now);
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+
+    checkResetEmailThrottle(normalizedEmail, now);
+    recordResetAttempt(normalizedEmail, now);
+
+    const userRecord = await authRepository.findUserByEmailWithHash(normalizedEmail);
+    if (!userRecord || !userRecord.active) {
+      await verifyDummyPassword("password-reset-timing-pad");
+      return {
+        accepted: true,
+        expiresInMinutes: Math.round(passwordResetTtlMs / 60000),
+      };
+    }
+
+    const rawToken = crypto.randomBytes(32).toString("base64url");
+    const tokenHash = hashSessionToken(rawToken);
+    const expiresAt = new Date(now + passwordResetTtlMs);
+    const safeIpHint =
+      typeof ipHint === "string" && ipHint.trim()
+        ? ipHint.replace(/[\x00-\x1F\x7F]/g, "").trim().slice(0, 64)
+        : null;
+
+    await authRepository.invalidatePasswordResetsForUser(userRecord.id, nowDate);
+    await authRepository.createPasswordReset({
+      userId: userRecord.id,
+      tokenHash,
+      expiresAt,
+      requestedIpHint: safeIpHint,
+    });
+
+    if (!mailTransport || typeof mailTransport.sendMail !== "function") {
+      throw new AppError({
+        statusCode: 503,
+        code: "MAIL_UNAVAILABLE",
+        message: "Password reset email service is not configured",
+      });
+    }
+
+    const expiresInMinutes = Math.max(1, Math.round(passwordResetTtlMs / 60000));
+    const resetBase = String(appOrigin || "http://localhost:3000").replace(/\/+$/, "");
+    const resetUrl = `${resetBase}/admin/login/?resetToken=${encodeURIComponent(rawToken)}`;
+
+    const mail = buildPasswordResetEmail({
+      toEmail: userRecord.email,
+      userName: userRecord.name || userRecord.email,
+      resetUrl,
+      resetToken: rawToken,
+      expiresInMinutes,
+      mailFrom,
+    });
+
+    try {
+      await mailTransport.sendMail(mail);
+    } catch {
+      await authRepository.invalidatePasswordResetsForUser(userRecord.id, new Date(nowFn()));
+      throw new AppError({
+        statusCode: 503,
+        code: "MAIL_DELIVERY_FAILED",
+        message: "Unable to send password reset email right now. Please try again later.",
+      });
+    }
+
+    return {
+      accepted: true,
+      expiresInMinutes,
+    };
+  }
+
+  async function verifyPasswordResetToken({ token }) {
+    assertDatabaseReady();
+    const nowDate = new Date(nowFn());
+    const tokenHash = hashSessionToken(token);
+    const record = await authRepository.findActivePasswordResetByTokenHash(
+      tokenHash,
+      nowDate
+    );
+    if (!record) {
+      throw new AppError({
+        statusCode: 400,
+        code: "INVALID_OR_EXPIRED_TOKEN",
+        message: "This password reset link or token is invalid or has expired.",
+      });
+    }
+
+    const user = await authRepository.findUserById(record.userId);
+    if (!user || !user.active) {
+      throw new AppError({
+        statusCode: 400,
+        code: "INVALID_OR_EXPIRED_TOKEN",
+        message: "This password reset link or token is invalid or has expired.",
+      });
+    }
+
+    return {
+      valid: true,
+      emailHint: maskEmailForHint(user.email),
+      expiresAt: new Date(record.expiresAt).toISOString(),
+    };
+  }
+
+  async function confirmPasswordReset({ token, password }) {
+    assertDatabaseReady();
+    const nowDate = new Date(nowFn());
+    const tokenHash = hashSessionToken(token);
+    const activeRecord = await authRepository.findActivePasswordResetByTokenHash(
+      tokenHash,
+      nowDate
+    );
+    if (!activeRecord) {
+      throw new AppError({
+        statusCode: 400,
+        code: "INVALID_OR_EXPIRED_TOKEN",
+        message: "This password reset link or token is invalid or has expired.",
+      });
+    }
+
+    const user = await authRepository.findUserById(activeRecord.userId);
+    if (!user || !user.active) {
+      throw new AppError({
+        statusCode: 400,
+        code: "INVALID_OR_EXPIRED_TOKEN",
+        message: "This password reset link or token is invalid or has expired.",
+      });
+    }
+
+    const strengthErrors = validatePasswordStrength(password, { email: user.email });
+    if (strengthErrors.length > 0) {
+      throw new AppError({
+        statusCode: 422,
+        code: "VALIDATION_ERROR",
+        message: strengthErrors[0] || "Password does not meet security requirements.",
+        fields: strengthErrors.map((message) => ({ field: "password", message })),
+      });
+    }
+
+    const consumed = await authRepository.consumePasswordResetByTokenHash(
+      tokenHash,
+      nowDate
+    );
+    if (!consumed) {
+      throw new AppError({
+        statusCode: 400,
+        code: "INVALID_OR_EXPIRED_TOKEN",
+        message: "This password reset link or token is invalid or has expired.",
+      });
+    }
+
+    const nextHash = await hashPassword(password);
+    await authRepository.updateUserPasswordHash(user.id, nextHash);
+    const revokedSessions = await authRepository.deleteSessionsForUser(user.id);
+    failedEmailAttempts.delete(user.email);
+
+    return {
+      reset: true,
+      revokedSessions,
+    };
+  }
+
   return {
     login,
     authenticateSession,
@@ -331,5 +551,8 @@ export function createAuthService({
     listStaffUsers,
     getAccessSummary,
     revokeSessions,
+    requestPasswordReset,
+    verifyPasswordResetToken,
+    confirmPasswordReset,
   };
 }

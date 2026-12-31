@@ -74,3 +74,14 @@ export function verifyLoginIntentHeader(request) {
     });
   }
 }
+
+export function verifyPasswordResetIntentHeader(request) {
+  const headerValue = request.get("x-csrf-intent");
+  if (headerValue !== "admin-password-reset") {
+    throw new AppError({
+      statusCode: 403,
+      code: "CSRF_HEADER_REQUIRED",
+      message: "Missing required CSRF password reset header",
+    });
+  }
+}

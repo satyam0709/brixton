@@ -109,6 +109,7 @@ export async function startServer({
     cmsRepository,
     catalogueStore,
     enquiryRepository,
+    mailTransport,
     onEnquiryCreated: () => mailWorker.trigger(),
   });
   const sockets = new Set();

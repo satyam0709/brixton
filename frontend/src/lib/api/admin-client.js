@@ -157,7 +157,10 @@ async function sendAdminRequest(endpoint, init, options = {}) {
       ok: false,
       status: 429,
       code: "RATE_LIMITED",
-      message: "Too many sign-in attempts. Please wait before trying again.",
+      message:
+        typeof errorBody.message === "string" && errorBody.message
+          ? errorBody.message
+          : "Too many attempts. Please wait before trying again.",
       fieldErrors: {},
       data: null,
       meta: null,
@@ -214,6 +217,54 @@ export async function loginAdminRequest({ email, password }, options = {}) {
         "X-CSRF-Intent": "admin-login",
       },
       body: JSON.stringify({ email, password }),
+    },
+    options
+  );
+}
+
+export async function requestAdminPasswordReset({ email }, options = {}) {
+  return sendAdminRequest(
+    options.endpoint ?? "/api/v1/admin/password-reset/request/",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-CSRF-Intent": "admin-password-reset",
+      },
+      body: JSON.stringify({ email }),
+    },
+    options
+  );
+}
+
+export async function verifyAdminPasswordResetToken({ token }, options = {}) {
+  return sendAdminRequest(
+    options.endpoint ?? "/api/v1/admin/password-reset/verify/",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-CSRF-Intent": "admin-password-reset",
+      },
+      body: JSON.stringify({ token }),
+    },
+    options
+  );
+}
+
+export async function confirmAdminPasswordReset({ token, password }, options = {}) {
+  return sendAdminRequest(
+    options.endpoint ?? "/api/v1/admin/password-reset/confirm/",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-CSRF-Intent": "admin-password-reset",
+      },
+      body: JSON.stringify({ token, password }),
     },
     options
   );

@@ -19,6 +19,7 @@ import { createPublicContentService } from "./modules/content/publicContent.serv
 import { createEnquiryRepository } from "./modules/enquiries/enquiry.repository.js";
 import { createEnquiryRouter } from "./modules/enquiries/enquiry.routes.js";
 import { createEnquiryService } from "./modules/enquiries/enquiry.service.js";
+import { createMailTransport } from "./modules/mail/mailTransport.js";
 import {
   createMediaService,
   resolveSafeUploadPath,
@@ -47,6 +48,8 @@ function resolveOptions(options = {}) {
     authRepository,
     authService,
     adminLoginRateLimiter,
+    adminPasswordResetRateLimiter,
+    mailTransport,
     authNowFn,
     onEnquiryCreated = null,
     readinessCheck,
@@ -91,6 +94,7 @@ function resolveOptions(options = {}) {
       max: env.enquiryRateLimitMax,
     });
 
+  const resolvedMailTransport = mailTransport || createMailTransport(env);
   const resolvedAuthRepository = authRepository || createAuthRepository();
   const resolvedAuthService =
     authService ||
@@ -102,6 +106,9 @@ function resolveOptions(options = {}) {
       sessionIdleTtlMs: env.adminSessionIdleTtlMs,
       loginRateLimitWindowMs: env.adminLoginRateLimitWindowMs,
       loginRateLimitMax: env.adminLoginRateLimitMax,
+      mailTransport: resolvedMailTransport,
+      mailFrom: env.mailFrom,
+      appOrigin: env.appOrigin,
       ...(authNowFn ? { nowFn: authNowFn } : {}),
     });
 
@@ -110,6 +117,14 @@ function resolveOptions(options = {}) {
     createRateLimiter({
       windowMs: env.adminLoginRateLimitWindowMs,
       max: env.adminLoginRateLimitMax,
+      ...(authNowFn ? { nowFn: authNowFn } : {}),
+    });
+
+  const resolvedAdminPasswordResetRateLimiter =
+    adminPasswordResetRateLimiter ||
+    createRateLimiter({
+      windowMs: env.adminLoginRateLimitWindowMs,
+      max: 10,
       ...(authNowFn ? { nowFn: authNowFn } : {}),
     });
 
@@ -141,6 +156,7 @@ function resolveOptions(options = {}) {
     enquiryRateLimiter: resolvedRateLimiter,
     authService: resolvedAuthService,
     adminLoginRateLimiter: resolvedAdminLoginRateLimiter,
+    adminPasswordResetRateLimiter: resolvedAdminPasswordResetRateLimiter,
     onEnquiryCreated,
     readinessCheck,
     dbReadinessTimeoutMs,
@@ -159,6 +175,7 @@ export function createApp(options = {}) {
     enquiryRateLimiter,
     authService,
     adminLoginRateLimiter,
+    adminPasswordResetRateLimiter,
     onEnquiryCreated,
     readinessCheck,
     dbReadinessTimeoutMs,
@@ -307,6 +324,7 @@ export function createApp(options = {}) {
     createAuthRouter({
       authService,
       adminLoginRateLimiter,
+      adminPasswordResetRateLimiter,
       sessionSecret: env.sessionSecret,
       appOrigin: env.appOrigin,
       cookieSecure: env.adminCookieSecure,

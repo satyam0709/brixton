@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { AdminPasswordResetModel } from "./adminPasswordReset.model.js";
 import { AdminSessionModel } from "./adminSession.model.js";
 import { AdminUserModel, serializeAdminUser } from "./adminUser.model.js";
 
@@ -27,12 +28,18 @@ function createIndexEnsurer(Model) {
 export function createAuthRepository({
   UserModel = AdminUserModel,
   SessionModel = AdminSessionModel,
+  PasswordResetModel = AdminPasswordResetModel,
 } = {}) {
   const ensureUserIndexes = createIndexEnsurer(UserModel);
   const ensureSessionIndexes = createIndexEnsurer(SessionModel);
+  const ensurePasswordResetIndexes = createIndexEnsurer(PasswordResetModel);
 
   async function ensureAllIndexes() {
-    await Promise.all([ensureUserIndexes(), ensureSessionIndexes()]);
+    await Promise.all([
+      ensureUserIndexes(),
+      ensureSessionIndexes(),
+      ensurePasswordResetIndexes(),
+    ]);
   }
 
   async function countActiveAdmins() {
@@ -136,6 +143,62 @@ export function createAuthRepository({
     return result.deletedCount ?? 0;
   }
 
+  async function updateUserPasswordHash(id, passwordHash) {
+    await ensureUserIndexes();
+    const updated = await UserModel.findOneAndUpdate(
+      { id },
+      { $set: { passwordHash } },
+      { returnDocument: "after" }
+    ).lean();
+    return serializeAdminUser(updated);
+  }
+
+  async function invalidatePasswordResetsForUser(userId, at) {
+    await ensurePasswordResetIndexes();
+    await PasswordResetModel.updateMany(
+      { userId, usedAt: null },
+      { $set: { usedAt: at } }
+    );
+  }
+
+  async function createPasswordReset({
+    userId,
+    tokenHash,
+    expiresAt,
+    requestedIpHint = null,
+  }) {
+    await ensurePasswordResetIndexes();
+    const created = await PasswordResetModel.create({
+      userId,
+      tokenHash,
+      expiresAt,
+      requestedIpHint,
+    });
+    return created.toObject();
+  }
+
+  async function findActivePasswordResetByTokenHash(tokenHash, now) {
+    await ensurePasswordResetIndexes();
+    return PasswordResetModel.findOne({
+      tokenHash,
+      usedAt: null,
+      expiresAt: { $gt: now },
+    }).lean();
+  }
+
+  async function consumePasswordResetByTokenHash(tokenHash, now) {
+    await ensurePasswordResetIndexes();
+    return PasswordResetModel.findOneAndUpdate(
+      {
+        tokenHash,
+        usedAt: null,
+        expiresAt: { $gt: now },
+      },
+      { $set: { usedAt: now } },
+      { returnDocument: "after" }
+    ).lean();
+  }
+
   return {
     ensureAllIndexes,
     countActiveAdmins,
@@ -144,11 +207,16 @@ export function createAuthRepository({
     listUsers,
     createUser,
     updateUserLastLogin,
+    updateUserPasswordHash,
     setUserActiveByEmail,
     createSession,
     findSessionByTokenHash,
     touchSession,
     deleteSessionById,
     deleteSessionsForUser,
+    invalidatePasswordResetsForUser,
+    createPasswordReset,
+    findActivePasswordResetByTokenHash,
+    consumePasswordResetByTokenHash,
   };
 }

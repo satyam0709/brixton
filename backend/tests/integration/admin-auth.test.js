@@ -3,8 +3,10 @@ import crypto from "node:crypto";
 import { after, before, beforeEach, describe, it } from "node:test";
 import mongoose from "mongoose";
 import { createApp } from "../../src/app.js";
+import { AdminPasswordResetModel } from "../../src/modules/auth/adminPasswordReset.model.js";
 import { AdminSessionModel } from "../../src/modules/auth/adminSession.model.js";
 import { AdminUserModel } from "../../src/modules/auth/adminUser.model.js";
+import { createCaptureTransport } from "../../src/modules/mail/mailTransport.js";
 import { runAdminProvision } from "../../src/modules/auth/auth.provision.js";
 import {
   createAuthRepository,
@@ -561,5 +563,195 @@ describe("admin authentication, sessions, CSRF, throttling, RBAC, and provisioni
       console.warn = origWarn;
       console.error = origError;
     }
+  });
+
+  it("handles forgot password end-to-end with hashed tokens, anti-enumeration, single-use, expiry, and session revocation", async () => {
+    await AdminPasswordResetModel.deleteMany({});
+    const oldPassword = makeStrongTestPassword();
+    const newPassword = makeStrongTestPassword();
+    const sessionSecret = crypto.randomBytes(32).toString("hex");
+    let fakeNowMs = 1_760_100_000_000;
+    const captureTransport = createCaptureTransport();
+
+    await runAdminProvision({
+      argv: ["--email", "reset@brixton.test", "--name", "Reset Admin", "--password-stdin"],
+      env: {},
+      stdinPassword: oldPassword,
+      authRepository: createAuthRepository(),
+    });
+
+    const application = createApp({
+      nodeEnv: "test",
+      appOrigin: APP_ORIGIN,
+      sessionSecret,
+      adminCookieSecure: false,
+      mailTransport: captureTransport,
+      authNowFn: () => fakeNowMs,
+      databaseConnection: mongoose.connection,
+    });
+
+    await withServer(application, async (baseUrl) => {
+      const loginRes = await fetch(`${baseUrl}/api/v1/admin/session`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-login",
+        },
+        body: JSON.stringify({ email: "reset@brixton.test", password: oldPassword }),
+      });
+      assert.equal(loginRes.status, 200);
+      const oldSessionToken = extractCookieValue(loginRes.headers.get("set-cookie"));
+      const oldSessionCookie = `${ADMIN_SESSION_COOKIE_NAME}=${encodeURIComponent(oldSessionToken)}`;
+
+      const missingHeader = await fetch(`${baseUrl}/api/v1/admin/password-reset/request`, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: APP_ORIGIN },
+        body: JSON.stringify({ email: "reset@brixton.test" }),
+      });
+      assert.equal(missingHeader.status, 403);
+
+      const unknownRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/request`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ email: "nobody@brixton.test" }),
+      });
+      assert.equal(unknownRes.status, 200);
+      assert.equal(captureTransport.getCapturedMessages().length, 0);
+
+      const reqRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/request`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ email: "reset@brixton.test" }),
+      });
+      assert.equal(reqRes.status, 200);
+      const sentMessages = captureTransport.getCapturedMessages();
+      assert.equal(sentMessages.length, 1);
+      assert.equal(sentMessages[0].to, "reset@brixton.test");
+
+      const tokenMatch = sentMessages[0].text.match(/resetToken=([A-Za-z0-9_-]+)/);
+      assert.ok(tokenMatch && tokenMatch[1], "Reset email must contain resetToken URL parameter");
+      const rawResetToken = tokenMatch[1];
+
+      const storedReset = await AdminPasswordResetModel.findOne({
+        tokenHash: hashSessionToken(rawResetToken),
+      }).lean();
+      assert.ok(storedReset);
+      assert.notEqual(storedReset.tokenHash, rawResetToken);
+      assert.equal(storedReset.usedAt, null);
+
+      const verifyRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/verify`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ token: rawResetToken }),
+      });
+      assert.equal(verifyRes.status, 200);
+      const verifyJson = await verifyRes.json();
+      assert.equal(verifyJson.data.valid, true);
+      assert.equal(verifyJson.data.emailHint, "re***@brixton.test");
+
+      const weakRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/confirm`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ token: rawResetToken, password: "weak" }),
+      });
+      assert.equal(weakRes.status, 422);
+
+      const confirmRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/confirm`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ token: rawResetToken, password: newPassword }),
+      });
+      assert.equal(confirmRes.status, 200);
+      const confirmJson = await confirmRes.json();
+      assert.equal(confirmJson.data.reset, true);
+      assert.equal(confirmJson.data.revokedSessions, 1);
+
+      const replayRes = await fetch(`${baseUrl}/api/v1/admin/password-reset/confirm`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ token: rawResetToken, password: makeStrongTestPassword() }),
+      });
+      assert.equal(replayRes.status, 400);
+      assert.equal((await replayRes.json()).error.code, "INVALID_OR_EXPIRED_TOKEN");
+
+      const oldSessionCheck = await fetch(`${baseUrl}/api/v1/admin/session`, {
+        headers: { cookie: oldSessionCookie },
+      });
+      assert.equal(oldSessionCheck.status, 401);
+
+      const oldPassLogin = await fetch(`${baseUrl}/api/v1/admin/session`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-login",
+        },
+        body: JSON.stringify({ email: "reset@brixton.test", password: oldPassword }),
+      });
+      assert.equal(oldPassLogin.status, 401);
+
+      const newPassLogin = await fetch(`${baseUrl}/api/v1/admin/session`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-login",
+        },
+        body: JSON.stringify({ email: "reset@brixton.test", password: newPassword }),
+      });
+      assert.equal(newPassLogin.status, 200);
+
+      const reqRes2 = await fetch(`${baseUrl}/api/v1/admin/password-reset/request`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ email: "reset@brixton.test" }),
+      });
+      assert.equal(reqRes2.status, 200);
+      const expiredToken = captureTransport
+        .getCapturedMessages()[1]
+        .text.match(/resetToken=([A-Za-z0-9_-]+)/)[1];
+
+      fakeNowMs += 16 * 60 * 1000;
+      const expiredVerify = await fetch(`${baseUrl}/api/v1/admin/password-reset/verify`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: APP_ORIGIN,
+          "x-csrf-intent": "admin-password-reset",
+        },
+        body: JSON.stringify({ token: expiredToken }),
+      });
+      assert.equal(expiredVerify.status, 400);
+      assert.equal((await expiredVerify.json()).error.code, "INVALID_OR_EXPIRED_TOKEN");
+    });
   });
 });

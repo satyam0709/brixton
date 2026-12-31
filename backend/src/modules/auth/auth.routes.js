@@ -4,12 +4,22 @@ import {
   adminNoCacheHeaders,
   createAdminGuard,
 } from "../../middleware/requireAdmin.js";
-import { validateLoginPayload, validateRevokeSessionsPayload } from "./auth.validation.js";
+import {
+  validateLoginPayload,
+  validatePasswordResetConfirmPayload,
+  validatePasswordResetRequestPayload,
+  validatePasswordResetVerifyPayload,
+  validateRevokeSessionsPayload,
+} from "./auth.validation.js";
 import {
   serializeClearedSessionCookie,
   serializeSessionCookie,
 } from "./cookies.js";
-import { verifyAdminOrigin, verifyLoginIntentHeader } from "./csrf.js";
+import {
+  verifyAdminOrigin,
+  verifyLoginIntentHeader,
+  verifyPasswordResetIntentHeader,
+} from "./csrf.js";
 import { PERMISSIONS } from "./roles.js";
 
 function requireJsonContentType(request, _response, next) {
@@ -29,11 +39,13 @@ function requireJsonContentType(request, _response, next) {
 export function createAuthRouter({
   authService,
   adminLoginRateLimiter,
+  adminPasswordResetRateLimiter,
   sessionSecret,
   appOrigin,
   cookieSecure = true,
 }) {
   const router = express.Router();
+  const resetRateLimiter = adminPasswordResetRateLimiter || adminLoginRateLimiter;
   const { requireAuth, requireCsrf, requirePermission } = createAdminGuard({
     authService,
     sessionSecret,
@@ -179,6 +191,106 @@ export function createAuthRouter({
         response.status(200).json({
           data: {
             revokedCount: result.revokedCount,
+          },
+        });
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  router.post(
+    "/admin/password-reset/request",
+    adminNoCacheHeaders,
+    requireJsonContentType,
+    (request, _response, next) => {
+      try {
+        verifyAdminOrigin(request, { appOrigin });
+        verifyPasswordResetIntentHeader(request);
+        next();
+      } catch (error) {
+        next(error);
+      }
+    },
+    resetRateLimiter,
+    async (request, response, next) => {
+      try {
+        const { email } = validatePasswordResetRequestPayload(request.body);
+        const result = await authService.requestPasswordReset({
+          email,
+          ipHint: request.ip || request.socket?.remoteAddress || null,
+        });
+        response.status(200).json({
+          data: {
+            accepted: result.accepted,
+            expiresInMinutes: result.expiresInMinutes,
+            message:
+              "If an active staff account matches that email, a password reset link has been sent.",
+          },
+        });
+      } catch (error) {
+        if (error?.retryAfterSeconds) {
+          response.setHeader("Retry-After", String(error.retryAfterSeconds));
+        }
+        next(error);
+      }
+    }
+  );
+
+  router.post(
+    "/admin/password-reset/verify",
+    adminNoCacheHeaders,
+    requireJsonContentType,
+    (request, _response, next) => {
+      try {
+        verifyAdminOrigin(request, { appOrigin });
+        verifyPasswordResetIntentHeader(request);
+        next();
+      } catch (error) {
+        next(error);
+      }
+    },
+    resetRateLimiter,
+    async (request, response, next) => {
+      try {
+        const { token } = validatePasswordResetVerifyPayload(request.body);
+        const result = await authService.verifyPasswordResetToken({ token });
+        response.status(200).json({
+          data: result,
+        });
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  router.post(
+    "/admin/password-reset/confirm",
+    adminNoCacheHeaders,
+    requireJsonContentType,
+    (request, _response, next) => {
+      try {
+        verifyAdminOrigin(request, { appOrigin });
+        verifyPasswordResetIntentHeader(request);
+        next();
+      } catch (error) {
+        next(error);
+      }
+    },
+    resetRateLimiter,
+    async (request, response, next) => {
+      try {
+        const { token, password } = validatePasswordResetConfirmPayload(request.body);
+        const result = await authService.confirmPasswordReset({ token, password });
+        response.setHeader(
+          "Set-Cookie",
+          serializeClearedSessionCookie({ secure: cookieSecure })
+        );
+        response.status(200).json({
+          data: {
+            reset: result.reset,
+            revokedSessions: result.revokedSessions,
+            message: "Your password has been updated. Please sign in with your new password.",
           },
         });
       } catch (error) {
