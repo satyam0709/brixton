@@ -216,7 +216,13 @@ describe("Phase 02 catalogue and asset adapter", () => {
       [...aboutFiles].sort(),
       [
         "About-us-section.webp",
+        "Atul-Gosrani.webp",
+        "BRIXTON-POWER-PRIVATE-LIMITED_page-0001-1024x724.webp",
         "BRIXTON-POWER-PRIVATE-LIMITED_page-0001.webp",
+        "Darshan-Gosrani.webp",
+        "Hemlata-Gosrani.webp",
+        "Mission-e1759211475978-1024x925.webp",
+        "Untitled-design-6-1024x925.webp",
       ]
     );
 
@@ -251,7 +257,7 @@ describe("Phase 02 catalogue and asset adapter", () => {
     const allPublicMediaFiles = listFilesRelative(
       path.join(frontendRoot, "public", "media")
     );
-    assert.equal(allPublicMediaFiles.length, 77);
+    assert.equal(allPublicMediaFiles.length, 83);
   });
 
   it("enforces prefix allowlist and exposes settings, pages, and posts without local paths", () => {
