@@ -1118,8 +1118,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Square Nuts",
       "sortOrder": 1,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/square-nuts.webp",
+        "alt": "Square Nuts",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/square-nuts.webp",
+        "alt": "Square Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Square Nuts are fastening components featuring a four-sided shape that provides a larger surface area and improved grip compared to standard hex nuts. They are commonly used in applications where alignment, load distribution, and resistance to rotation are important. Square nuts are widely used in construction, machinery, and general hardware assemblies.",
       "types": [
         {
@@ -1179,7 +1189,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Square Nuts | Brixton Power",
@@ -1193,8 +1203,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Lock Nuts",
       "sortOrder": 2,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-lock-nut-768x361.webp",
+        "alt": "Lock Nuts",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-lock-nut-768x361.webp",
+        "alt": "Lock Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Lock Nuts are specially designed fasteners used to prevent loosening caused by vibration, movement, or torque. They provide secure and reliable fastening in mechanical, automotive, and industrial applications where standard nuts may loosen over time. Lock nuts ensure safety, stability, and long-lasting performance in demanding conditions.",
       "types": [
         {
@@ -1254,7 +1274,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Lock Nuts | Brixton Power",
@@ -1268,14 +1288,24 @@
       "categorySlug": "fasteners-nuts",
       "name": "Flange Nuts",
       "sortOrder": 3,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Flange-Nuts.jpg",
+        "alt": "Flange Nuts",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Flange-Nuts.jpg",
+        "alt": "Flange Nuts",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "",
       "types": [],
       "sections": [],
       "provisionalName": true,
       "detailStatus": "Empty",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Flange Nuts | Brixton Power",
@@ -1455,12 +1485,17 @@
       "name": "Plain Nuts",
       "sortOrder": 6,
       "thumbnail": {
-        "src": "/media/products/Brass-Plain-nut-300x141.png",
+        "src": "/media/products/Brass-Plain-nut-2-768x361.webp",
         "alt": "Plain Nuts",
-        "width": 300,
-        "height": 141
+        "width": 768,
+        "height": 361
       },
-      "featuredImage": null,
+      "featuredImage": {
+        "src": "/media/products/Brass-Plain-nut-2-768x361.webp",
+        "alt": "Plain Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Plain Nuts are standard fastening components used with bolts and threaded rods to securely join parts in mechanical, electrical, and structural assemblies. Known for their simple design and reliable performance, plain nuts are widely used across various industries. They provide secure fastening where locking features are not required.",
       "types": [
         {
@@ -1520,7 +1555,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Thumbnail only",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Plain Nuts | Brixton Power",
@@ -1534,8 +1569,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Wheel Nuts",
       "sortOrder": 7,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Wheel-nut-768x361.webp",
+        "alt": "Wheel Nuts",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Wheel-nut-768x361.webp",
+        "alt": "Wheel Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Wheel Nuts are critical fastening components used to securely attach wheels to vehicle hubs, ensuring safety and stability during operation. Designed to withstand high loads, vibration, and varying road conditions, wheel nuts are manufactured with precision for reliable performance. They are commonly used in automobiles, commercial vehicles, and industrial equipment.",
       "types": [
         {
@@ -1595,7 +1640,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Wheel Nuts | Brixton Power",
@@ -1689,8 +1734,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Slotted Nuts",
       "sortOrder": 9,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Slotted-Nuts.jpg",
+        "alt": "Slotted Nuts",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Slotted-Nuts.jpg",
+        "alt": "Slotted Nuts",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "Slotted Nuts are specially designed fasteners featuring slots on the top that allow the use of a cotter pin for secure locking. This design helps prevent loosening caused by vibration or movement, making slotted nuts ideal for safety-critical applications. They are widely used in mechanical and automotive assemblies where reliability and secure fastening are essential.",
       "types": [
         {
@@ -1750,7 +1805,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "No image tag",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Slotted Nuts | Brixton Power",
@@ -1764,8 +1819,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Collar Nuts",
       "sortOrder": 10,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Collar-nut-768x361.webp",
+        "alt": "Collar Nuts",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Collar-nut-768x361.webp",
+        "alt": "Collar Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Collar Nuts are specialized fasteners designed with an integrated collar or flange that provides a larger bearing surface for improved load distribution. This design helps reduce surface damage and minimizes the need for separate washers. Collar nuts are commonly used in mechanical, automotive, and industrial applications where secure fastening and stability are required.",
       "types": [
         {
@@ -1825,7 +1890,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Collar Nuts | Brixton Power",
@@ -1839,8 +1904,18 @@
       "categorySlug": "fasteners-nuts",
       "name": "Wing Nuts",
       "sortOrder": 11,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Wing-nut-768x361.webp",
+        "alt": "Wing Nuts",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Wing-nut-768x361.webp",
+        "alt": "Wing Nuts",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Wing Nuts are hand-operated fasteners designed for quick and easy tightening or loosening without the need for tools. Featuring two protruding “wings,” these nuts allow secure fastening while enabling frequent adjustments. Wing nuts are widely used in applications where convenience, speed, and reusability are important.",
       "types": [
         {
@@ -1900,7 +1975,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Wing Nuts | Brixton Power",
@@ -1994,8 +2069,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Pipe Fittings",
       "sortOrder": 13,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Connection-Pipe-768x361.webp",
+        "alt": "Pipe Fittings",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Connection-Pipe-768x361.webp",
+        "alt": "Pipe Fittings",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Pipe Fittings are essential components used to connect, control, and redirect piping systems in plumbing, industrial, and mechanical applications. Manufactured from high-quality materials such as brass, stainless steel, or PVC, pipe fittings provide durability, leak-proof performance, and long-term reliability. They ensure efficient flow and secure connections across various piping networks.",
       "types": [
         {
@@ -2055,7 +2140,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Pipe Fittings | Brixton Power",
@@ -2069,8 +2154,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Curtain Fittings",
       "sortOrder": 14,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Curtain-Fittings-768x361.webp",
+        "alt": "Curtain Fittings",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Curtain-Fittings-768x361.webp",
+        "alt": "Curtain Fittings",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Curtain Fittings are essential hardware components used to hang, support, and operate curtains in homes, offices, and commercial spaces. Made from high-quality materials such as brass, stainless steel, or aluminum, these fittings provide durability, smooth operation, and aesthetic appeal. Curtain fittings are designed to ensure long-lasting performance while complementing interior decor.",
       "types": [
         {
@@ -2130,7 +2225,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Curtain Fittings | Brixton Power",
@@ -2144,8 +2239,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Locks",
       "sortOrder": 15,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Locks-and-Latches-1-768x361.webp",
+        "alt": "Locks",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Locks-and-Latches-1-768x361.webp",
+        "alt": "Locks",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Locks are essential hardware components used to secure doors, windows, cabinets, and enclosures. Designed for reliability and durability, locks provide safety, privacy, and controlled access in residential, commercial, and industrial applications. High-quality locks offer smooth operation, resistance to tampering, and long-lasting performance.",
       "types": [
         {
@@ -2205,7 +2310,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Locks | Brixton Power",
@@ -2299,8 +2404,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Bathroom Fittings and Accessories",
       "sortOrder": 17,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Bathroom-Fittings.jpg",
+        "alt": "Bathroom Fittings and Accessories",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Bathroom-Fittings.jpg",
+        "alt": "Bathroom Fittings and Accessories",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "Bathroom Fittings and Accessories are essential components designed to enhance functionality, safety, and aesthetics in bathrooms. Made from high-quality materials, these fittings offer durability, corrosion resistance, and long-lasting performance. Suitable for residential, commercial, and hospitality applications, bathroom fittings and accessories provide convenience and a modern finish.",
       "types": [
         {
@@ -2360,7 +2475,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "No image tag",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Bathroom Fittings and Accessories | Brixton Power",
@@ -2374,8 +2489,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Cabinet Fittings",
       "sortOrder": 18,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Cabinet-Fittings-768x361.webp",
+        "alt": "Cabinet Fittings",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Cabinet-Fittings-768x361.webp",
+        "alt": "Cabinet Fittings",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Cabinet Fittings are essential hardware components used to ensure smooth operation, functionality, and enhanced appearance of cabinets and storage units. Designed for durability and ease of use, cabinet fittings play a key role in residential, commercial, and industrial furniture applications. High-quality cabinet fittings offer reliable performance, long service life, and a refined finish.",
       "types": [
         {
@@ -2435,7 +2560,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Cabinet Fittings | Brixton Power",
@@ -2449,8 +2574,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Tower Bolt",
       "sortOrder": 19,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Tower-Bolt-768x361.webp",
+        "alt": "Tower Bolt",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Tower-Bolt-768x361.webp",
+        "alt": "Tower Bolt",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Tower Bolts are essential door and window fittings used to provide secure locking and controlled movement. Designed for durability and ease of use, tower bolts are commonly used in residential, commercial, and industrial applications. High-quality tower bolts offer smooth sliding action, reliable locking, and long-lasting performance.",
       "types": [
         {
@@ -2510,7 +2645,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Tower Bolt | Brixton Power",
@@ -2790,8 +2925,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Window Handles",
       "sortOrder": 24,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Windows-handles-768x361.webp",
+        "alt": "Window Handles",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Windows-handles-768x361.webp",
+        "alt": "Window Handles",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Window Handles are essential hardware components used for opening, closing, and securing windows with ease and safety. Designed to provide smooth operation and a comfortable grip, window handles play an important role in both functionality and appearance. High-quality window handles offer durability, corrosion resistance, and reliable performance for residential, commercial, and industrial applications.",
       "types": [
         {
@@ -2851,7 +2996,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Window Handles | Brixton Power",
@@ -2865,8 +3010,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Door Knob",
       "sortOrder": 25,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Door-Knob-768x361.webp",
+        "alt": "Door Knob",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Door-Knob-768x361.webp",
+        "alt": "Door Knob",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Door Knobs are essential hardware fittings used for opening and closing doors while providing secure grip and smooth operation. Designed for both functionality and aesthetics, door knobs are widely used in residential, commercial, and industrial spaces. High-quality door knobs offer durability, corrosion resistance, and reliable performance, making them suitable for daily use.",
       "types": [
         {
@@ -2926,7 +3081,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Door Knob | Brixton Power",
@@ -2940,8 +3095,18 @@
       "categorySlug": "brass-hardware-parts",
       "name": "Hinges",
       "sortOrder": 26,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Hinges-768x361.webp",
+        "alt": "Hinges",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Hinges-768x361.webp",
+        "alt": "Hinges",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Hinges are essential hardware components used to connect and support doors, panels, cabinets, and enclosures while allowing smooth opening and closing movement. Manufactured using durable materials, hinges provide strength, stability, and long-term performance. They are widely used in residential, commercial, and industrial applications where reliable operation and proper alignment are required.",
       "types": [
         {
@@ -3001,7 +3166,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Hinges | Brixton Power",
@@ -3015,7 +3180,12 @@
       "categorySlug": "agro-parts",
       "name": "Agricultural Pump Parts",
       "sortOrder": 27,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-agricultural-parts-300x141.webp",
+        "alt": "Agricultural Pump Parts",
+        "width": 300,
+        "height": 141
+      },
       "featuredImage": null,
       "overview": "Agricultural Pump Parts are essential components used in water pumping systems for farming and irrigation applications. These parts ensure efficient water flow, reliable performance, and long service life of agricultural pumps. Designed to operate under demanding outdoor and field conditions, agricultural pump parts help maintain consistent irrigation and water supply.",
       "types": [
@@ -3076,7 +3246,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "No image tag",
+      "imageStatus": "Thumbnail only",
       "status": "draft",
       "seo": {
         "title": "Agricultural Pump Parts | Brixton Power",
@@ -3090,14 +3260,24 @@
       "categorySlug": "agro-parts",
       "name": "Sprinkler Parts",
       "sortOrder": 28,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Sprinkler-Parts.jpg",
+        "alt": "Sprinkler Parts",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Sprinkler-Parts.jpg",
+        "alt": "Sprinkler Parts",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "",
       "types": [],
       "sections": [],
       "provisionalName": true,
       "detailStatus": "Empty",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Sprinkler Parts | Brixton Power",
@@ -3111,8 +3291,18 @@
       "categorySlug": "agro-parts",
       "name": "Brass Spray Nozzles",
       "sortOrder": 29,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Spray-Nozzles-1-768x361.webp",
+        "alt": "Brass Spray Nozzles",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Spray-Nozzles-1-768x361.webp",
+        "alt": "Brass Spray Nozzles",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Brass Spray Nozzles are precision-engineered components designed to control and distribute liquid flow in the form of spray patterns. Manufactured from high-quality brass, these nozzles offer excellent corrosion resistance, durability, and consistent performance. They are widely used in industrial, agricultural, cleaning, and cooling applications where reliable spray control is required.",
       "types": [
         {
@@ -3172,7 +3362,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Brass Spray Nozzles | Brixton Power",
@@ -3356,14 +3546,19 @@
       "categorySlug": "gas-parts",
       "name": "Hose Connectors",
       "sortOrder": 32,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Tee-Hose-Connectors-300x141.webp",
+        "alt": "Hose Connectors",
+        "width": 300,
+        "height": 141
+      },
       "featuredImage": null,
       "overview": "",
       "types": [],
       "sections": [],
       "provisionalName": true,
       "detailStatus": "Empty",
-      "imageStatus": "Missing",
+      "imageStatus": "Thumbnail only",
       "status": "draft",
       "seo": {
         "title": "Hose Connectors | Brixton Power",
@@ -3377,7 +3572,12 @@
       "categorySlug": "gas-parts",
       "name": "Gas Nozzles",
       "sortOrder": 33,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Gas-Nozzles-300x141.webp",
+        "alt": "Gas Nozzles",
+        "width": 300,
+        "height": 141
+      },
       "featuredImage": null,
       "overview": "Gas Nozzles are precision components designed to control and direct the flow of gas in various domestic, commercial, and industrial applications. They ensure efficient gas distribution, proper mixing, and safe operation of gas-powered equipment. Manufactured to meet safety standards, gas nozzles provide reliable performance and long service life.",
       "types": [
@@ -3438,7 +3638,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Thumbnail only",
       "status": "draft",
       "seo": {
         "title": "Gas Nozzles | Brixton Power",
@@ -3728,8 +3928,18 @@
       "categorySlug": "bolts",
       "name": "Nozzle",
       "sortOrder": 38,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Nozzle.jpg",
+        "alt": "Nozzle",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Nozzle.jpg",
+        "alt": "Nozzle",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "Nozzles are precision components designed to control, direct, or regulate the flow of liquids or gases in various systems. They are widely used in industrial, agricultural, plumbing, and fluid-handling applications. High-quality nozzles ensure efficient flow distribution, controlled pressure, and reliable performance over long-term use.",
       "types": [
         {
@@ -3789,7 +3999,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Nozzle | Brixton Power",
@@ -3883,8 +4093,18 @@
       "categorySlug": "bolts",
       "name": "Washers",
       "sortOrder": 40,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Washers.jpg",
+        "alt": "Washers",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Washers.jpg",
+        "alt": "Washers",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "Washers are flat, disc-shaped components used with bolts and nuts to distribute load, prevent surface damage, and improve fastening stability. They play a critical role in ensuring secure and long-lasting assemblies in mechanical, electrical, automotive, and industrial applications. High-quality washers enhance joint strength and reduce the risk of loosening.",
       "types": [
         {
@@ -3944,7 +4164,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "No image tag",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Washers | Brixton Power",
@@ -3958,7 +4178,12 @@
       "categorySlug": "bolts",
       "name": "Eye Bolts",
       "sortOrder": 41,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-eye-bolt-300x141.webp",
+        "alt": "Eye Bolts",
+        "width": 300,
+        "height": 141
+      },
       "featuredImage": null,
       "overview": "Eye Bolts are specialized fasteners featuring a circular eye at one end, designed for lifting, rigging, and anchoring applications. They are widely used to attach ropes, cables, chains, or hooks securely to structures or equipment. Manufactured with precision and strength, eye bolts provide reliable load-bearing performance in industrial and mechanical applications.",
       "types": [
@@ -4019,7 +4244,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Thumbnail only",
       "status": "draft",
       "seo": {
         "title": "Eye Bolts | Brixton Power",
@@ -4299,8 +4524,18 @@
       "categorySlug": "bolts",
       "name": "Industrial Fasteners",
       "sortOrder": 46,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Brass-Industrial-Fasteners.jpg",
+        "alt": "Industrial Fasteners",
+        "width": 1344,
+        "height": 756
+      },
+      "featuredImage": {
+        "src": "/media/products/Brass-Industrial-Fasteners.jpg",
+        "alt": "Industrial Fasteners",
+        "width": 1344,
+        "height": 756
+      },
       "overview": "Industrial Fasteners are critical components used to assemble, secure, and support parts in heavy-duty and industrial applications. Designed to withstand high loads, vibration, and harsh operating conditions, these fasteners ensure structural integrity and long-term reliability. They are widely used across manufacturing, construction, automotive, and engineering industries.",
       "types": [
         {
@@ -4360,7 +4595,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "No image tag",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Industrial Fasteners | Brixton Power",
@@ -4454,8 +4689,18 @@
       "categorySlug": "brass-auto-parts",
       "name": "Electric Terminals",
       "sortOrder": 48,
-      "thumbnail": null,
-      "featuredImage": null,
+      "thumbnail": {
+        "src": "/media/products/Electric-Terminals-768x361.webp",
+        "alt": "Electric Terminals",
+        "width": 768,
+        "height": 361
+      },
+      "featuredImage": {
+        "src": "/media/products/Electric-Terminals-768x361.webp",
+        "alt": "Electric Terminals",
+        "width": 768,
+        "height": 361
+      },
       "overview": "Electric Terminals are essential components used to connect, terminate, and secure electrical wires for safe and efficient current flow. Designed for reliability and ease of installation, electric terminals ensure stable electrical connections in panels, equipment, and wiring systems. They are widely used in residential, commercial, and industrial electrical applications.",
       "types": [
         {
@@ -4515,7 +4760,7 @@
       ],
       "provisionalName": false,
       "detailStatus": "Present",
-      "imageStatus": "Missing",
+      "imageStatus": "Larger available",
       "status": "draft",
       "seo": {
         "title": "Electric Terminals | Brixton Power",

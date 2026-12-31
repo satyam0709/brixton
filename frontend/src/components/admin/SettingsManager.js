@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
+import { useAdminToast } from "./AdminToastProvider";
 
 function createDefaultSettings(existing) {
   if (existing) {
@@ -81,6 +82,7 @@ function createDefaultSettings(existing) {
 }
 
 export function SettingsManager({ session, initialSettings = null }) {
+  const toast = useAdminToast();
   const [form, setForm] = useState(createDefaultSettings(initialSettings));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -109,11 +111,15 @@ export function SettingsManager({ session, initialSettings = null }) {
         },
       });
       if (!res.ok) {
-        setError(res.message || "Unable to save settings.");
+        const msg = res.message || "Unable to save settings.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       setForm(createDefaultSettings(res.data));
-      setNotice(`Saved site settings (${res.data.status}, v${res.data.version}).`);
+      const successMsg = `Saved site settings (${res.data.status}) successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -126,7 +132,7 @@ export function SettingsManager({ session, initialSettings = null }) {
       <div>
         <h1 className="text-2xl font-bold text-brand-navy">Site & Contact Settings</h1>
         <p className="mt-1 text-sm text-brand-gray">
-          Admin-only configuration. Safe mailto:, tel:, and wa.me links are derived automatically; /admin is forbidden in navigation.
+          Configure company contact details, social links, navigation, and footer.
         </p>
       </div>
 

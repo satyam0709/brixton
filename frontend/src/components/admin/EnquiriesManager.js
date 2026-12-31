@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
+import { useAdminToast } from "./AdminToastProvider";
 
 const STATUS_OPTIONS = ["received", "in_review", "responded", "archived"];
 
 export function EnquiriesManager({ session, initialEnquiries = [] }) {
+  const toast = useAdminToast();
   const [enquiries, setEnquiries] = useState(initialEnquiries);
   const [statusFilter, setStatusFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
@@ -54,11 +56,15 @@ export function EnquiriesManager({ session, initialEnquiries = [] }) {
         },
       });
       if (!res.ok) {
-        setError(res.message || "Unable to update enquiry status.");
+        const msg = res.message || "Unable to update enquiry status.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshEnquiries();
-      setNotice(`Updated enquiry ${item.id} status to "${res.data.status}".`);
+      const successMsg = `Updated enquiry status to "${res.data.status.replace("_", " ")}" successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }

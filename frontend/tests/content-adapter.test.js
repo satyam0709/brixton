@@ -116,8 +116,8 @@ describe("Phase 02 catalogue and asset adapter", () => {
     assert.ok(response);
     const product = response.data;
     assert.equal(product.id, "grid-001");
-    assert.equal(product.thumbnail, null);
-    assert.equal(product.featuredImage, null);
+    assert.equal(product.thumbnail?.src, "/media/products/square-nuts.webp");
+    assert.equal(product.featuredImage?.src, "/media/products/square-nuts.webp");
     assert.deepEqual(
       product.types.map((type) => type.name),
       [
@@ -164,22 +164,22 @@ describe("Phase 02 catalogue and asset adapter", () => {
     );
   });
 
-  it("maps 24 product images, 3 hero files, and preserves exact case on disk", () => {
+  it("maps all 50 product images, 3 hero files, and preserves exact case on disk", () => {
     const products = getProducts({ limit: 100 }).data;
     const withThumbnail = products.filter((item) => item.thumbnail !== null);
     const withFeatured = products.filter((item) => item.featuredImage !== null);
-    assert.equal(withThumbnail.length, 24);
-    assert.equal(withFeatured.length, 5);
-    assert.equal(products.filter((item) => item.thumbnail === null).length, 26);
+    assert.equal(withThumbnail.length, 50);
+    assert.equal(withFeatured.length, 28);
+    assert.equal(products.filter((item) => item.thumbnail === null).length, 0);
 
     const home = getPage("home");
     assert.ok(home);
     assert.equal(home.data.heroSlides.length, 3);
 
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    assert.equal(manifest.totalAssets, 27);
+    assert.equal(manifest.totalAssets, 53);
     assert.equal(manifest.heroCount, 3);
-    assert.equal(manifest.productCount, 24);
+    assert.equal(manifest.productCount, 50);
 
     const homeFiles = new Set(
       fs.readdirSync(path.join(frontendRoot, "public", "media", "home"))
@@ -251,7 +251,7 @@ describe("Phase 02 catalogue and asset adapter", () => {
     const allPublicMediaFiles = listFilesRelative(
       path.join(frontendRoot, "public", "media")
     );
-    assert.equal(allPublicMediaFiles.length, 49);
+    assert.equal(allPublicMediaFiles.length, 77);
   });
 
   it("enforces prefix allowlist and exposes settings, pages, and posts without local paths", () => {

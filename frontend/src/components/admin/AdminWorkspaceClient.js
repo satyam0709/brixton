@@ -147,32 +147,17 @@ export function AdminWorkspaceClient({
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-white/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Active Session
-              </span>
-              <span
-                data-testid="admin-user-role"
-                className="rounded-full bg-brand-red px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-white"
-              >
-                {user.role}
-              </span>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-white/60">
+              Brixton Power
+            </p>
 
-            <h1 className="mt-3.5 text-2xl font-bold tracking-tight text-brand-white sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-brand-white sm:text-3xl">
               Welcome back, {user.name || user.email}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs text-brand-white/75 sm:text-sm">
-              <span className="break-all">{user.email}</span>
-              <span aria-hidden="true" className="hidden sm:inline">
-                •
-              </span>
-              <span>
-                Session expires: {formatUtcTimestamp(initialSession?.expiresAt)}
-              </span>
-            </div>
+            <p className="mt-2 max-w-xl text-xs text-brand-white/75 sm:text-sm">
+              Manage your product catalogue, customer enquiries, and website content from one place.
+            </p>
 
             {quickActions.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -303,7 +288,7 @@ export function AdminWorkspaceClient({
                   Recent Enquiries
                 </h2>
                 <p className="mt-0.5 text-xs text-brand-gray">
-                  Latest customer requests recorded in MongoDB
+                  Latest customer enquiries
                 </p>
               </div>
               <Link
@@ -387,7 +372,7 @@ export function AdminWorkspaceClient({
                 Recent Activity
               </h2>
               <p className="mt-0.5 text-xs text-brand-gray">
-                Latest CMS edits and workflow actions
+                Latest updates across your site
               </p>
             </div>
             <Link
@@ -442,10 +427,10 @@ export function AdminWorkspaceClient({
               id="admin-modules-heading"
               className="text-lg font-bold text-brand-navy sm:text-xl"
             >
-              CMS Modules
+              Manage Sections
             </h2>
             <p className="mt-0.5 text-xs text-brand-gray sm:text-sm">
-              Every module enforces role permissions in Express on every request.
+              Jump directly into any section of your website.
             </p>
           </div>
         </div>

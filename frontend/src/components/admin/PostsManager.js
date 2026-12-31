@@ -6,6 +6,7 @@ import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
 import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { MediaPickerField } from "./MediaPickerField";
+import { useAdminToast } from "./AdminToastProvider";
 
 function slugify(value) {
   return String(value || "")
@@ -38,6 +39,7 @@ export function PostsManager({
   initialPosts = [],
   initialMedia = [],
 }) {
+  const toast = useAdminToast();
   const [posts, setPosts] = useState(initialPosts);
   const [mediaLibrary, setMediaLibrary] = useState(initialMedia);
   const [draft, setDraft] = useState(makeEmptyPost());
@@ -110,12 +112,19 @@ export function PostsManager({
             body: payload,
           });
       if (!res.ok) {
-        setError(res.message || "Unable to save post.");
+        const msg = res.message || "Unable to save post.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
+      const wasNew = !draft.id;
       await refreshPosts();
       startEdit(res.data);
-      setNotice(`Saved post "${res.data.title}" (${res.data.status}, v${res.data.version}).`);
+      const successMsg = wasNew
+        ? `Created post "${res.data.title}" (${res.data.status}) successfully.`
+        : `Updated post "${res.data.title}" (${res.data.status}) successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -148,18 +157,20 @@ export function PostsManager({
         { method: "DELETE", csrfToken }
       );
       if (!res.ok) {
-        setError(res.message || "Unable to delete post.");
+        const msg = res.message || "Unable to delete post.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshPosts();
       if (draft.id === item.id) {
         setDraft(makeEmptyPost());
       }
-      setNotice(
-        res.data?.archived
-          ? `Archived post "${item.title}".`
-          : `Deleted draft post "${item.title}".`
-      );
+      const successMsg = res.data?.archived
+        ? `Archived post "${item.title}" successfully.`
+        : `Deleted post "${item.title}" successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import CmsImage from "@/components/ui/CmsImage";
 import { uploadAdminMediaRequest } from "@/lib/api/admin-client";
+import { useAdminToast } from "./AdminToastProvider";
 
 export function MediaPickerField({
   label,
@@ -12,6 +13,7 @@ export function MediaPickerField({
   onChange,
   onMediaUploaded,
 }) {
+  const toast = useAdminToast();
   const [uploading, setUploading] = useState(false);
   const [uploadAlt, setUploadAlt] = useState(value?.alt || "");
   const [error, setError] = useState(null);
@@ -31,7 +33,9 @@ export function MediaPickerField({
         csrfToken,
       });
       if (!result.ok) {
-        setError(result.message || "Upload failed.");
+        const msg = result.message || "Upload failed.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       const asset = result.data;
@@ -44,6 +48,7 @@ export function MediaPickerField({
         width: asset.width,
         height: asset.height,
       });
+      toast.success(`Uploaded "${asset.fileName}" successfully.`);
     } finally {
       setUploading(false);
     }

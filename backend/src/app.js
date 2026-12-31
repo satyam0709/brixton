@@ -166,6 +166,17 @@ export function createApp(options = {}) {
   const application = express();
 
   application.disable("x-powered-by");
+  if (env.nodeEnv === "production") {
+    application.set("trust proxy", 1);
+  }
+  application.use((_request, response, next) => {
+    response.setHeader("X-Content-Type-Options", "nosniff");
+    response.setHeader("X-Frame-Options", "DENY");
+    response.setHeader("Referrer-Policy", "no-referrer");
+    response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    response.setHeader("Cross-Origin-Resource-Policy", "same-site");
+    next();
+  });
   application.use(requestIdMiddleware);
 
   application.get("/media/uploads/:fileName", (request, response, next) => {

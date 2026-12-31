@@ -6,6 +6,7 @@ import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
 import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { MediaPickerField } from "./MediaPickerField";
+import { useAdminToast } from "./AdminToastProvider";
 
 function slugify(value) {
   return String(value || "")
@@ -33,6 +34,7 @@ export function CategoriesManager({
   initialCategories = [],
   initialMedia = [],
 }) {
+  const toast = useAdminToast();
   const [categories, setCategories] = useState(initialCategories);
   const [mediaLibrary, setMediaLibrary] = useState(initialMedia);
   const [draft, setDraft] = useState(emptyDraft());
@@ -89,10 +91,13 @@ export function CategoriesManager({
           });
 
       if (!res.ok) {
-        setError(res.message || "Unable to save category.");
+        const msg = res.message || "Unable to save category.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
+      const wasNew = !draft.id;
       await refreshList();
       setDraft({
         id: res.data.id,
@@ -104,7 +109,11 @@ export function CategoriesManager({
         version: res.data.version,
         everPublished: Boolean(res.data.everPublished),
       });
-      setNotice(`Saved category "${res.data.name}" (${res.data.status}).`);
+      const successMsg = wasNew
+        ? `Created category "${res.data.name}" (${res.data.status}) successfully.`
+        : `Updated category "${res.data.name}" (${res.data.status}) successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -146,11 +155,15 @@ export function CategoriesManager({
         body: { ids: nextOrder.map((item) => item.id) },
       });
       if (!res.ok) {
-        setError(res.message || "Unable to reorder categories.");
+        const msg = res.message || "Unable to reorder categories.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       setCategories(res.data);
-      setNotice("Updated category order.");
+      const successMsg = "Updated category order successfully.";
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -166,14 +179,18 @@ export function CategoriesManager({
         { method: "DELETE", csrfToken }
       );
       if (!res.ok) {
-        setError(res.message || "Unable to delete category.");
+        const msg = res.message || "Unable to delete category.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshList();
       if (draft.id === item.id) {
         setDraft(emptyDraft());
       }
-      setNotice(`Deleted category "${item.name}".`);
+      const successMsg = `Deleted category "${item.name}" successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -219,7 +236,7 @@ export function CategoriesManager({
         <section className="space-y-3 lg:col-span-7">
           {categories.length === 0 ? (
             <p className="rounded-[8px] border border-dashed border-brand-navy/25 bg-brand-white p-6 text-sm text-brand-gray">
-              No categories in MongoDB yet. Create one or run npm run cms:seed.
+              No categories yet. Create your first category to get started.
             </p>
           ) : (
             categories.map((item, index) => (

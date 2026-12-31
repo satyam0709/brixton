@@ -385,8 +385,8 @@ describe("persistence, readiness, shutdown, and idempotent import integration", 
     });
     assert.equal(report.withheldUnapproved.products, 50);
     assert.equal(report.missingMediaReport.missingFilesOnDisk.length, 0);
-    assert.equal(report.missingMediaReport.productsMissingPrimaryImageCount, 26);
-    assert.equal(report.missingMediaReport.productsThumbnailOnlyCount, 19);
+    assert.equal(report.missingMediaReport.productsMissingPrimaryImageCount, 0);
+    assert.equal(report.missingMediaReport.productsThumbnailOnlyCount, 22);
     assert.ok(report.unresolvedCount >= 67);
   });
 

@@ -5,8 +5,10 @@ import CmsImage from "@/components/ui/CmsImage";
 import { adminApiRequest, uploadAdminMediaRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
 import { ConfirmActionDialog } from "./ConfirmActionDialog";
+import { useAdminToast } from "./AdminToastProvider";
 
 export function MediaManager({ session, initialMedia = [] }) {
+  const toast = useAdminToast();
   const [items, setItems] = useState(initialMedia);
   const [uploadAlt, setUploadAlt] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
@@ -40,13 +42,17 @@ export function MediaManager({ session, initialMedia = [] }) {
         csrfToken,
       });
       if (!res.ok) {
-        setError(res.message || "Media upload failed.");
+        const msg = res.message || "Media upload failed.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       setSelectedFile(null);
       setUploadAlt("");
       await refreshMedia();
-      setNotice(`Uploaded ${res.data.fileName} (${res.data.width}x${res.data.height}).`);
+      const successMsg = `Uploaded "${res.data.fileName}" successfully (${res.data.width}×${res.data.height}).`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -63,11 +69,15 @@ export function MediaManager({ session, initialMedia = [] }) {
         body: { alt: nextAlt, expectedVersion: asset.version },
       });
       if (!res.ok) {
-        setError(res.message || "Unable to update alt text.");
+        const msg = res.message || "Unable to update alt text.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshMedia();
-      setNotice(`Updated alt text for ${asset.fileName}.`);
+      const successMsg = `Updated alt text for "${asset.fileName}".`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -83,11 +93,15 @@ export function MediaManager({ session, initialMedia = [] }) {
         csrfToken,
       });
       if (!res.ok) {
-        setError(res.message || "Unable to delete media asset.");
+        const msg = res.message || "Unable to delete media asset.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshMedia();
-      setNotice(`Deleted ${asset.fileName}.`);
+      const successMsg = `Deleted "${asset.fileName}" successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -223,7 +237,7 @@ export function MediaManager({ session, initialMedia = [] }) {
       <ConfirmActionDialog
         open={Boolean(pendingDelete)}
         title={`Delete ${pendingDelete?.fileName || "asset"}?`}
-        description="Unreferenced assets are removed from storage and MongoDB. Referenced assets will be protected with HTTP 409."
+        description="Unused files will be permanently deleted. Files currently in use by a product, category, or page cannot be deleted."
         confirmLabel="Delete Asset"
         busy={busy}
         onCancel={() => setPendingDelete(null)}

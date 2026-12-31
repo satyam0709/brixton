@@ -5,6 +5,7 @@ import { useState } from "react";
 import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
 import { MediaPickerField } from "./MediaPickerField";
+import { useAdminToast } from "./AdminToastProvider";
 
 const PAGE_TABS = [
   { key: "home", label: "Home" },
@@ -103,6 +104,7 @@ function createInitialPageState(key, existing) {
 }
 
 export function PagesManager({ session, initialPages = [], initialMedia = [] }) {
+  const toast = useAdminToast();
   const pagesMap = new Map(initialPages.map((p) => [p.key, p]));
   const [activeKey, setActiveKey] = useState("home");
   const [pageStates, setPageStates] = useState(() => ({
@@ -149,11 +151,16 @@ export function PagesManager({ session, initialPages = [], initialMedia = [] }) 
         body,
       });
       if (!res.ok) {
-        setError(res.message || "Unable to save page.");
+        const msg = res.message || "Unable to save page.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       updateCurrent(res.data);
-      setNotice(`Saved "${activeKey}" page (${res.data.status}, v${res.data.version}).`);
+      const pageLabel = PAGE_TABS.find((t) => t.key === activeKey)?.label || activeKey;
+      const successMsg = `Saved "${pageLabel}" page (${res.data.status}) successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }

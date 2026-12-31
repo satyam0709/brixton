@@ -73,4 +73,17 @@ describe("backend foundation", () => {
       assert.equal(payload.error.code, "INVALID_JSON");
     });
   });
+
+  it("sets hardened security headers and omits x-powered-by on API responses", async () => {
+    await withServer(createApp(), async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/api/v1/health`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("x-powered-by"), null);
+      assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+      assert.equal(response.headers.get("x-frame-options"), "DENY");
+      assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+      assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
+      assert.match(response.headers.get("permissions-policy") || "", /camera=\(\)/);
+    });
+  });
 });

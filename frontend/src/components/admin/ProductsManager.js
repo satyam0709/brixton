@@ -6,6 +6,7 @@ import { adminApiRequest } from "@/lib/api/admin-client";
 import { AdminSubNav } from "./AdminSubNav";
 import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { MediaPickerField } from "./MediaPickerField";
+import { useAdminToast } from "./AdminToastProvider";
 
 function slugify(value) {
   return String(value || "")
@@ -43,6 +44,7 @@ export function ProductsManager({
   initialCategories = [],
   initialMedia = [],
 }) {
+  const toast = useAdminToast();
   const [products, setProducts] = useState(initialProducts);
   const [mediaLibrary, setMediaLibrary] = useState(initialMedia);
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -148,13 +150,20 @@ export function ProductsManager({
           });
 
       if (!res.ok) {
-        setError(res.message || "Unable to save product.");
+        const msg = res.message || "Unable to save product.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
+      const wasNew = !draft.id;
       await refreshProducts();
       startEdit(res.data);
-      setNotice(`Saved product "${res.data.name}" (${res.data.status}, v${res.data.version}).`);
+      const successMsg = wasNew
+        ? `Created product "${res.data.name}" (${res.data.status}) successfully.`
+        : `Updated product "${res.data.name}" (${res.data.status}) successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }
@@ -188,18 +197,20 @@ export function ProductsManager({
         { method: "DELETE", csrfToken }
       );
       if (!res.ok) {
-        setError(res.message || "Unable to delete or archive product.");
+        const msg = res.message || "Unable to delete or archive product.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       await refreshProducts();
       if (draft.id === item.id) {
         setDraft(makeEmptyProduct(initialCategories[0]?.slug || ""));
       }
-      setNotice(
-        res.data?.archived
-          ? `Archived product "${item.name}" because it was previously published or linked.`
-          : `Deleted draft product "${item.name}".`
-      );
+      const successMsg = res.data?.archived
+        ? `Archived product "${item.name}" successfully.`
+        : `Deleted product "${item.name}" successfully.`;
+      setNotice(successMsg);
+      toast.success(successMsg);
     } finally {
       setBusy(false);
     }

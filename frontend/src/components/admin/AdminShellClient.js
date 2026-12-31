@@ -5,45 +5,46 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { logoutAdminRequest } from "@/lib/api/admin-client";
+import { AdminToastProvider } from "@/components/admin/AdminToastProvider";
 
 const NAV_GROUPS = [
   {
     id: "overview",
-    label: "Main",
+    label: "Overview",
     items: [
       {
         label: "Dashboard",
         href: "/admin/",
         permission: "session:read",
         icon: "dashboard",
-        subtitle: "Workspace overview, live KPIs, and activity",
+        subtitle: "Overview of your catalogue, enquiries, and recent updates",
       },
     ],
   },
   {
     id: "content",
-    label: "Content Management",
+    label: "Catalogue & Content",
     items: [
       {
         label: "Categories",
         href: "/admin/categories/",
         permission: "catalogue:read",
         icon: "categories",
-        subtitle: "Organize product categories and ordering",
+        subtitle: "Organize product categories and display order",
       },
       {
         label: "Products",
         href: "/admin/products/",
         permission: "catalogue:read",
         icon: "products",
-        subtitle: "Manage catalogue specifications, types, and drafts",
+        subtitle: "Manage product specifications, images, and visibility",
       },
       {
         label: "Blog Posts",
         href: "/admin/posts/",
         permission: "catalogue:read",
         icon: "posts",
-        subtitle: "Author and publish technical industry articles",
+        subtitle: "Write and publish industry articles",
       },
       {
         label: "Pages",
@@ -57,34 +58,34 @@ const NAV_GROUPS = [
         href: "/admin/media/",
         permission: "catalogue:read",
         icon: "media",
-        subtitle: "Upload and audit verified raster product images",
+        subtitle: "Upload and manage product and website images",
       },
     ],
   },
   {
     id: "operations",
-    label: "Operations & System",
+    label: "Operations",
     items: [
       {
         label: "Enquiries",
         href: "/admin/enquiries/",
         permission: "enquiries:read",
         icon: "enquiries",
-        subtitle: "Track customer enquiries and delivery status",
+        subtitle: "Track customer enquiries and responses",
       },
       {
         label: "Site Settings",
         href: "/admin/settings/",
         permission: "settings:write",
         icon: "settings",
-        subtitle: "Configure contact channels, navigation, and footer",
+        subtitle: "Configure contact details, navigation, and footer",
       },
       {
         label: "Change History",
         href: "/admin/history/",
         permission: "session:read",
         icon: "history",
-        subtitle: "Append-only CMS revision audit trail",
+        subtitle: "Recent edits and update log",
       },
     ],
   },
@@ -264,7 +265,7 @@ export function AdminShellClient({ session = null, children }) {
           <div className="site-container flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/admin/"
+                href="/"
                 className="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-brand-white focus-on-dark sm:text-lg"
               >
                 <Image
@@ -317,13 +318,10 @@ export function AdminShellClient({ session = null, children }) {
           <Image
             src="/media/brand/2.svg"
             alt="Brixton Power Pvt Ltd"
-            width={112}
-            height={33}
+            width={116}
+            height={34}
             className="h-7 w-auto"
           />
-          <span className="rounded bg-brand-red/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-white">
-            CMS
-          </span>
         </Link>
 
         <button
@@ -387,10 +385,10 @@ export function AdminShellClient({ session = null, children }) {
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-brand-white">
-              {user.name || user.email}
+              {user.name || "Staff Account"}
             </p>
-            <p className="truncate text-[11px] uppercase tracking-wider text-brand-white/60">
-              {user.role}
+            <p className="truncate text-[11px] text-brand-white/60">
+              {user.email}
             </p>
           </div>
         </div>
@@ -471,10 +469,6 @@ export function AdminShellClient({ session = null, children }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 md:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              RBAC Protected
-            </span>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-subtle bg-brand-white px-3 py-2 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-red hover:text-brand-red"
@@ -491,13 +485,15 @@ export function AdminShellClient({ session = null, children }) {
           id="admin-main-content"
           className="flex-1 p-4 sm:p-6 lg:p-8"
         >
-          <div className="mx-auto w-full max-w-[1360px]">{children}</div>
+          <div className="mx-auto w-full max-w-[1360px]">
+            <AdminToastProvider>{children}</AdminToastProvider>
+          </div>
         </main>
 
         <footer className="border-t border-border-subtle bg-brand-white px-4 py-4 sm:px-6 lg:px-8">
           <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-2 text-xs text-brand-gray">
-            <p>Brixton Power Pvt Ltd · Authorized staff access only</p>
-            <p>Private console · Excluded from public navigation and search indexing</p>
+            <p>Brixton Power Pvt Ltd</p>
+            <p>Staff Portal</p>
           </div>
         </footer>
       </div>
